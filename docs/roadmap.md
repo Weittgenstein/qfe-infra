@@ -28,10 +28,40 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-The [third cycle](corporate_finance.md) is complete in the source checkout.
-The next development milestone and release version remain open. The
+**Phase 34A** starts the [fourth cycle](#integrated-economic-research--investment-decision-systems).
+Reject a change in units, population, price basis, clock or probability measure
+unless the study supplies the conversion and its assumptions.
+
+The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
 A2 remain deferred. Neither is scheduled as the next step.
+
+## Integrated Economic Research & Investment Decision Systems
+
+The fourth cycle tests whether a researcher can change data providers,
+operating models and investment policies while preserving the information
+available to each decision and independently reconciling the resulting trades.
+[Project boundaries](architecture.md#reference-models-and-research-projects)
+apply to the official example as well as private projects.
+
+| Milestone | Deliverable | Acceptance |
+| --- | --- | --- |
+| 34A–C | Economic quantities, dated research inputs and isolated providers | Reject incompatible quantities. Delay a revision and a parameter update past the close. Reproduce earlier inputs without the generator. |
+| 35A–C | Local model catalog, lifecycle and portable snapshots | Restore a solution, reject stale inputs and reproduce a filtered forecast without fitting again. |
+| CE18 | Household and macro reference models | Check HANK and Aiyagari benchmarks and a dated RBC posterior. Identify which moments are measured. |
+| 36A–C | Operations, financing and forecast revisions | Reconcile quantities, debt, taxes, working capital and cash across statements. Score each forecast vintage on the first release. |
+| CE19 | Household demand | Check heterogeneous substitution, credit eligibility and aggregation against a simpler limit. |
+| 37A–C | Implied expectations and return distributions | Reprice conditional solutions. Compare forecasts on common mature labels and separate valuation from returns. |
+| 38 | Investment intent and account state | Distinguish abstention from liquidation. Reconcile partial fills and the next decision. |
+| Flagship V1 | From Monetary Policy to Market Execution | Run an external stock and cash study from public records alone. |
+| LLM20 | Research operations | Share dated, constrained domain tools across clients and the local harness. |
+| CE20 | Dynamic operating and investment decisions | Verify policies with an independent small economy and isolate financing effects. |
+| CE21 | Macro transmission and claims | Reconcile channel contributions to prices under explicit cash flow and discount assumptions. |
+| 39 | Portfolio protection | Fund shares and index puts jointly. Check premiums, basis risk and final settlement. |
+| 40 | Dynamic decisions | Compare feasible policies with an exact finite benchmark after costs. |
+| 41 and Flagship V2 | Liquidity and execution feedback | Hold parent orders fixed before allowing feedback. Rebuild positions under partial execution. |
+| LLM21–22 | Integrated missions and evaluation | Challenge investment proposals, deny unauthorized actions and compare matched tasks including recovery and costs. |
+| 42 and Flagship V3 | Independent validation and transfer | Compare economic and decision alternatives, change industry, replay outside the checkout and publish the evidence and limits. |
 
 ## Corporate Finance, Fundamental Analysis & Industrial Organization
 
@@ -125,7 +155,7 @@ cannot close this item. Live deployment requires a separate decision.
 
 Rows 1–15 record the first two cycles, including the deferred LLM2 checks.
 Rows 16–19 cover the [third cycle](#corporate-finance-fundamental-analysis--industrial-organization).
-Read each row from left to right.
+Rows 20–29 cover the fourth cycle. Read each row from left to right.
 Only the prerequisites in the track descriptions are technical
 dependencies. A user-directed task can take priority. After a verified increment,
 record the evidence, update the status and put the first remaining acceptance
@@ -152,6 +182,16 @@ item under **Next milestone**. Keep one such item across all three tracks.
 | 17 | 31 → 32 → 33 | Score cash flow forecasts before valuation. Establish a financing baseline before varying corporate policy. |
 | 18 | CE15 → CE16 → CE17 | Model competition, then firm choices and equilibrium prices. Compare the structural predictions with the frozen Phase 31 forecasts. |
 | 19 | LLM19 | Give the agent the same dated inputs, tools and independent checks as a human analyst. |
+| 20 | 34A → 34B → 34C | Define the investor information set and test provider substitution. |
+| 21 | 35A–35C → CE18 | Check model reuse on calibrated and estimated examples. |
+| 22 | 36A–36C → CE19 | Connect operating inputs and household choices to accounts. |
+| 23 | 37A–37C → 38 | Test market expectations, predictions and investment decisions separately. |
+| 24 | Flagship V1 → LLM20 | Run a complete stock study before exposing it to an agent. |
+| 25 | CE20 → CE21 | Add dynamic operations and explain the value of claims. |
+| 26 | 39 → 40 | Check shared funding before dynamic hedging. |
+| 27 | 41 → Flagship V2 | Measure execution effects and feed fills back to the investor. |
+| 28 | LLM21 → LLM22 | Separate research from authorized paper decisions. |
+| 29 | 42 → Flagship V3 | Verify transfer, agent tasks and cross-model evidence. |
 
 Ranges include all intermediate steps. For Phase 19, document the benchmark
 decision even if no native kernel is justified. For external integrations, record

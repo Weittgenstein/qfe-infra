@@ -30,6 +30,23 @@ extension. Distinguish [tested integrations](validation.md) from
 interfaces that users can extend. For example, the [Alpaca adapter](external_paper.md)
 only reads a paper account and an existing order. Its tests used offline responses.
 
+### Reference models and research projects
+
+QFE Infra maintains reusable economic mechanisms, executable implementations
+and independent checks. A reference model is one documented instance of a
+specification. A benchmark calibration can ship with the code. A selected
+empirical fit has its own vintage, diagnostics and distribution terms. A
+researcher can reproduce either, change assumptions or estimate a new model.
+The researcher controls operational updates and any account that uses the result.
+
+The flagship is a research project maintained alongside the library. It owns
+the simulated economy, industry definitions, mappings to financial statements,
+investment mandate and experimental design. It uses the installed public API.
+Other industries can provide different operating models without changing the
+library. Promote a mechanism to the library when its assumptions, inputs and
+independent test have meaning outside the example. A new national market or
+industry does not entail a commitment to maintain its forecasts.
+
 ### Model definitions, estimates and state
 
 The [model index](models.md) connects each family to its implementation
