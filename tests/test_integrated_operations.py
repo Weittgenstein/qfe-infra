@@ -55,3 +55,15 @@ def test_revision_and_later_amendment():
         revise(observe([], as_of="2023-01-01T00:00Z"), OPEN, BASE, target=END, method="x")
     with pytest.raises(ValueError):
         score(forecasts, observe([replace(first, role="estimated", method="self")], as_of=first.known_at))
+
+
+def test_quarter_end_and_first_label_are_independent_of_time_within_reporting_date():
+    with pytest.raises(ValueError, match="quarter end"):
+        advance(OPEN, BASE, date(2026, 3, 31))
+    first = Observation("PLANT", "cfo", CFO, 22, "2024-03-31T23:59Z", "2024-05-01T00:00Z",
+                        "2024-05-02T00:00Z", "Q1")
+    update = replace(first, value=30, period_end="2024-03-31T00:00Z", published_at="2024-06-01T00:00Z")
+    f = revise(observe([], as_of="2024-02-16T00:00Z"), OPEN, BASE, target=END, method="delivery")
+    assert score([f], observe([first, update], as_of=update.known_at))[0]["error"] == 0
+    with pytest.raises(ValueError, match="Ambiguous"):
+        score([f], observe([first, replace(update, published_at=first.published_at)], as_of=update.known_at))

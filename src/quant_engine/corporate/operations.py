@@ -83,8 +83,9 @@ class Period:
 def advance(opening: Position, plan: Plan, period_end: date) -> Period:
     """Pool inventory at average cost. Collect prior receivables and pay prior suppliers."""
     p, d = opening.account, plan
-    if type(period_end) is not date or period_end <= p.period_end:
-        raise ValueError("Expected a subsequent fiscal period")
+    if (type(period_end) is not date or not pd.Timestamp(p.period_end).is_quarter_end
+            or period_end != (pd.Timestamp(p.period_end) + pd.offsets.QuarterEnd()).date()):
+        raise ValueError("Expected the next calendar quarter end")
     orders = opening.orders + d.orders - d.cancellations - d.deliveries
     available = opening.units + d.output
     production = d.output*d.unit_cost
@@ -170,8 +171,12 @@ def score(forecasts, info: Information):
         if key in seen or instant(f.origin) > info.as_of:
             raise ValueError("Duplicate or future forecast")
         seen.add(key)
-        actual = next((x for x in info.history(f.symbol, "cfo", first=True)
-                       if x.period_end.date() == f.target), None)
+        candidates = sorted((x for x in info.history(f.symbol, "cfo", first=True)
+                             if x.period_end.date() == f.target), key=lambda x: (x.known_at, x.published_at))
+        actual = candidates[0] if candidates else None
+        if (len(candidates) > 1 and candidates[1].known_at == actual.known_at
+                and candidates[1].published_at == actual.published_at):
+            raise ValueError("Ambiguous first quarterly disclosure")
         status, error = "pending", None
         if actual is not None:
             if actual.role != "observable" or actual.known_at <= f.origin:

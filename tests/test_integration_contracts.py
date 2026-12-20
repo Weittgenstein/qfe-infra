@@ -96,3 +96,11 @@ def test_independent_archive_formats(tmp_path):
     assert left.digest == right.digest
     later = observe(tape(tmp_path / "b", {"cfo": USD}), as_of=D)
     assert later.history("X", "cfo")[-1].read(USD) == 7
+
+
+def test_export_after_computing_digest(tmp_path):
+    from examples.monetary_policy_to_execution.providers import records, write_records
+    info = observe([BASE], as_of=B)
+    digest = info.digest
+    write_records(tmp_path/"records", info.versions)
+    assert observe(records(tmp_path/"records"), as_of=B).digest == digest

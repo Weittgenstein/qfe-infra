@@ -1,6 +1,7 @@
 """Economic quantities and immutable, cutoff-specific inputs for research programs."""
 from dataclasses import dataclass
 from hashlib import sha256
+from functools import cached_property
 import json
 
 import pandas as pd
@@ -79,7 +80,7 @@ class Observation:
             raise ValueError(f"Unavailable value for {self.name}")
         return self.value
 
-    @property
+    @cached_property
     def digest(self):
         data = dict(vars(self), spec=vars(self.spec))
         return sha256(json.dumps(data, default=str, sort_keys=True, allow_nan=False).encode()).hexdigest()
@@ -125,7 +126,7 @@ class Information:
                     results[row.period_end] = row
         return tuple(results.values())
 
-    @property
+    @cached_property
     def digest(self):
         return sha256((self.as_of.isoformat() + "".join(r.digest for r in self.versions)).encode()).hexdigest()
 
