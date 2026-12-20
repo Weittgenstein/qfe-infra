@@ -60,3 +60,33 @@ pending and scored observations separately. The [two-period example](../tests/te
 checks direct cash receipts against the indirect method and includes an
 amended disclosure. The example assumes one homogeneous inventory pool and
 delivery accounting. A researcher must supply any other recognition rule.
+
+## Market expectations and physical forecasts
+
+[Phase 37](../src/quant_engine/corporate/expectations.py) reports a set of conditional
+margins. Given enterprise value, base annual sales S, tax t, growth g,
+incremental return R and annual WACC w, year j contributes
+`margin × S × (1-t) × (1+g)^j × (1-g/R)` through year N. The investment in N
+finances one more year of growth. Earnings are level thereafter, with no net
+investment. Discount the perpetuity and solve for the margin for each combination.
+N is the duration of growth. The model flags margins above one. Test a given
+margin by searching the grid of growth, returns and discount rates. One price
+does not identify a unique combination. [Tests](../tests/test_integrated_expectations.py)
+check the equal growth and discount case, among others.
+
+In a separate study, `predict` accepts dated cross-sections in fixed security
+order. Features at the origin can include valuation ratios, forecast revisions,
+factor exposures and operating signals. Only subsequent entry-to-exit labels
+available at the current cutoff enter estimation. Each draw holds out a date
+and resamples the other dates. Fit a standardized pooled ridge model or a
+depth-three regression tree. Add the entire held-out residual vector, floored
+at a total loss after adding the forecast. Combine equal numbers of draws per
+method for the mixture. The resampling represents estimation risk and joint
+residual risk under exchangeable dates. It does not address regime changes or
+guarantee coverage. Use nonoverlapping windows and compare methods on the same
+outcomes. A method named `tree` requires the ML extra.
+
+`evaluate` returns marginal MAE, empirical interval coverage and continuous
+ranked probability score (CRPS), plus expected shortfall of an equal-weight
+portfolio in simple return units. The implementation uses order statistics.
+A pairwise reference checks CRPS and a fractional tail is weighted exactly.
