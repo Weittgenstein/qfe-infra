@@ -27,7 +27,7 @@ def test_explicit_library_and_mismatch(replay_library, inputs, tmp_path):
     with pytest.raises(FileNotFoundError):
         NativeReplay(tmp_path / "absent.so")
     with pytest.raises(ValueError, match="Missing.*ABI"):
-        NativeReplay(replay_library.with_name("libquant_ticks.so"))
+        NativeReplay(replay_library.with_name("libqfe_ticks.so"))
     wrong = tmp_path / "wrong.so"
     subprocess.run(["c++", "-shared", "-fPIC", "-x", "c++", "-", "-o", wrong], check=True,
                    input=b'extern "C" unsigned qfe_replay_abi() { return 42; }')

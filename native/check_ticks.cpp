@@ -3,9 +3,8 @@
 #include <cstring>
 #include <vector>
 
-int main() {
-    if (quant_ticks_scan_v1(nullptr, 0, nullptr) != 0 ||
-        quant_ticks_scan_v1(nullptr, 1, nullptr) != SIZE_MAX) {
+static int check(decltype(&qfe_ticks_scan_v1) scan) {
+    if (scan(nullptr, 0, nullptr) != 0 || scan(nullptr, 1, nullptr) != SIZE_MAX) {
         return 1;
     }
 
@@ -24,12 +23,19 @@ int main() {
         std::memcpy(row + 8, &n, sizeof(n));
         row[32] = snapshots[i];
     }
-    if (quant_ticks_scan_v1(rows.data(), out.size(), out.data()) || expected != out) {
+    if (scan(rows.data(), out.size(), out.data()) || expected != out) {
         return 2;
     }
     rows.back() = 2;
-    if (quant_ticks_scan_v1(rows.data(), out.size(), out.data()) != out.size()) {
+    if (scan(rows.data(), out.size(), out.data()) != out.size()) {
         return 3;
     }
     return 0;
+}
+
+int main() {
+    if (const auto error = check(qfe_ticks_scan_v1)) {
+        return error;
+    }
+    return check(quant_ticks_scan_v1);
 }

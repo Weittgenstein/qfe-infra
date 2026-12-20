@@ -23,8 +23,8 @@ T read(const std::uint8_t* bytes) {
 }
 }
 
-std::size_t quant_ticks_scan_v1(const std::uint8_t* data, std::size_t count,
-                                std::uint8_t* output) noexcept {
+std::size_t qfe_ticks_scan_v1(const std::uint8_t* data, std::size_t count,
+                              std::uint8_t* output) noexcept {
     if (count > SIZE_MAX / width || (count && (!data || !output))) {
         return SIZE_MAX;
     }
@@ -61,4 +61,9 @@ std::size_t quant_ticks_scan_v1(const std::uint8_t* data, std::size_t count,
     } catch (...) {
         return SIZE_MAX;
     }
+}
+
+std::size_t quant_ticks_scan_v1(const std::uint8_t* data, std::size_t count,
+                                std::uint8_t* output) noexcept {
+    return qfe_ticks_scan_v1(data, count, output);
 }

@@ -114,7 +114,9 @@ class NativeScanner:
     def __init__(self, library: str | Path):
         import ctypes
         self._library = ctypes.CDLL(str(Path(library).resolve(strict=True)))
-        fn = self._library.quant_ticks_scan_v1
+        fn = getattr(self._library, "qfe_ticks_scan_v1", None)
+        if fn is None:  # Libraries built before the QFE rename expose only this symbol.
+            fn = self._library.quant_ticks_scan_v1
         fn.argtypes = [np.ctypeslib.ndpointer(dtype=TICK_DTYPE, ndim=1, flags="C_CONTIGUOUS"),
                        ctypes.c_size_t,
                        np.ctypeslib.ndpointer(dtype=np.uint8, ndim=1, flags="C_CONTIGUOUS,WRITEABLE")]
