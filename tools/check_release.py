@@ -43,6 +43,7 @@ SOURCE = re.compile(
     r"|\.github/(?:main-rules\.json|pull_request_template\.md|ISSUE_TEMPLATE/(?:bug_report|model_proposal)\.md)"
     r"|examples/data/(?:DEMO\.csv|(?:futures|instruments)\.json)"
     r"|examples/policy_to_portfolio/(?:README\.md|requirements\.txt|run\.py|verify\.py)"
+    r"|examples/monetary_policy_to_execution/providers\.py"
     r"|native/(?:CMakeLists\.txt|check_(?:ticks|replay)\.cpp|(?:ticks|replay)\.(?:cpp|h))"
     r"|src/(?:quant_engine|qfe_infra)/(?:\w+/)*\w+\.py|src/qfe_infra/DEMO\.csv"
     r"|src/quant_engine/(?:datasets/migrations/\w+\.sql|lab/skills/quant-lab/SKILL\.md"

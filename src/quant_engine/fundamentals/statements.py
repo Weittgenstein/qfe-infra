@@ -69,11 +69,18 @@ COLUMNS = tuple(f.name for f in fields(Statement))
 AMOUNTS = COLUMNS[7:]
 
 
+def require_filing(row):
+    """Reject forecasts even after normalization to the legacy filing schema."""
+    if getattr(row, "projected", False) or row.filing_id == f"projection-{row.fiscal_year}Q{row.quarter}":
+        raise ValueError("Pro forma accounts cannot enter a filing history")
+
+
 def validated(rows):
     """Canonical order. Never resolve conflicting period identities by file order."""
     rows = sorted(rows, key=lambda r: (r.symbol, r.known_at, r.ordinal, r.published_at))
     periods, ids, releases = {}, set(), set()
     for row in rows:
+        require_filing(row)
         period = row.symbol, row.ordinal
         version = period, row.filing_id
         disclosure = period, row.published_at

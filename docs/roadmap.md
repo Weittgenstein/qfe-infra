@@ -28,9 +28,8 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 34A** starts the [fourth cycle](#integrated-economic-research--investment-decision-systems).
-Reject a change in units, population, price basis, clock or probability measure
-unless the study supplies the conversion and its assumptions.
+**Phase 35A**. Load a documented benchmark through a local catalog and
+identify its model revision, inputs and calibration independently of the software version.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -46,7 +45,7 @@ apply to the official example as well as private projects.
 
 | Milestone | Deliverable | Acceptance |
 | --- | --- | --- |
-| 34A–C | Economic quantities, dated research inputs and isolated providers | Reject incompatible quantities. Delay a revision and a parameter update past the close. Reproduce earlier inputs without the generator. |
+| [34A–C](integration.md) | Economic quantities, dated research inputs and isolated providers | Reject incompatible quantities. Delay a revision and a parameter update past the close. Reproduce earlier inputs without the generator. |
 | 35A–C | Local model catalog, lifecycle and portable snapshots | Restore a solution, reject stale inputs and reproduce a filtered forecast without fitting again. |
 | CE18 | Household and macro reference models | Check HANK and Aiyagari benchmarks and a dated RBC posterior. Identify which moments are measured. |
 | 36A–C | Operations, financing and forecast revisions | Reconcile quantities, debt, taxes, working capital and cash across statements. Score each forecast vintage on the first release. |

@@ -3,6 +3,7 @@ recursive-include docs *.md
 include examples/*.py
 include examples/policy_to_portfolio/README.md examples/policy_to_portfolio/requirements.txt
 include examples/policy_to_portfolio/run.py examples/policy_to_portfolio/verify.py
+include examples/monetary_policy_to_execution/providers.py
 include examples/data/DEMO.csv examples/data/futures.json examples/data/instruments.json
 include native/CMakeLists.txt native/ticks.h native/ticks.cpp native/check_ticks.cpp native/replay.h native/replay.cpp native/check_replay.cpp
 include tests/*.py
