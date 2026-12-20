@@ -15,7 +15,7 @@
 本次使用[美联储 2022 SCF](https://www.federalreserve.gov/econres/scf_2022.htm)
 2026-11-18 版的摘要，金额以 2025 年美元表示。它只描述一个修订版的历史截面。
 脚本只读取 SCF，无需 13F、网络或 Julia。在 Python 中将核验过的打开的 ZIP 传给
-[`survey_exposure(archive, *, rate_change, equity_return)`](../src/quant_engine/economics/survey_exposure.py)。
+[`survey_exposure(archive, *, rate_change, equity_return)`](../src/qfe_infra/economics/survey_exposure.py)。
 合成及模型情景均不把一个模型期换算为年或季度。
 
 ## 暴露与假设

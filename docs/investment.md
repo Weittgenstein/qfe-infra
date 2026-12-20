@@ -58,14 +58,14 @@ qₜ = (1+λₜ)(a−b Kₜ) + d β qₜ₊₁          q₈ = s
 
 ## 两套求解与误差
 
-[Julia](../src/quant_engine/economics/julia/investment.jl) 从终点倒推包络导数，
+[Julia](../src/qfe_infra/economics/julia/investment.jl) 从终点倒推包络导数，
 在 Kⱼ=4(j/N)² 的非均匀资本网格上用
 [有序搜索](https://docs.julialang.org/en/v1/base/sort/#Base.Sort.searchsortedlast)
 及线性插值获得下一期导数。先检验两端角点，内点用二分法求一阶条件的根，
 区间长度至多 1e−13，最多 60 步。若丧失凹性、需外推或人工资本边界约束选择则报错。
 给定初始资本后沿真实选择前推，用所得的逐年净流量和终值计算每期价值。
 
-[Python](../src/quant_engine/economics/investment.py) 将所有资本存量写成
+[Python](../src/qfe_infra/economics/investment.py) 将所有资本存量写成
 自由衰减路径加上历史投资的线性映射，直接对八个投资量调用
 [SciPy SLSQP](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html)。
 使用解析目标梯度及约束雅可比，最多 200 步，ftol=1e−13。目标严格凹、可行集凸。

@@ -75,14 +75,14 @@ whole horizon to amortize interface costs. These timings exclude simulation.
 
 ## N3
 
-The [CSV adapter](../src/quant_engine/data.py) prepares columns on the
+The [CSV adapter](../src/qfe_infra/data.py) prepares columns on the
 aligned calendar and publishes one prefix at a time. Scalar reads index a
 column directly. Windows and returned rows are independent copies.
 `latest_symbol_data` materializes a snapshot on request. The undocumented
 `symbol_data` iterator over future rows was removed. Python extensions
 remain trusted code with access to their own process and files.
 
-The [session driver](../src/quant_engine/backtest.py) consumes the market
+The [session driver](../src/qfe_infra/backtest.py) consumes the market
 event, applies opening actions, books each execution before resuming the
 matcher, and drains fixed batches of signals then orders at the close.
 Notifications cannot add or remove queue items. A strategy cannot inject
@@ -104,10 +104,10 @@ The missing price stays missing. See the [gap and cutoff tests](../tests/test_ba
 
 ## N4
 
-The Python [account](../src/quant_engine/portfolio.py) keeps each order's
+The Python [account](../src/qfe_infra/portfolio.py) keeps each order's
 latest immutable update and a separate index of active symbols. An update
 must identify the submitted order before it can release cash. The
-[matcher](../src/quant_engine/execution.py) produces one outcome at a time.
+[matcher](../src/qfe_infra/execution.py) produces one outcome at a time.
 Existing directional and target strategies retain their sizing rules.
 A Python strategy can also call `self.emit_shares(symbol, change)` during
 a trading close. Use a nonzero signed integer. A positive value can add
@@ -131,7 +131,7 @@ below USD 4.52e-10. Both complete N1 table digests were unchanged.
 
 ## N5
 
-Use [ReplayBatch](../src/quant_engine/replay.py) to compare fixed trade
+Use [ReplayBatch](../src/qfe_infra/replay.py) to compare fixed trade
 instructions across accounts with the same prices, settings and capital.
 The following example runs from a checkout after the [N2 build](#n2).
 Omit `library` to run the same API using Python only.

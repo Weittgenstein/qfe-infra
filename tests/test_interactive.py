@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.microstructure.interactive import TARGET, book_session, book_study
+from qfe_infra.microstructure.interactive import TARGET, book_session, book_study
 
 
 def test_manual_first_slice_and_feedback():

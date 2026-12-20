@@ -5,8 +5,8 @@ import pytest
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
-from quant_engine.asset_pricing import evaluate_pricing, fama_macbeth, rolling_exposures
-from quant_engine.econometrics import ols
+from qfe_infra.asset_pricing import evaluate_pricing, fama_macbeth, rolling_exposures
+from qfe_infra.econometrics import ols
 
 
 @pytest.fixture

@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from examples import taq_spreads
-from quant_engine.microstructure.spreads import CLOSE, OPEN, from_archive, study
+from qfe_infra.microstructure.spreads import CLOSE, OPEN, from_archive, study
 
 
 def _trade(when, price="101", symbol="A", **change):

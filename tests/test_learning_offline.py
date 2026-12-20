@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 from scipy.special import softmax
 
-from quant_engine.learning.mdp import HORIZON, rule, sample
-from quant_engine.learning.offline import PENALTY, TAU, evaluate, fit, offline_study
+from qfe_infra.learning.mdp import HORIZON, rule, sample
+from qfe_infra.learning.offline import PENALTY, TAU, evaluate, fit, offline_study
 
 
 @pytest.mark.parametrize("method", ["iql", "cql"])

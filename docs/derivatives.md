@@ -2,7 +2,7 @@
 
 ## Brownian increments and stock paths
 
-The [shared routines](../src/quant_engine/stochastic.py) use model years.
+The [shared routines](../src/qfe_infra/stochastic.py) use model years.
 The numerical grid is independent of exchange sessions. Supply a strictly
 increasing grid starting at zero. Prices are in one currency per share,
 drifts and continuously compounded rates in decimals per year and volatility
@@ -98,7 +98,7 @@ spacing. A forward outside the open interval fails.
 
 The shared `diffusion_generator` centers the first and second derivatives
 on nonuniform nodes and rejects negative off-diagonal weights. The
-[pricing solver](../src/quant_engine/derivatives/difference.py) uses
+[pricing solver](../src/qfe_infra/derivatives/difference.py) uses
 [Rannacher startup](https://people.maths.ox.ac.uk/~gilesm/files/giles_carter.pdf)
 to damp the payoff kink. Four backward Euler half steps replace the first
 two full intervals. Crank–Nicolson covers the rest. Tests compare a small
@@ -144,7 +144,7 @@ with the strike and valuation point on the refinement grids.
 ## Curves and forwards
 
 Run `.venv/bin/python -m examples.forward_carry` from the project root.
-[DiscountCurve](../src/quant_engine/derivatives/curves.py) uses a deterministic
+[DiscountCurve](../src/qfe_infra/derivatives/curves.py) uses a deterministic
 USD money-market account and ACT/365 Fixed. Each synthetic `ParRate` starts
 at par on the UTC valuation date and supplies every coupon date. Use the
 latest observation that day and latest publication for that observation,
@@ -177,7 +177,7 @@ and reinvestment. These realized values are distinct from the zero entry PV.
 ## Dated European surface
 
 Run `.venv/bin/python examples/option_surface.py` with the pricing extra.
-[calibrate_surface](../src/quant_engine/derivatives/surface.py) takes a USD
+[calibrate_surface](../src/qfe_infra/derivatives/surface.py) takes a USD
 curve, a contemporaneous non-dividend spot and timestamped per-share prices
 for one asset. The curve's cutoff also controls quote selection. The example
 is a synthetic snapshot, with no bid/ask spread or stale intraday quotes.
@@ -212,7 +212,7 @@ known model family. It provides no time-series forecast or live market evidence.
 ## European lifecycle
 
 Run `.venv/bin/python examples/option_account.py`. In
-[accounts.options](../src/quant_engine/accounts/options.py), pass an
+[accounts.options](../src/qfe_infra/accounts/options.py), pass an
 `OptionBook` to `replay_option`, then call `reconcile_option(rows, book)`.
 Use one fixed European series and one action-free underlying in USD.
 Supply sessions from the order close to the delivery close, in order.

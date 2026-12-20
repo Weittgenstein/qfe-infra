@@ -10,7 +10,7 @@
 Run linked examples from the checkout with its environment active, for example
 `python examples/nowcast.py`. Follow [CE1 setup](../economics.md#ce1) for the
 Julia solvers and [workflow dependencies](../workflows.md#economic-models-and-policy)
-for Python. The [Julia project](../../src/quant_engine/economics/julia/) contains
+for Python. The [Julia project](../../src/qfe_infra/economics/julia/) contains
 the numerical kernels. The linked Python modules specify inputs and checks.
 Run individual tests with `python -m pytest -q tests/test_policy.py` or substitute
 the linked test file.
@@ -24,8 +24,8 @@ is separate from replay. Keep estimates with their input versions and cutoff.
 
 ### Mixed-frequency GDP nowcasts · Phase 14A–B
 
-The [monthly filter](../../src/quant_engine/economics/nowcast.py) fixes factor
-persistence at 0.6 by default. The [bridge study](../../src/quant_engine/economics/study.py)
+The [monthly filter](../../src/qfe_infra/economics/nowcast.py) fixes factor
+persistence at 0.6 by default. The [bridge study](../../src/qfe_infra/economics/study.py)
 refits quarterly growth on signals available at each update. Run
 [nowcast.py](../../examples/nowcast.py) for synthetic data or supply GDP,
 industrial production and payroll vintages with `--fred`.
@@ -38,7 +38,7 @@ check target maturity. Updates share targets within quarters.
 
 ### Policy surprises · Phase 14C
 
-[Local projections](../../src/quant_engine/economics/policy.py) interact a
+[Local projections](../../src/qfe_infra/economics/policy.py) interact a
 policy surprise with the previous close's regime. Supply closing observations,
 precise announcement times, uncontaminated consensus snapshots and dated
 states from [nowcast.py](../../examples/nowcast.py). The [14C API](../economics.md#14c--政策意外与状态依赖响应)
@@ -56,7 +56,7 @@ Start with the [synthetic margin example](../../tests/test_firm_margins.py).
 For your SEC Company Facts archive and trading sessions, adapt the
 [fiscal calendar](../../examples/real_data_study.py) and enable `include_margins=True`
 in `fiscal_year` as shown in the [14D example](../economics.md#14d--企业定价能力的会计代理).
-[firm_margins](../../src/quant_engine/economics/firms.py) uses dated disclosures
+[firm_margins](../../src/qfe_infra/economics/firms.py) uses dated disclosures
 and computes trailing gross profit over trailing revenue.
 
 **Historical.** AAPL's four FY2023 quarterly profits reconciled to the annual
@@ -66,7 +66,7 @@ identify a markup or cost pass-through.
 
 ### Investor demand elasticity · Phase 14E and CE1
 
-The [holdings estimator](../../src/quant_engine/economics/demand.py) instruments
+The [holdings estimator](../../src/qfe_infra/economics/demand.py) instruments
 log price with a supply shift after investor–asset and date effects. Empirical
 use requires dated positive holdings, compatible splits and a credible exclusion
 restriction. The [13F archive check](../public_surveys.md) alone supplies no such instrument.
@@ -74,7 +74,7 @@ restriction. The [13F archive check](../public_surveys.md) alone supplies no suc
 **Synthetic.** [julia_demand.py](../../examples/julia_demand.py) generates a
 balanced panel with true elasticity −1.2. [IV gave −1.258 versus OLS −0.458](../economics.md#需求的识别条件).
 The [dated panel test](../../tests/test_demand.py) checks revision timing.
-The [Julia replication](../../src/quant_engine/economics/julia/demand.jl) checks
+The [Julia replication](../../src/qfe_infra/economics/julia/demand.jl) checks
 the [point estimate](../economics.md#ce1) after independent demeaning.
 [Bridge tests](../../tests/test_julia_bridge.py) cover alignment. Cross-language
 covariance verification remains open.
@@ -83,7 +83,7 @@ covariance verification remains open.
 
 ### Discrete household saving · CE2
 
-[Aiyagari households](../../src/quant_engine/economics/households.py) have log
+[Aiyagari households](../../src/qfe_infra/economics/households.py) have log
 utility, annual discount factor 0.96, two labor states and no borrowing.
 [households.py](../../examples/households.py) runs a reference replication and
 two grids with labor efficiency normalized to unit mean.
@@ -97,7 +97,7 @@ The grids use teaching calibrations.
 
 ### Continuous household saving · CE3
 
-The [Huggett and Aiyagari benchmarks](../../src/quant_engine/economics/continuous.py)
+The [Huggett and Aiyagari benchmarks](../../src/qfe_infra/economics/continuous.py)
 combine risk aversion 2 with Poisson job transitions. Debt clears at zero net
 supply in Huggett. Aiyagari capital earns its marginal product less depreciation.
 [continuous.py](../../examples/continuous.py) varies both asset nodes and time steps.
@@ -112,7 +112,7 @@ Average improvement leaves local accuracy unresolved.
 
 [dsge.py](../../examples/dsge.py) compares linear and nonlinear responses to a
 technology shock in a fixed-labor real business cycle (RBC) model and a policy
-shock in a sticky-price New Keynesian model. The [calibrations](../../src/quant_engine/economics/dsge.py)
+shock in a sticky-price New Keynesian model. The [calibrations](../../src/qfe_infra/economics/dsge.py)
 share a quarterly discount factor of 0.99 and a 400-period horizon.
 
 **Synthetic.** [Tests](../../tests/test_dsge.py) check determinacy, steady states
@@ -123,7 +123,7 @@ no further surprises and leave stochastic risk corrections open.
 ### Heterogeneous-agent New Keynesian responses · CE5
 
 [hank.py](../../examples/hank.py) solves one- and two-asset overlapping
-generations economies. The [life-cycle design](../../src/quant_engine/economics/hank.py)
+generations economies. The [life-cycle design](../../src/qfe_infra/economics/hank.py)
 assigns eight household types discount factors from 0.91 to 0.98. Each lives
 for two model periods with uninsurable retirement risks.
 
@@ -136,13 +136,13 @@ These local responses depend on the specified policy rule and active constraints
 ### Household interest rate exposure · CE12
 
 [macro_finance.py](../../examples/macro_finance.py) changes who receives
-rate-linked transfers in [two-asset HANK](../../src/quant_engine/economics/macro_finance.py).
+rate-linked transfers in [two-asset HANK](../../src/qfe_infra/economics/macro_finance.py).
 **Synthetic.** Making low-income types pay more under tightening deepened the
 initial consumption decline. [Budget and derivative tests](../../tests/test_macro_finance.py)
 check [15 matched paths](../macro_finance.md#离线结果).
 
 **Historical inputs.** Supply the pinned [2022 SCF](../public_surveys.md) archive
-to [reprice fixed holdings](../../src/quant_engine/economics/survey_exposure.py).
+to [reprice fixed holdings](../../src/qfe_infra/economics/survey_exposure.py).
 Under the model's reset scenario, average interest income net of debt costs
 [changed by +117.37 or −133.93 dollars](../macro_finance.md#可选调查对照)
 depending on repricing assumptions. [Survey checks](../../tests/test_survey_exposure.py)
@@ -151,7 +151,7 @@ verify aggregation. The survey cannot establish consumption responses.
 ### Corporate investment and financing · CE9
 
 [investment.py](../../examples/investment.py) solves an eight-year
-[owner problem](../../src/quant_engine/economics/investment.py) with irreversible
+[owner problem](../../src/qfe_infra/economics/investment.py) with irreversible
 investment, adjustment costs and annual equity financing limits. Reoptimize the
 capital path when the limit changes.
 
@@ -166,8 +166,8 @@ local relaxation. Removing all future caps requires a new solution.
 ### Consumption claims and pricing kernels · CE7
 
 [equilibrium.py](../../examples/equilibrium.py) solves [Lucas trees with additive
-or recursive utility](../../src/quant_engine/economics/equilibrium.py) and a
-[two-household exchange economy](../../src/quant_engine/economics/exchange.py)
+or recursive utility](../../src/qfe_infra/economics/equilibrium.py) and a
+[two-household exchange economy](../../src/qfe_infra/economics/exchange.py)
 with borrowing limits. **Synthetic.** At risk aversion 5 the independent-growth
 [additive benchmark](../equilibrium.md#ce7ad--消费索取权) gives a price–dividend
 ratio of 29.987362. Check [optimality](../../tests/test_equilibrium.py) and
@@ -182,7 +182,7 @@ Four AMZN quarters in 2024, selected survivors and a GDP consumption proxy limit
 ### Portfolio flows and market clearing · CE10
 
 [asset_demand.py](../../examples/asset_demand.py) links CE9 firm values to
-[two funds choosing among 24 stocks and cash](../../src/quant_engine/economics/asset_demand.py).
+[two funds choosing among 24 stocks and cash](../../src/qfe_infra/economics/asset_demand.py).
 The calibration sets substitution elasticities to 1.4 and 2.1. The study
 estimates them with supply instruments and clears fixed share supplies after flows.
 
@@ -195,7 +195,7 @@ in the transfer comparison. Precise clearing leaves parameter uncertainty.
 ### Trading crowding · CE8
 
 [crowding.py](../../examples/crowding.py) solves a deterministic
-[mean field liquidation game](../../src/quant_engine/economics/crowding.py).
+[mean field liquidation game](../../src/qfe_infra/economics/crowding.py).
 Three inventory groups form an atomless population. Agents take aggregate
 trading speed as given when balancing execution costs and inventory penalties.
 
@@ -207,9 +207,9 @@ A strategic trader with market power would face different optimality conditions.
 
 ### Adverse selection and auctions · Phase 14E and CE11
 
-[Binary learning](../../src/quant_engine/economics/information.py) prices each
+[Binary learning](../../src/qfe_infra/economics/information.py) prices each
 order sign by conditional expectation. [liquidity.py](../../examples/liquidity.py)
-adds processing costs and a separate [Gaussian auction](../../src/quant_engine/economics/liquidity.py).
+adds processing costs and a separate [Gaussian auction](../../src/qfe_infra/economics/liquidity.py).
 **Synthetic.** With values 80 and 120 equally likely, 40% informed arrivals and
 zero costs, the [first spread](../liquidity.md#二元价值与连续到达的订单)
 was 16 model dollars. [Tests](../../tests/test_liquidity.py) check dealer transfers and auction slopes.
@@ -224,14 +224,14 @@ identify the informed share.
 ### Structural shock recovery · CE6
 
 [structural_estimation.py](../../examples/structural_estimation.py) estimates
-persistence and innovation scale using [Gaussian filtering](../../src/quant_engine/economics/measurement.py)
-and [posterior quadrature](../../src/quant_engine/economics/estimation.py).
+persistence and innovation scale using [Gaussian filtering](../../src/qfe_infra/economics/measurement.py)
+and [posterior quadrature](../../src/qfe_infra/economics/estimation.py).
 **Synthetic.** [Independent conditioning](../../tests/test_measurement.py)
 checks likelihoods. Across five [RBC and finite HANK paths](../economics.md#参数恢复与先验敏感性)
 the maximum persistence error after 320 periods was 0.1004 for posterior means.
 
 **Historical.** With `--fred` and local GDP vintages, the
-[RBC replay](../../src/quant_engine/economics/structural_study.py) updates
+[RBC replay](../../src/qfe_infra/economics/structural_study.py) updates
 posterior weights after each first release. Against a [frozen AR(1)](../../tests/test_structural_study.py)
 over [30 quarters](../economics.md#按-gdp-首发版本回放), the MAE difference
 was −0.638 percentage points. Its 95% block interval included zero.
@@ -241,7 +241,7 @@ Measurement noise is fixed.
 
 [structural_inference.py](../../examples/structural_inference.py) uses the
 CE11 binary model to compare simulated moments, indirect inference and two
-priors under [known sign error rates](../../src/quant_engine/economics/structural_inference.py).
+priors under [known sign error rates](../../src/qfe_infra/economics/structural_inference.py).
 
 **Synthetic.** [Coverage tests](../../tests/test_structural_inference.py)
 use an enumerable sampling distribution. With 60% informed arrivals and 40%
@@ -254,7 +254,7 @@ the share. The experiment estimates no historical trading parameters.
 
 [empirical_validation.py](../../examples/empirical_validation.py) defaults to
 synthetic data. Supply GDP vintages with `--fred` for [historical replay](../empirical_validation.md#离线复现).
-After 16 training quarters the [comparison](../../src/quant_engine/economics/empirical_validation.py)
+After 16 training quarters the [comparison](../../src/qfe_infra/economics/empirical_validation.py)
 freezes both RBC posterior mixtures and AR(1) coefficients. Updates change only
 filtered states, covariances and lags. [Tests](../../tests/test_empirical_validation.py)
 verify the shared scoring calendar and revision handling.

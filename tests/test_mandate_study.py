@@ -6,9 +6,9 @@ import sys
 import pytest
 
 from examples import paper_management as cli
-from quant_engine import mandate_study as study
-from quant_engine.paper.account import Account
-from quant_engine.paper_management import Rule
+from qfe_infra import mandate_study as study
+from qfe_infra.paper.account import Account
+from qfe_infra.paper_management import Rule
 
 
 def test_annual_supervision_revocation_recovery_and_handover(tmp_path):

@@ -57,13 +57,13 @@ conditional transition probability to get the one-step state price.
 Their sum prices a bond paying one good next year. The stock price
 excludes the current distribution.
 
-[Julia](../src/quant_engine/economics/julia/production_pricing.jl)
+[Julia](../src/qfe_infra/economics/julia/production_pricing.jl)
 solves three investment equations jointly with the household SDF.
 Each equates the marginal cost of investment to the discounted marginal
 value of next period's capital. The call on year 2 distributions enters
 only after the market clears.
 
-[Python](../src/quant_engine/economics/production_pricing.py)
+[Python](../src/qfe_infra/economics/production_pricing.py)
 computes date-zero state prices from path probabilities and marginal
 utilities. At fixed prices it solves the firm's concave quadratic problem
 and recovers consumption demand from lifetime wealth. At each binary
@@ -84,7 +84,7 @@ and primary asset prices unchanged.
 The deterministic control sets productivity to 0.9 and chooses
 endowments to support consumption of three goods at every date. With
 zero inflation, no leverage and no risk, equity and the risk-free bond
-have the same required return. The [Phase 32 functions](../src/quant_engine/corporate/valuation.py)
+have the same required return. The [Phase 32 functions](../src/qfe_infra/corporate/valuation.py)
 give WACC = 1/0.95 − 1. Discount years 1 through 3 once each and add
 the year-zero net payment separately.
 

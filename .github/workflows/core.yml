@@ -45,7 +45,8 @@ jobs:
             tests/test_econometrics_regression.py tests/test_asset_pricing.py \
             tests/test_control.py tests/test_policy_to_portfolio.py \
             tests/test_risk.py tests/test_optimizer.py tests/test_risk_replay.py \
-            tests/test_lab.py tests/test_qah.py tests/test_missions.py
+            tests/test_lab.py tests/test_lab_profiles.py tests/test_lab_mcp.py \
+            tests/test_qah.py tests/test_missions.py
       - name: Reject skipped checks, including missing optional dependencies
         run: |
           python - "$RUNNER_TEMP/core.xml" <<'PY'

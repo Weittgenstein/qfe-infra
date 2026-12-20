@@ -3,7 +3,7 @@ from math import exp
 import numpy as np
 import pytest
 
-from quant_engine.control import Control, Interval, Limits, Market, simulate
+from qfe_infra.control import Control, Interval, Limits, Market, simulate
 
 
 MARKET = Market(.02, [.10, .05], [[.04, .01], [.01, .09]])

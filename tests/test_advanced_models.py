@@ -11,11 +11,11 @@ pytest.importorskip("linearmodels")
 torch = pytest.importorskip("torch")
 from threadpoolctl import threadpool_limits
 
-from quant_engine.experiments.archive import digest
-from quant_engine.ml import advanced as study
-from quant_engine.ml.advanced_neural import price_kernel, pricing_sample
-from quant_engine.research.demo import demo
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments.archive import digest
+from qfe_infra.ml import advanced as study
+from qfe_infra.ml.advanced_neural import price_kernel, pricing_sample
+from qfe_infra.research.demo import demo
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture(scope="module", autouse=True)

@@ -13,7 +13,7 @@
 
 ## 订单簿反馈
 
-[book_study](../src/quant_engine/microstructure/interactive.py) 将相同的外生指令
+[book_study](../src/qfe_infra/microstructure/interactive.py) 将相同的外生指令
 送入三场全新的 [FIFO 模拟](venue.md)。买家缺席、固定买入和根据已见深度买入。
 每场都重新产生订单簿、补单和成交。[历史回放](book_replay.md) 仅重建原始事件，
 不能用已记录的成交强行填充反事实订单。

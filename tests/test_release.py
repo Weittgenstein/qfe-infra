@@ -65,7 +65,7 @@ def test_version_and_expected_build_must_agree(release_files):
     assert check_project(release_files, label)["version"] == label
     with pytest.raises(ValueError, match="Expected version"):
         check_project(release_files, "v" + label)
-    for path, message in (("CITATION.cff", "CITATION"), ("src/quant_engine/_version.py", "Replay")):
+    for path, message in (("CITATION.cff", "CITATION"), ("src/qfe_infra/_version.py", "Replay")):
         with pytest.raises(ValueError, match=message):
             check_project({**release_files, path: release_files[path].replace(label.encode(), b"0.0.0")})
     for bad in (b"v1.0.0", b"1.0.0-rc.1", b"1.0.0+local"):
@@ -136,8 +136,10 @@ def test_metadata_requires_exact_spdx_and_file_list(release_files):
 
 @pytest.mark.parametrize("path", [
     ".env", ".venv/bin/python", "code_reference/event.py", "outputs/results.csv",
-    "market_data/snapshot.json", "src/quant_engine/weights.gguf", "examples/data/AAPL.csv",
-    "src/quant_engine/__pycache__/event.pyc", "src/quant_engine/economics/julia/local.toml",
+    "market_data/snapshot.json", "src/qfe_infra/weights.gguf", "examples/data/AAPL.csv",
+    "src/qfe_infra/__pycache__/event.pyc", "src/qfe_infra/economics/julia/local.toml",
+    "src/qfe_infra/lab/skills/unknown/SKILL.md", "src/quant_engine/lab/skills/quant-lab/SKILL.md",
+    "src/quant_engine/event.py", "src/quant_engine/_version.py", "src/quant_engine/economics/__init__.py",
     ".github/workflows/unreviewed.yml", ".github/ISSUE_TEMPLATE/draft.md", ".github/settings.json",
     "examples/policy_to_portfolio/outputs/summary.json", "examples/policy_to_portfolio/.env",
     "tools/unreviewed.py", "dist/checked/SHA256SUMS",
@@ -173,16 +175,19 @@ def test_reject_ambiguous_or_indirect_source_members(name, kind):
         source_files(data.getvalue(), "dist/")
 
 
-@pytest.mark.parametrize("missing", [None, *LICENSE_FILES])
-def test_reject_incomplete_wheel_licenses_or_checksums(tmp_path, missing):
+@pytest.mark.parametrize("missing", [None, *LICENSE_FILES, "top-level", "qfe command"])
+def test_reject_incomplete_wheel_or_wrong_namespace(tmp_path, missing):
     wheel = tmp_path / "example.whl"
     reference = {"NOTICE.md": b"origin", "LICENSE": b"terms"}
     with zipfile.ZipFile(wheel, "w") as archive:
         for name, data in reference.items():
             if missing != name:
                 archive.writestr("example.dist-info/licenses/" + name, data)
-        archive.writestr("example.dist-info/entry_points.txt", b"qfe = qfe_infra.__main__:main")
-        for key in ("METADATA", "WHEEL", "top_level.txt", "RECORD"):
+        command = b"qfe = qfe_infra.__main__:main"
+        archive.writestr("example.dist-info/entry_points.txt", b"old_" + command if missing == "qfe command" else command)
+        extra = b"economics\n" if missing == "top-level" else b""
+        archive.writestr("example.dist-info/top_level.txt", b"qfe_infra\nquant_engine\n" + extra)
+        for key in ("METADATA", "WHEEL", "RECORD"):
             archive.writestr("example.dist-info/" + key, b"")
     with pytest.raises(ValueError, match=missing or "RECORD"):
         check_wheel(wheel, reference, "example", b"")

@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.allocation import score_factors
-from quant_engine.factors import Factor, FactorEngine, FactorRegistry
-from quant_engine.universe import MarketPanel
+from qfe_infra.allocation import score_factors
+from qfe_infra.factors import Factor, FactorEngine, FactorRegistry
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture

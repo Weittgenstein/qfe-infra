@@ -4,8 +4,8 @@ from math import exp
 import numpy as np
 import pytest
 
-from quant_engine.derivatives import EuropeanOption, black_scholes, finite_difference
-from quant_engine.stochastic import GBM, diffusion_generator
+from qfe_infra.derivatives import EuropeanOption, black_scholes, finite_difference
+from qfe_infra.stochastic import GBM, diffusion_generator
 
 
 Q = GBM(spot=100, volatility=.2, measure="Q", drift=.05)

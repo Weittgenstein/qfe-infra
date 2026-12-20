@@ -5,18 +5,18 @@ import sys
 
 import pytest
 
-from quant_engine.mission_store import MissionStore
-from quant_engine.paper import operations
-from quant_engine.paper.broker import PaperBroker
-from quant_engine.paper.contract import Order
-from quant_engine.paper.feed import synthetic_stream
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.paper import operations
+from qfe_infra.paper.broker import PaperBroker
+from qfe_infra.paper.contract import Order
+from qfe_infra.paper.feed import synthetic_stream
 
 
 CRASH = """
 import os, sys
-from quant_engine.paper import operations
-from quant_engine.paper.broker import PaperBroker
-from quant_engine.paper.feed import synthetic_stream
+from qfe_infra.paper import operations
+from qfe_infra.paper.broker import PaperBroker
+from qfe_infra.paper.feed import synthetic_stream
 
 root, mid, point = sys.argv[1:]
 method = "submit" if point in ("before", "after") else point

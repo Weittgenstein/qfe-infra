@@ -18,9 +18,9 @@ Execution remains simulated even when the inputs are real prices.
 
 ### Factor scores and target orders
 
-[Scoring](../../src/quant_engine/allocation/scoring.py) standardizes eligible
+[Scoring](../../src/qfe_infra/allocation/scoring.py) standardizes eligible
 stocks within each close. Supply dated membership, factor directions and a
-cash reserve. The [planner](../../src/quant_engine/allocation/rebalance.py)
+cash reserve. The [planner](../../src/qfe_infra/allocation/rebalance.py)
 rounds to lots, sells first and caps planned turnover. A zero weight requests
 an exit. Omitting a symbol leaves its position alone.
 
@@ -32,9 +32,9 @@ check that an unfilled sale cannot fund the next buy.
 
 ### Covariance and constrained portfolios
 
-[Risk estimation](../../src/quant_engine/risk/estimate.py) uses common valid
+[Risk estimation](../../src/qfe_infra/risk/estimate.py) uses common valid
 close returns. The example uses 60 sessions, at least 40 observations and
-10% diagonal shrinkage. [Minimum variance, risk parity and mean–variance](../../src/quant_engine/risk/optimizer.py)
+10% diagonal shrinkage. [Minimum variance, risk parity and mean–variance](../../src/qfe_infra/risk/optimizer.py)
 share constraints. Only the last uses forecast magnitudes. Supply historical
 sector membership for sector caps on private data.
 
@@ -47,10 +47,10 @@ can differ after rounding, fees and missed trades.
 
 ### Strategy books and common shocks
 
-Trend, reversal and low-volatility [books](../../src/quant_engine/accounts/sleeves.py)
+Trend, reversal and low-volatility [books](../../src/qfe_infra/accounts/sleeves.py)
 cross opposite orders internally at the next open. Only net trades incur
 commission. [Fixed and minimum-variance budgets](../strategy_books.md)
-use a 45% exposure target. The [stress study](../../src/quant_engine/accounts/strategy_operation.py)
+use a 45% exposure target. The [stress study](../../src/qfe_infra/accounts/strategy_operation.py)
 compares fixed budgets with constrained risk parity and exposure cuts.
 
 **Synthetic and historical.** Run [strategy_books.py](../../examples/strategy_books.py)
@@ -62,7 +62,7 @@ test alarms under specified shocks. They give no estimate of outage frequency.
 
 ### Capacity under borrowing and execution constraints
 
-The [capacity study](../../src/quant_engine/accounts/capacity.py) buys the
+The [capacity study](../../src/qfe_infra/accounts/capacity.py) buys the
 five-session loser and shorts the winner. A square-root impact rule uses
 order size relative to trailing 20-session average volume. Supply raw bars
 and dated stock loan quantities and rates for the historical borrowing case.
@@ -78,7 +78,7 @@ Actual loan terms were missing, so historical capacity remains unknown.
 
 ### Daily equities and corporate actions
 
-The [cash engine](../../src/quant_engine/backtest.py) takes raw USD bars,
+The [cash engine](../../src/qfe_infra/backtest.py) takes raw USD bars,
 dividends and split factors. Signals at the close can fill at a later open
 with configured adverse slippage and commission. [Action tests](../../tests/test_corporate_actions.py)
 check the event order.
@@ -93,9 +93,9 @@ a buy or partial sale at the same open, including slippage and fees.
 
 ### Futures clearing and roll
 
-[Expiry-specific inputs](../../src/quant_engine/futures.py) require trading
+[Expiry-specific inputs](../../src/qfe_infra/futures.py) require trading
 sessions, contract terms, dated settlements and margin schedules.
-[Clearing](../../src/quant_engine/accounts/clearing.py) banks variation against
+[Clearing](../../src/qfe_infra/accounts/clearing.py) banks variation against
 the previous settlement and records corrections when visible. The account
 earmarks initial margin in cash. Each roll leg has its own execution price.
 
@@ -107,7 +107,7 @@ cents. No exchange-specific spread margin offsets are assumed.
 
 ### Margin loans and forced liquidation
 
-The [equity margin ledger](../../src/quant_engine/accounts/equity.py) requires
+The [equity margin ledger](../../src/qfe_infra/accounts/equity.py) requires
 session quotes in whole cents, stock loan limits and a house policy.
 Debit and borrow charges accrue separately by actual days over 365.
 A maintenance breach triggers liquidation at subsequent available opens.
@@ -122,7 +122,7 @@ The policy excludes dividends and splits and models no particular broker.
 ### Partial fills and linked orders
 
 Supply exogenous opening capacity to slice an order. Amendments preserve past
-fills and cumulative fees. A [paired order](../../src/quant_engine/accounts/groups.py)
+fills and cumulative fees. A [paired order](../../src/qfe_infra/accounts/groups.py)
 can fill both legs at one open. A linked child waits until the parent's full
 execution and another close decision.
 
@@ -138,9 +138,9 @@ Neither mode guarantees atomic execution.
 
 ### Feed integrity and displayed depth
 
-[Sequence checks](../../src/quant_engine/ticks.py) track venue and channel in
+[Sequence checks](../../src/qfe_infra/ticks.py) track venue and channel in
 receive order. Supply normalized messages on synchronized clocks.
-[Book replay](../../src/quant_engine/microstructure/book.py) reconstructs L1
+[Book replay](../../src/qfe_infra/microstructure/book.py) reconstructs L1
 quotes, L2 price levels or L3 queues. Gaps invalidate depth and order-flow
 history until a covering snapshot arrives.
 
@@ -153,7 +153,7 @@ cover headers alone.
 
 ### Trade signs and spreads
 
-[Spread decomposition](../../src/quant_engine/microstructure/spreads.py)
+[Spread decomposition](../../src/qfe_infra/microstructure/spreads.py)
 infers direction from transaction price relative to the strictly earlier
 national best bid and offer midpoint. The main comparison uses a five-minute
 horizon and a 60-second quote age limit.
@@ -167,9 +167,9 @@ identify causal impact or venue queue positions.
 
 ### Queue priority and liquidity feedback
 
-The [FIFO auction](../../src/quant_engine/microstructure/venue.py) separates
+The [FIFO auction](../../src/qfe_infra/microstructure/venue.py) separates
 order arrival, public updates and private receipts. Specify latency, tick
-fees and replenishment rules. [Reactive buyers](../../src/quant_engine/microstructure/interactive.py)
+fees and replenishment rules. [Reactive buyers](../../src/qfe_infra/microstructure/interactive.py)
 act on delayed visible depth. Rebuild the market for each alternative policy.
 
 **Synthetic.** Run [venue.py](../../examples/venue.py) for a cancellation
@@ -181,7 +181,7 @@ verify matching. Arrival order and replenishment are assumed.
 
 ### Finite populations and price impact
 
-Ten traders in the [population model](../../src/quant_engine/microstructure/population.py)
+Ten traders in the [population model](../../src/qfe_infra/microstructure/population.py)
 execute continuous quantities over 16 steps. Fixed schedules use the
 [mean field benchmark](../crowding.md). Adaptive traders observe external
 flow and replan with fixed persistence of 0.65. Supply impact assumptions
@@ -198,10 +198,10 @@ equilibrium remains unsolved.
 
 ### Acknowledgments and account reconciliation
 
-The [local broker workflow](../../src/quant_engine/paper/operations.py)
+The [local broker workflow](../../src/qfe_infra/paper/operations.py)
 queries uncertain submissions before retrying. The [lost-reply drill](../paper.md#可复现的进程演练)
 recovers six synthetic fills and USD 20.42 in fees. The
-[persistent study](../../src/quant_engine/paper/study.py) compares the daily
+[persistent study](../../src/qfe_infra/paper/study.py) compares the daily
 engine, paper ledger and a separate decimal calculation.
 
 **Synthetic and historical.** Run [account_integrity.py](../../examples/account_integrity.py)
@@ -212,8 +212,8 @@ delivery limit conclusions to accounting consistency.
 
 ### Scheduled supervision and recovery
 
-[Supervision](../../src/quant_engine/paper/account.py) checks grant expiry
-and missed intervals. [Restoration](../../src/quant_engine/paper/recovery.py)
+[Supervision](../../src/qfe_infra/paper/account.py) checks grant expiry
+and missed intervals. [Restoration](../../src/qfe_infra/paper/recovery.py)
 requires a trusted backup and independently retained latest checksum.
 Existing authorizations and working orders are revoked on recovery.
 

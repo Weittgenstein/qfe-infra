@@ -17,7 +17,7 @@ base=market_data/expansion
 .venv/bin/python -m pytest -q tests/test_capacity.py
 ```
 
-[Python API](../src/quant_engine/accounts/capacity.py) 为
+[Python API](../src/qfe_infra/accounts/capacity.py) 为
 `capacity_study(snapshot=None, symbols=None, *, offers=())`，返回摘要和五张表。
 CLI 输出到 `outputs/capacity/<运行编号>`。检查 `summary.json` 的规则、情景、输入哈希、
 代码版本和通过档位。以 `plan.csv` 复核订单方向和数据窗口，以 `orders.csv` 查逐腿
@@ -69,7 +69,7 @@ day,symbol,published_at,available_at,shares,annual
 本研究没有用 [CE11](liquidity.md) 的拍卖斜率或事后 TAQ 价差来拟合历史日线。
 初始和维持保证金分别为 50%、25%，每股佣金 0.01 美元，每单最低 1 美元。
 用前收盘的现金借款和卖空市值按自然日计息，ACT/365，按账户约定四舍五入至美分。
-[有理数复算](../src/quant_engine/accounts/audit.py)独立检查现金、持仓、费用、保证金和净值。
+[有理数复算](../src/qfe_infra/accounts/audit.py)独立检查现金、持仓、费用、保证金和净值。
 
 按[实施差额](https://www.cfainstitute.org/sites/default/files/-/media/documents/book/curriculum-update/2020-cfa-program-curriculum-changes.pdf#page=157)
 比较决策价立即全部成交与模拟账本。令 Q、q 为带方向的目标、成交股数，D、O、P、M 为

@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.experiments.multiplicity import block_tests, noise_study
+from qfe_infra.experiments.multiplicity import block_tests, noise_study
 
 
 def test_block_tests_match_manual_joint_draws_and_keep_missing():

@@ -22,7 +22,7 @@ schedule, growth cases and peer data.
 
 ### Cash flows and discounting
 
-The [Python API](../src/quant_engine/corporate/valuation.py) accepts
+The [Python API](../src/qfe_infra/corporate/valuation.py) accepts
 effective rates as decimals. `dcf` discounts the first payment for one
 period. An optional terminal value at the last payment date represents
 all subsequent cash flows. Subtract an initial outlay separately.
@@ -57,7 +57,7 @@ with the study.
 
 ### Dated costs and annual refinancing
 
-`capital_cost` selects each [estimate](../src/quant_engine/corporate/valuation.py)
+`capital_cost` selects each [estimate](../src/qfe_infra/corporate/valuation.py)
 only after both publication and availability. The latest observation wins,
 then its latest publication. A tie fails. At the February 28, 2025 cutoff
 the synthetic risk-free rate is 4%, the levered equity beta is 1.2 and
@@ -209,7 +209,7 @@ differs from the annual market leverage reset in Phase 32.
 
 ### Auditing transfers
 
-The [policy module](../src/quant_engine/corporate/policy.py) treats a
+The [policy module](../src/qfe_infra/corporate/policy.py) treats a
 payment to an investor as positive. At inception both lenders and owners
 contribute funds. On every date, equity cash, lender cash, tax and fees
 must sum to operating cash less investment. The lender earns the safe

@@ -15,7 +15,7 @@ def test_six_trials_match_cli_across_process_restarts(tmp_path):
 
 
 def test_read_only_cli_discovery_and_invalid_stdin_are_safe(tmp_path):
-    cmd = [sys.executable, "-m", "quant_engine.lab", "--root", str(tmp_path), "--read-only"]
+    cmd = [sys.executable, "-m", "qfe_infra.lab", "--root", str(tmp_path), "--read-only"]
     schemas = json.loads(subprocess.check_output(cmd + ["--describe"]))
     assert [o["name"] for o in schemas["operations"]] == ["show"]
     for text, code in [('{"operation":"run","instruction":"private"}', "denied"),

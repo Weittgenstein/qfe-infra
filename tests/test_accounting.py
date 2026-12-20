@@ -2,8 +2,8 @@ from dataclasses import replace
 
 import pytest
 
-from quant_engine import Backtest
-from quant_engine.event import FillEvent, OrderEvent
+from qfe_infra import Backtest
+from qfe_infra.event import FillEvent, OrderEvent
 
 
 def test_duplicate_fill_is_idempotent_and_conflicting_duplicate_fails(make_config):

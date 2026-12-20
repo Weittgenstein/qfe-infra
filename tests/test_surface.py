@@ -3,8 +3,8 @@ from dataclasses import replace
 import pytest
 
 from examples.option_surface import inputs
-from quant_engine.derivatives import EuropeanOption, black_scholes, calibrate_surface, greeks
-from quant_engine.stochastic import GBM
+from qfe_infra.derivatives import EuropeanOption, black_scholes, calibrate_surface, greeks
+from qfe_infra.stochastic import GBM
 
 
 @pytest.mark.parametrize("kind", ["call", "put"])

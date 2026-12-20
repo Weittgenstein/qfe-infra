@@ -40,7 +40,7 @@ the larger request fills only six lots and expires the remainder.
 
 Retain separate schedulers and accounts. Share deterministic ordering
 tests, cutoff checks, explicit array ownership, versioned native calls
-and independent reconciliation. The [book](../src/quant_engine/microstructure/book.py)
+and independent reconciliation. The [book](../src/qfe_infra/microstructure/book.py)
 already uses the streaming tick tracker. Keep the two batch interfaces
 distinct. Packed message headers carry sequence domains and dual clocks.
 The cash replay consumes aligned price matrices and signed shares.

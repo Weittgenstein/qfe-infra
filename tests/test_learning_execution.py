@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.learning import execution as ex
+from qfe_infra.learning import execution as ex
 
 
 def test_forecasts_and_catch_up_before_the_deadline():

@@ -7,11 +7,11 @@ from threading import Event
 import pandas as pd
 import pytest
 
-from quant_engine.experiments import Registry, factors
-from quant_engine.experiments.archive import digest
-from quant_engine.lab import Caller, LabTools, Mission, Receipt, VERSION
-from quant_engine.lab import service
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments import Registry, factors
+from qfe_infra.experiments.archive import digest
+from qfe_infra.lab import Caller, LabTools, Mission, Receipt, VERSION
+from qfe_infra.lab import service
+from qfe_infra.universe import MarketPanel
 
 
 ALL = frozenset({"declare", "run", "replay", "show"})

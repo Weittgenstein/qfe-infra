@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.optimize import brentq
 
-from quant_engine.control import Limits, solve_costs
+from qfe_infra.control import Limits, solve_costs
 
 
 def solve(cost=.01, **kwargs):

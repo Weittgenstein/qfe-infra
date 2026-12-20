@@ -214,7 +214,7 @@ Phase 14 提供可按历史时点重建的状态与经验基准。CE4、CE5 先�
 之后可离线执行第二条命令。
 
 ```bash
-JULIA_DEPOT_PATH="$PWD/outputs/ce-depot:" julia --startup-file=no --project=src/quant_engine/economics/julia -e 'using Pkg; Pkg.instantiate()'
+JULIA_DEPOT_PATH="$PWD/outputs/ce-depot:" julia --startup-file=no --project=src/qfe_infra/economics/julia -e 'using Pkg; Pkg.instantiate()'
 OPENBLAS_NUM_THREADS=1 .venv/bin/python examples/julia_demand.py
 ```
 
@@ -404,7 +404,7 @@ Julia 分别差分家庭和宏观模块，解资产市场隐函数的线性系�
   结构冲击和测量误差，更不能据此识别偏好或政策效应。
 
 按 [CE1](#ce1) 配置 Julia，并安装 Python 的 `.[econometrics]`。
-[measurement.rbc_systems](../src/quant_engine/economics/measurement.py) 只把参数网格送入
+[measurement.rbc_systems](../src/qfe_infra/economics/measurement.py) 只把参数网格送入
 Julia。观测留在 Python，采用 [statsmodels KalmanFilter](https://www.statsmodels.org/v0.14.6/generated/statsmodels.tsa.statespace.kalman_filter.KalmanFilter.html)
 的前向递推，以零均值和 σ²P 初始化，不做平滑。要求连续完整的观测。
 `check_filter` 对小样本的联合正态协方差做 Cholesky 分解，逐期核对预测、方差、
@@ -413,7 +413,7 @@ Julia。观测留在 Python，采用 [statsmodels KalmanFilter](https://www.stat
 ### 参数恢复与先验敏感性
 
 运行 `.venv/bin/python examples/structural_estimation.py`，或调用
-[recovery_study](../src/quant_engine/economics/estimation.py)。在 `outputs/estimation` 下
+[recovery_study](../src/qfe_infra/economics/estimation.py)。在 `outputs/estimation` 下
 查看 summary.json、observations.csv、conditioning.csv 和 recovery.csv。
 
 在 (ρ, log σ) 上用二维梯形求积和 log-sum-exp 计算归一化后验。
@@ -442,7 +442,7 @@ CE5 限合成实验。用已验证的 12 期产出响应矩阵乘以 (1,ρ,…,�
 
 沿用 [14B](#14b--离线-gdp-研究) 的 A191RL1Q225SBEA 归档。只用 GDP，所有模型共享相同
 信息集和预测时点。以下命令仅读本地数据，`GDP_GROWTH` 指向含 manifest.json 和
-response.json 的目录。Python 入口是 [vintage_study](../src/quant_engine/economics/structural_study.py)。
+response.json 的目录。Python 入口是 [vintage_study](../src/qfe_infra/economics/structural_study.py)。
 
 ```bash
 .venv/bin/python examples/structural_estimation.py --fred "$GDP_GROWTH"

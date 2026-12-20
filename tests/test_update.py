@@ -5,8 +5,8 @@ from urllib.error import HTTPError
 
 import pytest
 
-from quant_engine.datasets.providers.tiingo import TiingoClient
-from quant_engine.datasets.update import plan_update, run_update
+from qfe_infra.datasets.providers.tiingo import TiingoClient
+from qfe_infra.datasets.update import plan_update, run_update
 
 START, END = date(2024, 1, 5), date(2024, 1, 10)
 TOKEN = "test-token-private"
@@ -93,7 +93,7 @@ def test_stop_on_account_errors(code, tmp_path):
 def test_budget_includes_retries_and_throttles(monkeypatch, tmp_path):
     store = Store()
     delays = []
-    monkeypatch.setattr("quant_engine.datasets.providers.tiingo.time.monotonic", lambda: 100)
+    monkeypatch.setattr("qfe_infra.datasets.providers.tiingo.time.monotonic", lambda: 100)
     client = TiingoClient(TOKEN, _opener=Responses(503, meta("AAA")), _sleep=delays.append,
                           min_interval=2, max_requests=2)
     run = run_update(plan(store), client, store=store, archive_root=tmp_path)

@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from quant_engine import allocation_benchmark as ab
-from quant_engine.experiments.archive import digest
-from quant_engine.portfolio_mission import Constant, Intent
+from qfe_infra import allocation_benchmark as ab
+from qfe_infra.experiments.archive import digest
+from qfe_infra.portfolio_mission import Constant, Intent
 
 
 def test_pinned_tasks_and_balanced_boundary_cases(monkeypatch):
@@ -107,8 +107,8 @@ def test_failure_preserves_prior_rejections(tmp_path):
 
 
 def test_pre_dispatch_expiry_is_not_an_order_or_lost_reply(tmp_path, monkeypatch):
-    from quant_engine.paper import operations
-    from quant_engine.paper_mission import _Agent
+    from qfe_infra.paper import operations
+    from qfe_infra.paper_mission import _Agent
 
     check = _Agent.check
 
@@ -139,7 +139,7 @@ def test_model_cannot_replace_host_request_by_mutating_view(tmp_path):
 
 
 def test_unverifiable_rollback_stops_mission_but_preserves_measured_latency(tmp_path, monkeypatch):
-    from quant_engine import mission_clock, portfolio_mission
+    from qfe_infra import mission_clock, portfolio_mission
 
     monkeypatch.setattr(mission_clock, "_boot_clock", lambda: None)
 

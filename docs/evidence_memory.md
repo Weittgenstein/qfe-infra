@@ -1,7 +1,7 @@
 # LLM13 · 跨任务证据记忆
 
 [LLM4](llm_agents.md#llm4) 的 SQLite 仍归单个任务所有。独立的
-[EvidenceMemory](../src/quant_engine/evidence_memory.py) 只接收宿主选择并核验的来源。
+[EvidenceMemory](../src/qfe_infra/evidence_memory.py) 只接收宿主选择并核验的来源。
 另一个任务取得有时点、有版本的引用，可以据此判断某个试验此前能否计算。
 来源任务、授权范围和字节预算都由宿主确定。未授权跨任务共享时，原有 QAH 行为不变。
 
@@ -45,8 +45,8 @@ expected = {row.topic: data for row, data in research_sources(root, sender)}
 assert view.verify(context.items[0].ref, source=expected[topic]).topic == topic
 ```
 
-- `research_sources` 读取 [MissionStore](../src/quant_engine/mission_store.py) 校验的终态，
-  重新核验工具日志摘要和 [research_mission.audit](../src/quant_engine/research_mission.py)
+- `research_sources` 读取 [MissionStore](../src/qfe_infra/mission_store.py) 校验的终态，
+  重新核验工具日志摘要和 [research_mission.audit](../src/qfe_infra/research_mission.py)
   返回的全族、成熟日期、失败原因、引用及重放结果。不读可重建的 `summary.json`。
   只投影“候选具有足够历史计算验证期 Rank IC”这一命题。来源字节保留实验、输入和计划摘要，
   试验与重放编号、结果摘要、原因和天数。模型看不到效应大小或检验结果。

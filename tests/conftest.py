@@ -5,7 +5,7 @@ import sys
 import pandas as pd
 import pytest
 
-from quant_engine import BacktestConfig
+from qfe_infra import BacktestConfig
 
 
 @pytest.fixture

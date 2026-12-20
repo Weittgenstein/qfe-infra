@@ -2,10 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.experiments import FactorTrial, Registry
-from quant_engine.factors import FactorEngine, audit_factors, compile_expression
-from quant_engine.research.demo import demo
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments import FactorTrial, Registry
+from qfe_infra.factors import FactorEngine, audit_factors, compile_expression
+from qfe_infra.research.demo import demo
+from qfe_infra.universe import MarketPanel
 
 
 def test_equivalence_gaps_and_prefix(tmp_path):

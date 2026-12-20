@@ -5,7 +5,7 @@
 
 ## 18A · 匹配方差与期限溢价
 
-[接口](../src/quant_engine/joint/premia.py)接收 [带版本观测](real_data.md) 与
+[接口](../src/qfe_infra/joint/premia.py)接收 [带版本观测](real_data.md) 与
 [同日曲线和报价](derivatives.md#curves-and-forwards)。`premia_study()` 提供两个合成例子。
 安装 Python 的 `.[econometrics]`。没有引入期权链或调查数据订阅。
 
@@ -43,7 +43,7 @@ P 下未来活动指标按 .8 衰减，常数项平移使下一期预测等于�
 
 ## 18B · 非线性组合重估
 
-[revalue](../src/quant_engine/joint/revaluation.py) 接收逐日 P 场景和同一无股息标的的
+[revalue](../src/qfe_infra/joint/revaluation.py) 接收逐日 P 场景和同一无股息标的的
 欧式 `Leg` 列表。初始时按模型市值建立外生头寸，允许分数股、卖空和现金借款。
 每个收盘以当前状态重设 Q 曲线和波动率期限结构。剩余 T 年的零息收益率为
 r(1+.15T)，隐含波动率为 v√(1+.2T)，行权价方向平坦。
@@ -69,7 +69,7 @@ r(1+.15T)，隐含波动率为 v√(1+.2T)，行权价方向平坦。
 参见[三项指标的独立复算](research_evidence.md#recompute-the-three-scores)，直接从导出的样本、
 定价核及买入额重算定价误差、预测误差和消费等价。
 
-[policy_study](../src/quant_engine/joint/policy.py) 固定两个时间点。先在
+[policy_study](../src/qfe_infra/joint/policy.py) 固定两个时间点。先在
 2021-12-31 23:59:59 UTC 以 [CE6](economics.md#ce6) 的平坦先验估计 RBC 冲击。
 采用 29 期模拟增长（种子 1804），或 2014Q3–2021Q3 实际 GDP 的首次可见数值。
 把生产率持续性和创新标准差的后验均值分别代入 [CE7](equilibrium.md) 的 ρ

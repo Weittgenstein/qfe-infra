@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from quant_engine.datasets.macro import (
+from qfe_infra.datasets.macro import (
     Consensus, Observation, TreasuryCurve, event_calendar, fred, vintage,
 )
 

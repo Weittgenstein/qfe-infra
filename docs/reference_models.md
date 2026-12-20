@@ -7,7 +7,7 @@ at a particular date. CE18 exercises these distinctions on three models.
 
 ## Run offline
 
-The [catalog](../src/quant_engine/economics/reference.py) requires only the base
+The [catalog](../src/qfe_infra/economics/reference.py) requires only the base
 installation. To solve a model, use a source checkout, the [CE1 Julia
 environment](economics.md#ce1) and the econometrics extra. The GDP and survey
 options read previously archived data. The example never downloads them.
@@ -125,7 +125,7 @@ two-asset benchmark. Income profiles can change which constraints matter.
 
 ## GDP posterior and filtered state
 
-[CE18 GDP tools](../src/quant_engine/economics/reference_gdp.py) use the
+[CE18 GDP tools](../src/qfe_infra/economics/reference_gdp.py) use the
 [CE14](empirical_validation.md) measurement model and first-release calendar.
 With an archived set of observations `rows`, a typical study uses the following calls.
 

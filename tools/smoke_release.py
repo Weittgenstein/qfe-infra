@@ -35,12 +35,26 @@ def smoke(folder):
     label = verify_install(folder, distribution("qfe-infra"))
     import qfe_infra
     import quant_engine
+    from qfe_infra import event
+    from quant_engine import event as legacy_event
 
     if (qfe_infra.__version__ != label or quant_engine.__version__ != label
             or qfe_infra.Backtest is not quant_engine.Backtest
-            or not Path(qfe_infra.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())):
+            or not qfe_infra.Backtest.__module__.startswith("qfe_infra.")
+            or event is not legacy_event or event.FillEvent.__module__ != "qfe_infra.event"
+            or not all(Path(m.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+                       for m in (qfe_infra, quant_engine, event))):
         raise ValueError("Expected both import names to use the installed implementation")
     with as_file(files("qfe_infra").joinpath("DEMO.csv")) as bars, TemporaryDirectory() as work:
+        # Simulate an old archive loading the legacy class before any public import.
+        legacy_first = """
+import pickle
+saved = pickle.loads(b"cquant_engine.event\\nFillEvent\\n.")
+from qfe_infra.event import FillEvent
+if saved is not FillEvent or FillEvent.__module__ != 'qfe_infra.event':
+    raise SystemExit("Legacy class did not resolve to the installed implementation")
+"""
+        subprocess.run([sys.executable, "-I", "-c", legacy_first], cwd=work, check=True)
         result = qfe_infra.Backtest(qfe_infra.BacktestConfig(bars.parent, ("DEMO",))).simulate_trading()
         if (result.metadata["engine_version"] != label or len(result.fills) != 1
                 or result.fills.iloc[0].quantity != 100 or result.fills.iloc[0].fill_price != 103

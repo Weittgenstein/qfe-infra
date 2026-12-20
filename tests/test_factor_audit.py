@@ -4,8 +4,8 @@ import pandas as pd
 import pytest
 
 from examples.run_factors import synthetic_panel
-from quant_engine.factors import Factor, FactorEngine, audit_factors, preprocess
-from quant_engine.universe import MarketPanel, UniverseChange
+from qfe_infra.factors import Factor, FactorEngine, audit_factors, preprocess
+from qfe_infra.universe import MarketPanel, UniverseChange
 
 
 def test_entire_catalog_and_preprocessing_on_long_history(tmp_path):

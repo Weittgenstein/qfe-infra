@@ -6,15 +6,15 @@ import sys
 
 import pytest
 
-from quant_engine import qah
-from quant_engine.experiments.archive import digest
-from quant_engine.mission_store import MissionStore
-from quant_engine.paper import operations as op
-from quant_engine.paper.broker import PaperBroker
-from quant_engine.paper.contract import Disconnected
-from quant_engine.paper.feed import synthetic_stream
-from quant_engine.paper_mission import resume_paper, start_paper
-from quant_engine.portfolio_mission import (DEFAULT, Constant, Intent, resume_portfolio, start_portfolio)
+from qfe_infra import qah
+from qfe_infra.experiments.archive import digest
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.paper import operations as op
+from qfe_infra.paper.broker import PaperBroker
+from qfe_infra.paper.contract import Disconnected
+from qfe_infra.paper.feed import synthetic_stream
+from qfe_infra.paper_mission import resume_paper, start_paper
+from qfe_infra.portfolio_mission import (DEFAULT, Constant, Intent, resume_portfolio, start_portfolio)
 
 
 GRANT = op.Grant(account="dedicated", clock="replay")
@@ -212,7 +212,7 @@ def test_manifest_cannot_be_replaced_with_different_intent(tmp_path):
 
 def test_cli_authorization_and_external_worker_restart(tmp_path):
     def cli(*args, rc=0):
-        result = subprocess.run([sys.executable, "-m", "quant_engine.paper", "--root", tmp_path, *args],
+        result = subprocess.run([sys.executable, "-m", "qfe_infra.paper", "--root", tmp_path, *args],
                                 capture_output=True, text=True, timeout=30)
         assert result.returncode == rc, result.stderr
         return json.loads(result.stdout)

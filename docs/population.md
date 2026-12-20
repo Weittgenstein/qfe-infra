@@ -1,6 +1,6 @@
 # Phase 20C · 有限人口的交易拥挤
 
-[population_study](../src/quant_engine/microstructure/population.py) 复用 [CE8](crowding.md)
+[population_study](../src/qfe_infra/microstructure/population.py) 复用 [CE8](crowding.md)
 的 NumPy 参考解，在一个模型日内比较固定计划与随观测调整的计划。这里用解析冲击函数
 描述交易者间的价格反馈。成交量连续、全部成交，不包含撮合、排队或费用模型。
 实验使用合成冲击，未拟合历史冲击参数。

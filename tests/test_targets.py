@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.allocation import top_k_weights
+from qfe_infra.allocation import top_k_weights
 
 
 @pytest.fixture
@@ -53,9 +53,9 @@ def test_invalid_scores(scores):
 
 
 def test_full_grid_excludes_suspended_stock_and_retains_empty_day(make_config):
-    from quant_engine.allocation import score_factors
-    from quant_engine.factors import Factor, FactorEngine, FactorRegistry
-    from quant_engine.universe import MarketPanel, UniverseChange
+    from qfe_infra.allocation import score_factors
+    from qfe_infra.factors import Factor, FactorEngine, FactorRegistry
+    from qfe_infra.universe import MarketPanel, UniverseChange
 
     changes = []
     for symbol, price in (("A", 10), ("B", 20), ("C", 30)):

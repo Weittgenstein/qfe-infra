@@ -2,10 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.experiments.screening import _rank_information, screen
-from quant_engine.factors import FactorEngine, compile_expression
-from quant_engine.research.demo import demo
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments.screening import _rank_information, screen
+from qfe_infra.factors import FactorEngine, compile_expression
+from qfe_infra.research.demo import demo
+from qfe_infra.universe import MarketPanel
 
 
 def test_partial_spearman_matches_separate_regressions():

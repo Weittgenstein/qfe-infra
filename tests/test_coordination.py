@@ -6,14 +6,14 @@ import sys
 
 import pytest
 
-from quant_engine.coordination import ReviewPair, ReviewView, review_view
-from quant_engine.experiments.archive import digest
-from quant_engine.lab import synthetic_tools
-from quant_engine.mission_store import MissionStore
-from quant_engine.qah import Budget, Decision, Scripted, cancel_mission, create_mission, resume_mission
-from quant_engine.research_memory import CUTOFF
-from quant_engine.research_mission import ResearchPolicy, VERDICTS, run_research, start_research
-from quant_engine.wake import Release, Subscription, notify
+from qfe_infra.coordination import ReviewPair, ReviewView, review_view
+from qfe_infra.experiments.archive import digest
+from qfe_infra.lab import synthetic_tools
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.qah import Budget, Decision, Scripted, cancel_mission, create_mission, resume_mission
+from qfe_infra.research_memory import CUTOFF
+from qfe_infra.research_mission import ResearchPolicy, VERDICTS, run_research, start_research
+from qfe_infra.wake import Release, Subscription, notify
 
 
 class Judge:
@@ -120,7 +120,7 @@ def test_offline_review(tmp_path):
 
 
 def test_deadline_during_review_prevents_publication(tmp_path, monkeypatch):
-    from quant_engine import qah
+    from qfe_infra import qah
 
     class SlowReview:
         def decide(self, observation):

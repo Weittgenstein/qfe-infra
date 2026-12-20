@@ -91,13 +91,13 @@ def test_cash_settled_put_and_corporate_actions():
 def test_missing_forecasts_do_not_liquidate(make_config):
     import numpy as np
     pytest.importorskip("sklearn")
-    from quant_engine.factors import FactorEngine
-    from quant_engine.ml import FeatureSpec
-    from quant_engine.ml.models import ModelSpec
-    from quant_engine.ml.replay import forecast_config
-    from quant_engine.ml.rolling import walk_forward
-    from quant_engine.risk.replay import _replay_verified
-    from quant_engine.universe import MarketPanel
+    from qfe_infra.factors import FactorEngine
+    from qfe_infra.ml import FeatureSpec
+    from qfe_infra.ml.models import ModelSpec
+    from qfe_infra.ml.replay import forecast_config
+    from qfe_infra.ml.rolling import walk_forward
+    from qfe_infra.risk.replay import _replay_verified
+    from qfe_infra.universe import MarketPanel
 
     symbols = ("B", "A", "C", "D")
     cfg = make_config(opens=range(100, 160), symbols=symbols, alignment="union", max_turnover=.25)

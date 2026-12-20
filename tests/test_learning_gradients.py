@@ -5,7 +5,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from quant_engine.learning import gradients as g
+from qfe_infra.learning import gradients as g
 
 
 def test_riccati_and_bounded_actions_by_exhaustive_innovations():

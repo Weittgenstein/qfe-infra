@@ -11,8 +11,8 @@ pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
 from examples.empirical_pricing import main
-from quant_engine.asset_pricing.empirical import Design, paired_pricing, run_empirical, synthetic
-from quant_engine.asset_pricing.french import (
+from qfe_infra.asset_pricing.empirical import Design, paired_pricing, run_empirical, synthetic
+from qfe_infra.asset_pricing.french import (
     ANNUAL, ARCHIVES, DAILY, MONTHLY, read_french, reconstruct, replication,
 )
 
@@ -227,7 +227,7 @@ def test_archive_round_trip_percent_rf_sentinels_and_offline_report(tmp_path, ca
 
 def test_daily_diagnostic_preserves_real_disagreements_without_changing_monthly_results(tmp_path):
     pytest.importorskip("exchange_calendars")
-    from quant_engine.datasets.calendar import expected_sessions
+    from qfe_infra.datasets.calendar import expected_sessions
     sample = synthetic(periods=48)
     sessions = sorted(expected_sessions("XNYS", sample.legs.index[0].replace(day=1).date(),
                                         sample.legs.index[-1].date()))

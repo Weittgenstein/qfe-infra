@@ -11,9 +11,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.economics import asset_demand as ad
-from quant_engine.economics._asset_iv import anderson_rubin, identify
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra.economics import asset_demand as ad
+from qfe_infra.economics._asset_iv import anderson_rubin, identify
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 def test_cobb_douglas_weights_clear_exactly_and_scale_in_dollars():

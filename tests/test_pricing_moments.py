@@ -5,8 +5,8 @@ import pytest
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
-from quant_engine.asset_pricing import factor_spanning, linear_sdf
-from quant_engine.econometrics import linear_gmm
+from qfe_infra.asset_pricing import factor_spanning, linear_sdf
+from qfe_infra.econometrics import linear_gmm
 
 
 def kernel(n, lags):

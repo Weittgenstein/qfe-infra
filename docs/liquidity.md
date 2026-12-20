@@ -1,6 +1,6 @@
 # CE11 · 信息不对称与流动性
 
-[合成基准](../src/quant_engine/economics/liquidity.py)用已知机制区分知情者利润、
+[合成基准](../src/qfe_infra/economics/liquidity.py)用已知机制区分知情者利润、
 做市商损失和处理成本。[TAQ 离线对照](taq_spreads.md)只描述可观察的报价和成交，
 无法从一个交易日的价格变化里识别知情者。两套程序分别运行。
 
@@ -34,7 +34,7 @@ B = L + (H−L)pd/(1−q) − c
 
 I 和 U 均按每笔到达计算，已含类型概率。买卖两侧扣除成本后的条件利润都应为零。
 有知情者时若任一节点出现 A>H 或 B<L，交易者可能弃权，本实验拒绝该参数。
-[Julia](../src/quant_engine/economics/julia/liquidity.jl) 逐层传递两种终值与买单数的联合概率。
+[Julia](../src/qfe_infra/economics/julia/liquidity.jl) 逐层传递两种终值与买单数的联合概率。
 Python 按两组二项分布的混合计算节点概率，用 14E 对数赔率重建对应报价。
 测试另逐条穷举历史。分支顺序不影响后验是此处合并节点的条件。
 

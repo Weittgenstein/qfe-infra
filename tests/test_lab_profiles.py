@@ -1,3 +1,4 @@
+from importlib.resources import files
 import json
 import subprocess
 import sys
@@ -5,37 +6,62 @@ import tomllib
 
 import pytest
 
-from quant_engine.lab import synthetic_tools
-from quant_engine.lab.profiles import prepare
+from qfe_infra.lab import synthetic_tools
+from qfe_infra.lab.profiles import prepare
 
 
+def test_legacy_and_current_skills_describe_the_same_benchmark():
+    skills = files("qfe_infra.lab").joinpath("skills")
+    current = skills.joinpath("qfe-lab", "SKILL.md").read_text(encoding="utf-8")
+    legacy = skills.joinpath("quant-lab", "SKILL.md").read_text(encoding="utf-8")
+    assert current == legacy.replace("quant-lab", "qfe-lab").replace("quant_lab", "qfe_lab")
+
+
+@pytest.mark.parametrize("module,skill", [("qfe_infra", "qfe-lab"), ("quant_engine", "quant-lab")])
+def test_profile_cli_preserves_the_invoked_namespace(tmp_path, module, skill):
+    command = [sys.executable, "-I", "-m", f"{module}.lab.profiles", "agy",
+               "--read-only", "--root", str(tmp_path)]
+    subprocess.run(command, cwd=tmp_path, check=True)
+    workspace = tmp_path / "agy" / "workspace"
+    assert (workspace / ".agents" / "skills" / skill / "SKILL.md").is_file()
+    assert f"-m {module}.lab " in (workspace / "lab").read_text()
+
+
+@pytest.mark.parametrize("legacy,package,skill_name,identity", [
+    (False, "qfe_infra", "qfe-lab", "qfe_lab"),
+    (True, "quant_engine", "quant-lab", "quant_lab"),
+])
 @pytest.mark.parametrize("client,config,skills", [
     ("codex", ".codex/config.toml", ".agents"),
     ("claude", ".mcp.json", ".claude"),
     ("agy", ".agents/mcp_config.json", ".agents"),
 ])
-def test_fresh_client_workspace_binds_both_transports(tmp_path, client, config, skills):
+def test_fresh_client_workspace_binds_both_transports(tmp_path, client, config, skills, legacy,
+                                                      package, skill_name, identity):
     root = tmp_path / """a ' " $HOME"""
-    workspace = prepare(root, client, read_only=True)
+    workspace = prepare(root, client, read_only=True, legacy=legacy)
     state = workspace.parent / "state"
     text = (workspace / config).read_text()
-    if client == "codex":
-        server = tomllib.loads(text)["mcp_servers"]["quant_lab"]
-    else:
-        server = json.loads(text)["mcpServers"]["quant_lab"]
-        if client == "claude":
-            assert server.pop("type") == "stdio"
+    servers = tomllib.loads(text)["mcp_servers"] if client == "codex" else json.loads(text)["mcpServers"]
+    assert list(servers) == [identity]
+    server = servers[identity]
+    if client == "claude":
+        assert server.pop("type") == "stdio"
     assert server == {"command": sys.executable, "args": [
-        "-I", "-m", "quant_engine.lab.mcp_server", "--root", str(state), "--read-only", "--client", client,
+        "-I", "-m", f"{package}.lab.mcp_server", "--root", str(state), "--read-only", "--client", client,
     ]}
-    skill = (workspace / skills / "skills" / "quant-lab" / "SKILL.md").read_text()
-    assert skill.startswith("---\nname: quant-lab\ndescription: ")
+    path = workspace / skills / "skills" / skill_name / "SKILL.md"
+    assert list(workspace.rglob("SKILL.md")) == [path]
+    skill = path.read_text()
+    assert skill.startswith(f"---\nname: {skill_name}\ndescription: ")
+    assert f"Use the {identity} MCP server." in skill
     description = skill.splitlines()[2]
     assert "QFE Infra" in description and "lab.v1" in description
     plan = json.loads(skill.split("```json\n")[1].split("\n```")[0])
     assert plan["factors"] == ["REV_5", "MOM_20", "MOM_252_21"] and plan["horizons"] == [1, 5]
 
     launcher = workspace / "lab"
+    assert f"-m {package}.lab " in launcher.read_text()
     catalog = json.loads(subprocess.check_output([launcher, "--describe"], cwd=tmp_path))
     assert [o["name"] for o in catalog["operations"]] == ["show"]
     denied = subprocess.run([launcher], cwd=tmp_path, capture_output=True,
@@ -46,5 +72,5 @@ def test_fresh_client_workspace_binds_both_transports(tmp_path, client, config, 
     assert not list(tmp_path.rglob("registry.sqlite3"))
 
     with pytest.raises(FileExistsError):
-        prepare(root, client)
+        prepare(root, client, legacy=not legacy)
     assert (workspace / config).read_text() == text

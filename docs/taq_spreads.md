@@ -8,7 +8,7 @@ report=$(.venv/bin/python examples/taq_sample.py market_data/expansion/taq)
 .venv/bin/python examples/taq_spreads.py "$(dirname "$report")"
 ```
 
-[读取器](../src/quant_engine/microstructure/spreads.py)校验本地清单中的三个 Parquet 摘要、
+[读取器](../src/qfe_infra/microstructure/spreads.py)校验本地清单中的三个 Parquet 摘要、
 行数和分组。重建成交前报价，与原配对表逐行核对。输出 `summary.json` 记录输入清单摘要、
 版本、覆盖和对照，`by_symbol.csv` 包含全部证券，`audit.csv` 按成交源行号记录主设定的
 两端报价行号、首个排除原因或各项度量。全部为离线事后统计，不输出交易信号。

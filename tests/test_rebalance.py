@@ -2,9 +2,9 @@ from dataclasses import replace
 
 import pytest
 
-from quant_engine.allocation import plan_target_orders
-from quant_engine.config import BacktestConfig
-from quant_engine.execution import SimulatedExecutionHandler
+from qfe_infra.allocation import plan_target_orders
+from qfe_infra.config import BacktestConfig
+from qfe_infra.execution import SimulatedExecutionHandler
 
 
 def plan(weights, *, cash=1000, pending=(), **options):

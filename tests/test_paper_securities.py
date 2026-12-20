@@ -3,12 +3,12 @@ from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
-from quant_engine.datasets.history import Fact, SecurityHistory
-from quant_engine.paper.contract import Conflict
-from quant_engine.paper.market import Action, Tick, USD, units
-from quant_engine.paper.securities import with_history
-from quant_engine.paper.settlement import Balance, Ticket, settle
-from quant_engine.universe.historical import djia_sample
+from qfe_infra.datasets.history import Fact, SecurityHistory
+from qfe_infra.paper.contract import Conflict
+from qfe_infra.paper.market import Action, Tick, USD, units
+from qfe_infra.paper.securities import with_history
+from qfe_infra.paper.settlement import Balance, Ticket, settle
+from qfe_infra.universe.historical import djia_sample
 
 
 def fact(uid, field, value, effective=2, published=1, available=None):
@@ -145,8 +145,8 @@ def test_djia_survivor_subset_binds_both_prints_on_effective_date():
 
 
 def test_cli_binds_snapshot_identities_before_taking_any_orders(tmp_path):
-    from quant_engine.paper.account import Account
-    from quant_engine.paper.manage import _operate, _parser
+    from qfe_infra.paper.account import Account
+    from qfe_infra.paper.manage import _operate, _parser
 
     data = tmp_path/"quotes.jsonl"
     raw = event(2, prices=(("AMZN", 200*USD),)).model_copy(update={"seq": 1})

@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.accounts import operating_risk as risk, sleeves
-from quant_engine.accounts.equity import Session
+from qfe_infra.accounts import operating_risk as risk, sleeves
+from qfe_infra.accounts.equity import Session
 
 
 def test_daily_clock_and_rolling_covariance():

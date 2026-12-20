@@ -16,9 +16,9 @@ separates task completion, evidence quality, costs and recovery.
 
 ### Tool access and external clients
 
-[Lab](../../src/quant_engine/lab/service.py) exposes synthetic factor trials
+[Lab](../../src/qfe_infra/lab/service.py) exposes synthetic factor trials
 under the intersection of mission and caller permissions.
-[Profiles](../../src/quant_engine/lab/profiles.py) bind clients to a local
+[Profiles](../../src/qfe_infra/lab/profiles.py) bind clients to a local
 interpreter and workspace. Supply a separate root for each experiment.
 
 **Synthetic.** [Lab tools](../../examples/lab_tools.py) expect four successes
@@ -31,9 +31,9 @@ the six-trial workflow without inference. In a separate four-trial example,
 
 ### Budgets, interruptions and events
 
-The [Quant Agent Harness](../../src/quant_engine/qah.py) tracks steps, calls,
-trial attempts and usage. [Mission state](../../src/quant_engine/mission_store.py)
-and [event delivery](../../src/quant_engine/wake.py) separate the host budget
+The [QFE Agent Harness](../../src/qfe_infra/qah.py) tracks steps, calls,
+trial attempts and usage. [Mission state](../../src/qfe_infra/mission_store.py)
+and [event delivery](../../src/qfe_infra/wake.py) separate the host budget
 from the simulated release clock. Preserve the journal, task ID and caller
 identity. Uncertain side effects can stop recovery.
 
@@ -45,8 +45,8 @@ during debugging. These observations cannot identify a causal prompt effect.
 
 ### Evidence retrieval and authorization
 
-[Working memory](../../src/quant_engine/research_memory.py) selects material
-under a context budget. [Shared evidence](../../src/quant_engine/evidence_memory.py)
+[Working memory](../../src/qfe_infra/research_memory.py) selects material
+under a context budget. [Shared evidence](../../src/qfe_infra/evidence_memory.py)
 also needs a dated grant, source bytes and a visible revision. Check
 withdrawals, citation identity and counterevidence before reuse.
 
@@ -61,7 +61,7 @@ references. The reused development sample measures retrieval and computability.
 
 ### Preregistration and independent scoring
 
-A [research mission](../../src/quant_engine/research_mission.py) freezes the
+A [research mission](../../src/qfe_infra/research_mission.py) freezes the
 direction, primary factor and stopping rule. The host grades a verdict against
 the declared family using block sign flips and multiplicity adjustment.
 The inference depends on block exchangeability. Keep evaluation seeds separate
@@ -76,7 +76,7 @@ Repeated greedy runs are dependent.
 
 ### Turning sources into hypotheses
 
-The [literature protocol](../../src/quant_engine/literature.py) checks five
+The [literature protocol](../../src/qfe_infra/literature.py) checks five
 choices against dated evidence and a fixed menu before registration.
 A new study needs its own sources, publication times, admissible hypotheses
 and scoring contract. Registration gives no permission to run a trial.
@@ -89,9 +89,9 @@ The registered rule has no measured investment result.
 
 ### Generated factors and replication
 
-[Generated expressions](../../src/quant_engine/research_code.py) require
+[Generated expressions](../../src/qfe_infra/research_code.py) require
 [Linux isolation](../isolated.md), explicit authorization and a reference
-calculation. [Discovery](../../src/quant_engine/agent_discovery.py) fixes trial
+calculation. [Discovery](../../src/qfe_infra/agent_discovery.py) fixes trial
 counts and checks proposals against new paths. Supply separate seeds and a
 frozen family for any new evaluation.
 
@@ -104,8 +104,8 @@ correct initial judgments for the rule, 3/12 and 1/12 for the two models.
 
 ### Review and team decisions
 
-[Paired review](../../src/quant_engine/coordination.py) reconstructs the
-author's evidence before a second judgment. The [team study](../../src/quant_engine/research_team.py)
+[Paired review](../../src/qfe_infra/coordination.py) reconstructs the
+author's evidence before a second judgment. The [team study](../../src/qfe_infra/research_team.py)
 compares one worker with separate roles at equal budgets. Use the same cases
 and preserve role-specific observations. Shared weights can correlate errors.
 
@@ -120,9 +120,9 @@ check evidence and roles. The small comparison cannot establish general equivale
 
 ### Constrained allocation and recovery
 
-A model selects a [portfolio intent](../../src/quant_engine/portfolio_mission.py)
+A model selects a [portfolio intent](../../src/qfe_infra/portfolio_mission.py)
 from a bounded menu. The host solves weights and checks target limits.
-The [paper path](../../src/quant_engine/paper_mission.py) requires separate
+The [paper path](../../src/qfe_infra/paper_mission.py) requires separate
 account authority. Supply a private simulation root and a policy with explicit
 limits. A rejected instruction can leave existing exposure unchanged.
 
@@ -134,9 +134,9 @@ check matched inputs and preserve failed paths.
 
 ### Annual mandates
 
-The [annual study](../../src/quant_engine/mandate_study.py) asks for 10%
+The [annual study](../../src/qfe_infra/mandate_study.py) asks for 10%
 exposure at a drawdown of at least 500 bp against a rolling peak and 25%
-otherwise. The [independent audit](../../src/quant_engine/mandate_audit.py)
+otherwise. The [independent audit](../../src/qfe_infra/mandate_audit.py)
 checks triggers, vetoes, fills and permission changes. Supply a separately
 authorized local account and, for historical runs, a snapshot with actions.
 

@@ -6,8 +6,8 @@ import pytest
 
 pytest.importorskip("statsmodels")
 
-from quant_engine.economics import measurement
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra.economics import measurement
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 @pytest.fixture(scope="module")

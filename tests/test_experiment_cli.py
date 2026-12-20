@@ -7,13 +7,13 @@ import sys
 import numpy as np
 import pandas as pd
 
-from quant_engine.datasets.calendar import expected_sessions
-from quant_engine.datasets.export import export_snapshot
-from quant_engine.experiments import Registry
+from qfe_infra.datasets.calendar import expected_sessions
+from qfe_infra.datasets.export import export_snapshot
+from qfe_infra.experiments import Registry
 
 
 def cli(root, *args, code=0):
-    run = subprocess.run([sys.executable, "-m", "quant_engine.experiments", "--root", str(root), *args],
+    run = subprocess.run([sys.executable, "-m", "qfe_infra.experiments", "--root", str(root), *args],
                          capture_output=True, text=True)
     assert run.returncode == code, run.stderr or run.stdout
     return run.stdout.strip()

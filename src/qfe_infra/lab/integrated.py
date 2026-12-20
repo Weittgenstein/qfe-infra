@@ -10,6 +10,7 @@ from mcp.server.stdio import stdio_server
 import mcp_types as types
 
 from ..integrated_research import Brief, OPERATIONS, ResearchTools, benchmark
+from ._names import for_entry_point
 
 VERSION = "integrated.v1"
 
@@ -51,7 +52,7 @@ def server(tools, *, max_calls=32, seconds=90.):
         return types.CallToolResult(content=[types.TextContent(text=raw)], structured_content=json.loads(raw),
                                     is_error="error" in receipt)
 
-    return Server("integrated_research", version=VERSION, on_list_tools=list_tools, on_call_tool=call_tool,
+    return Server(for_entry_point(__spec__).research, version=VERSION, on_list_tools=list_tools, on_call_tool=call_tool,
                   instructions="Use the frozen source and model cards. Cite the receipt digest and cutoff. "
                                "Treat a valuation gap and a quarterly forecast as separate results.")
 

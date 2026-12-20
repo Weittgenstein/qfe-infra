@@ -3,9 +3,9 @@ import json
 import numpy as np
 import pytest
 
-from quant_engine import isolated, team_study as study
-from quant_engine.experiments import Registry
-from quant_engine.experiments.archive import canonical, digest
+from qfe_infra import isolated, team_study as study
+from qfe_infra.experiments import Registry
+from qfe_infra.experiments.archive import canonical, digest
 
 
 def test_exact_holm_includes_partial_block_and_ties():

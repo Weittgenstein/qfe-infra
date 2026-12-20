@@ -3,9 +3,9 @@ import json
 import pandas as pd
 import pytest
 
-from quant_engine import agent_evaluation as ev
-from quant_engine.qah import Budget, Decision, _Stop
-from quant_engine.research_mission import ResearchPolicy
+from qfe_infra import agent_evaluation as ev
+from qfe_infra.qah import Budget, Decision, _Stop
+from qfe_infra.research_mission import ResearchPolicy
 
 
 def test_dev_and_evaluation_tasks_disjoint():

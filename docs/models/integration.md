@@ -4,7 +4,7 @@
 
 ### Which part of a structural model can I reuse?
 
-Consult the [catalog](../../src/quant_engine/economics/reference.py) for
+Consult the [catalog](../../src/qfe_infra/economics/reference.py) for
 Aiyagari, two-asset HANK and RBC specifications. The [driver](../../examples/reference_models.py)
 solves a calibration or uses a local archive to build a dated snapshot.
 The [checks](../../tests/test_reference_models.py) exercise restoration,
@@ -17,8 +17,8 @@ depends on specified preferences, constraints and market clearing.
 ### How does a change in demand reach a valuation?
 
 The [transmission study](../../examples/transmission.py) combines
-[heterogeneous choice and dynamic operations](../../src/quant_engine/economics/transmission.py)
-with conditional claim prices. Separate [operating forecasts](../../src/quant_engine/corporate/operations.py)
+[heterogeneous choice and dynamic operations](../../src/qfe_infra/economics/transmission.py)
+with conditional claim prices. Separate [operating forecasts](../../src/qfe_infra/corporate/operations.py)
 record quarterly deliveries, production, debt service and working capital.
 [Tests](../../tests/test_transmission.py) compare a homogeneous demand
 limit and a small dynamic game. [Cash flow checks](../../tests/test_integrated_operations.py)
@@ -30,7 +30,7 @@ and maintenance rules require empirical support in another market.
 
 ### What is priced in and what can be predicted?
 
-The [expectations module](../../src/quant_engine/corporate/expectations.py)
+The [expectations module](../../src/qfe_infra/corporate/expectations.py)
 solves conditional margins and estimates joint return scenarios. The
 [analyst](../../examples/monetary_policy_to_execution/research.py) supplies
 features and selects an allocation. [Tests](../../tests/test_integrated_expectations.py)
@@ -43,9 +43,9 @@ identify growth, profitability and a discount rate.
 ### What survives funding and execution?
 
 The [investment study](../../examples/investment_system.py) compares
-[finite control policies](../../src/quant_engine/investment/control.py),
-[index puts](../../src/quant_engine/investment/protection.py) and
-[execution schedules](../../src/quant_engine/investment/execution.py).
+[finite control policies](../../src/qfe_infra/investment/control.py),
+[index puts](../../src/qfe_infra/investment/protection.py) and
+[execution schedules](../../src/qfe_infra/investment/execution.py).
 Check the [Bellman benchmark](../../tests/test_investment_control.py)
 and [actual liquidity and fees](../../tests/test_investment_execution.py)
 separately.
@@ -57,7 +57,7 @@ returns and uses a separate portfolio rule.
 ### Can a second analyst reproduce a decision?
 
 The [mission driver](../../examples/integrated_mission.py) gives the
-[analyst](../../src/quant_engine/integrated_mission.py) a dated brief and
+[analyst](../../src/qfe_infra/integrated_mission.py) a dated brief and
 bounded choices. [Review tests](../../tests/test_integrated_mission.py)
 check the evidence, action, grants, recovery and independent account.
 

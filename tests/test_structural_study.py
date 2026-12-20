@@ -13,10 +13,10 @@ import pytest
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
-from quant_engine.datasets.macro import Observation
-from quant_engine.economics import structural_study as study
-from quant_engine.economics.julia_bridge import DEPOT
-from quant_engine.economics.study import END, TARGET, UNITS, archived_gdp
+from qfe_infra.datasets.macro import Observation
+from qfe_infra.economics import structural_study as study
+from qfe_infra.economics.julia_bridge import DEPOT
+from qfe_infra.economics.study import END, TARGET, UNITS, archived_gdp
 
 
 def history():

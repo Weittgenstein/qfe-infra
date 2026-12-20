@@ -5,11 +5,11 @@ import sqlite3
 
 import pytest
 
-from quant_engine.experiments.archive import digest
-from quant_engine.mandate_audit import audit_mandate
-from quant_engine.paper import account
-from quant_engine.paper.account import Account, Conflict
-from quant_engine.paper.market import Action, CENT, Tick, USD, ticks, units
+from qfe_infra.experiments.archive import digest
+from qfe_infra.mandate_audit import audit_mandate
+from qfe_infra.paper import account
+from qfe_infra.paper.account import Account, Conflict
+from qfe_infra.paper.market import Action, CENT, Tick, USD, ticks, units
 
 ORIGIN = datetime(2024, 1, 2, 14, tzinfo=timezone.utc)
 PRICES = (("A", 10*USD+1), ("B", 25*USD))
@@ -206,8 +206,8 @@ def test_reject_altered_intermediate_notice(tmp_path):
 
 def test_daily_crosscheck_against_decimal_snapshot_reference(tmp_path):
     pytest.importorskip("exchange_calendars")
-    from quant_engine.datasets.export import export_snapshot
-    from quant_engine.paper.reference import reference
+    from qfe_infra.datasets.export import export_snapshot
+    from qfe_infra.paper.reference import reference
 
     class Source:
         def query(self, **kwargs):

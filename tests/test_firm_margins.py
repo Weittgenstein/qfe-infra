@@ -6,9 +6,9 @@ import json
 import pandas as pd
 import pytest
 
-from quant_engine.datasets.providers.sec import fiscal_year
-from quant_engine.economics.firms import firm_margins
-from quant_engine.universe import MarketPanel
+from qfe_infra.datasets.providers.sec import fiscal_year
+from qfe_infra.economics.firms import firm_margins
+from qfe_infra.universe import MarketPanel
 
 
 def archive(root, wrong=False):

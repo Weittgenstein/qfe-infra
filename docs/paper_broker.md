@@ -1,8 +1,8 @@
 # Phase 22 · 本地模拟经纪商
 
-[PaperBroker](../src/quant_engine/paper/broker.py) 实现 [Broker 协议](../src/quant_engine/paper/contract.py)。
+[PaperBroker](../src/qfe_infra/paper/broker.py) 实现 [Broker 协议](../src/qfe_infra/paper/contract.py)。
 每个模拟账户使用独立的 SQLite 文件。宿主单独保管任务授权、决策与发送意图，
-检查行情时效并根据经纪商回报[独立重算账本](../src/quant_engine/paper/ledger.py)。
+检查行情时效并根据经纪商回报[独立重算账本](../src/qfe_infra/paper/ledger.py)。
 可在同一进程调用，也可通过[本地子进程](paper_transport.md)验证断线恢复。
 没有外部交易接口、凭据或实盘路由。
 
@@ -42,7 +42,7 @@ with TemporaryDirectory() as root:
 
 行情按序从 1 开始，时间戳严格递增，统一转为 UTC。同一 UTC 日先开盘后收盘，
 下一开盘必须属于后续日期。标的集固定，价格必须齐全。经纪商仅校验帧的逻辑顺序，
-交易所日历与行情到达时间由[数据源和宿主](../src/quant_engine/paper/feed.py)负责。
+交易所日历与行情到达时间由[数据源和宿主](../src/qfe_infra/paper/feed.py)负责。
 当前仅支持整股美元现货、无公司行动的场景。价格、现金、佣金均以整数美分表示。
 
 - 每个标的每个收盘最多一笔委托，拒单也占用该名额。只受理当前收盘的委托。

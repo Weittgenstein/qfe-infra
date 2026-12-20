@@ -1,6 +1,6 @@
 # LLM17 · 单人判读与研究团队
 
-[运行入口](../examples/research_teams.py)和[证据复核](../src/quant_engine/team_study.py)
+[运行入口](../examples/research_teams.py)和[证据复核](../src/qfe_infra/team_study.py)
 复用 [LLM16](agent_discovery.md) 的固定规则提议。仅规则需要 `.[tools]` 和
 [LLM15 的 Linux 隔离环境](isolated.md)。本地模型另需 `.[qah]` 和可信的 ChatML GGUF。
 每次都要求 `--run`，仅授权合成研究和判读。没有留出集、模拟下单或网络工具权限。
@@ -29,7 +29,7 @@
    全部 512 种联合符号翻转及逐样本 Holm 校正作为主判据，保留原随机结果作对照。
    宿主在判读前后检查环境、输入和试验摘要、完整族发布引用、原始和重放收据，
    从归档价格独立复算中秩、收益和成熟日。短训练每份有一次失败，全族暂不判定。
-3. [调度器](../src/quant_engine/research_team.py)按依赖顺序串行领取。
+3. [调度器](../src/qfe_infra/research_team.py)按依赖顺序串行领取。
    先判首份样本 12 项，再判复制样本 12 项，最后逐项对两份证据裁决。
    单人组同一实例自审，可见首轮对应投票。团队组作者、复核者、裁决者各用一个
    独立实例，复核者看不到初判。两组的裁决者都看到双份数值和两个投票。

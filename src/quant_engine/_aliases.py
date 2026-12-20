@@ -1,4 +1,4 @@
-"""Resolve QFE submodules lazily, preserving class and pickle identities."""
+"""Resolve historical imports lazily, preserving class and pickle identities."""
 
 from importlib import import_module
 from importlib.abc import Loader, MetaPathFinder
@@ -23,11 +23,11 @@ class _AliasLoader(Loader):
 
 class _AliasFinder(MetaPathFinder):
     def find_spec(self, fullname, path, target=None):
-        if not fullname.startswith("qfe_infra.") or fullname in {
-            "qfe_infra.__main__", "qfe_infra._aliases"
+        if not fullname.startswith("quant_engine.") or fullname in {
+            "quant_engine.__main__", "quant_engine._aliases"
         }:
             return None
-        original = find_spec("quant_engine." + fullname.removeprefix("qfe_infra."))
+        original = find_spec("qfe_infra." + fullname.removeprefix("quant_engine."))
         if original is None:
             return None
         # runpy uses the origin for __file__ and sys.argv[0] in a -m invocation.

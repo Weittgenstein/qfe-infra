@@ -43,7 +43,7 @@ base=market_data/expansion
 ```
 
 [核验脚本](../examples/tiingo_history.py)逐项比对两个响应文件的摘要和元数据、
-原始价量、现金分配和拆股系数。使用[十进制基准读取器](../src/quant_engine/paper/reference.py)
+原始价量、现金分配和拆股系数。使用[十进制基准读取器](../src/qfe_infra/paper/reference.py)
 独立解析 CSV。每个会话必须有已导入的源记录，重叠记录也须一致。输出新目录的
 `summary.json` 与 `reviewed.parquet`，金额和比例使用 Decimal128(32,12)，
 数量用 Int64，落盘后回读核对。哈希可检测文件变化，不能认证上游事实。

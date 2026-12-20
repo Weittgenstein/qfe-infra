@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from quant_engine.control import Market, Preferences, merton, solve_opportunity
+from qfe_infra.control import Market, Preferences, merton, solve_opportunity
 
 
 MARKET = Market(.02, [.08], [[.04]])

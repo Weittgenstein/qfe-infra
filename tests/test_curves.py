@@ -5,7 +5,7 @@ from math import exp, log
 import pytest
 
 from examples.forward_carry import check
-from quant_engine.derivatives import DiscountCurve, ParRate, forward
+from qfe_infra.derivatives import DiscountCurve, ParRate, forward
 
 
 NOW = "2024-02-01T16:00Z"

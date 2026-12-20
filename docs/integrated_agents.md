@@ -26,7 +26,7 @@ for name in ("sources", "models", "calibration", "demand", "forecast",
     print(name, receipt["as_of"], receipt["result"])
 ```
 
-The host supplies a frozen [Brief](../src/quant_engine/integrated_research.py).
+The host supplies a frozen [Brief](../src/qfe_infra/integrated_research.py).
 Its source identifies the joint observation and forecast packet. The host must
 first select public data at the cutoff, retain the inputs and set availability
 to the latest receipt or computation. A single timestamp cannot establish
@@ -72,7 +72,7 @@ client configuration. The default input is synthetic. The host may supply
 `--brief packet.json` (the JSON encoding of `dataclasses.asdict(brief)`)
 and `--snapshot model.json`. Authorize the client to see the entire
 packet and selected model metadata before starting the process.
-The [server](../src/quant_engine/lab/integrated.py) lists ten zero-argument
+The [server](../src/qfe_infra/lab/integrated.py) lists ten zero-argument
 `research_*` operations. Calls carry the same cutoff and packet digest
 as Python. It counts rejected calls against the default 32 calls in 90
 seconds per session. Invalid arguments, model paths, holdout requests and
@@ -106,7 +106,7 @@ if result["status"] == "completed":
     print(report["challenge"], report["intent"])
 ```
 
-The [host](../src/quant_engine/integrated_mission.py) computes the admissible
+The [host](../src/qfe_infra/integrated_mission.py) computes the admissible
 evidence before inference. A planner sees bounded questions with evidence
 that reflects earlier choices. The ordering rotates by packet and step.
 The planner can choose a downside and a proposed action. The host writes
@@ -117,7 +117,7 @@ field, including source, assumptions, counterevidence and intent.
 The exercise evaluates structured choices within one economic hypothesis.
 It does not measure open-ended writing or unrestricted tool planning.
 
-The [QAH menu loop](../src/quant_engine/qah.py) shares its checkpoint
+The [QAH menu loop](../src/qfe_infra/qah.py) shares its checkpoint
 protocol with [issuer research](issuer_mission.md). Record intent before
 an inference and its receipt before applying the choice. An interruption
 with unknown usage closes the mission. A confirmed choice resumes once.
@@ -173,7 +173,7 @@ prior shares exposed. A rejected report never authorizes an order.
 Each case starts separately with USD 100,000, about 10% in one stock
 and the rest in cash. Quotes are rounded to eight decimals. The opening
 order is capped at USD 20,000 and may fill partially. The
-[paper settlement engine](../src/quant_engine/paper/settlement.py) charges
+[paper settlement engine](../src/qfe_infra/paper/settlement.py) charges
 commissions and applies its own exposure limits. An independent check
 rebuilds closing wealth from prior shares times the opening gap, filled
 holdings times the subsequent price change and fees, exactly in integer

@@ -4,9 +4,9 @@ from datetime import date
 import pytest
 
 from examples.futures_inputs import TERMS, demo_calendar, demo_chain
-from quant_engine.datasets.calendar import FuturesCalendar, TradingSession
-from quant_engine.futures import FuturesChain
-from quant_engine.instruments import InstrumentRegistry
+from qfe_infra.datasets.calendar import FuturesCalendar, TradingSession
+from qfe_infra.futures import FuturesChain
+from qfe_infra.instruments import InstrumentRegistry
 
 
 MARCH, JUNE = "IDXMAR24", "IDXJUN24"

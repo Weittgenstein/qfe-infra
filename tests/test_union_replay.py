@@ -3,9 +3,9 @@ from dataclasses import replace
 import pandas as pd
 import pytest
 
-from quant_engine import Backtest
-from quant_engine.strategy import Strategy
-from quant_engine.universe import MarketPanel, UniverseChange
+from qfe_infra import Backtest
+from qfe_infra.strategy import Strategy
+from qfe_infra.universe import MarketPanel, UniverseChange
 
 
 class Daily(Strategy):

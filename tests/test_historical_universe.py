@@ -7,11 +7,11 @@ import pandas as pd
 import pytest
 
 from examples.historical_universe import main
-from quant_engine.datasets.export import export_snapshot
-from quant_engine.datasets.history import Fact, SecurityHistory
-from quant_engine.universe import MarketPanel
-from quant_engine.universe.historical import audit_universe, djia_sample, historical_universe
-from quant_engine.universe.membership import universe_masks
+from qfe_infra.datasets.export import export_snapshot
+from qfe_infra.datasets.history import Fact, SecurityHistory
+from qfe_infra.universe import MarketPanel
+from qfe_infra.universe.historical import audit_universe, djia_sample, historical_universe
+from qfe_infra.universe.membership import universe_masks
 
 
 DAYS = [2, 3, 4, 5, 8, 9, 10]

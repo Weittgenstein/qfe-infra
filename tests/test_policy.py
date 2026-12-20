@@ -7,8 +7,8 @@ import pytest
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
-from quant_engine.datasets.macro import Consensus, Observation
-from quant_engine.economics.policy import policy_responses
+from qfe_infra.datasets.macro import Consensus, Observation
+from qfe_infra.economics.policy import policy_responses
 
 
 def inputs():

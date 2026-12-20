@@ -1,10 +1,10 @@
 import pandas as pd
 import pytest
 
-from quant_engine.factors import Factor, FactorEngine
-from quant_engine.ml import FeatureSpec, build_dataset
-from quant_engine.research import forward_returns
-from quant_engine.universe import MarketPanel, UniverseChange
+from qfe_infra.factors import Factor, FactorEngine
+from qfe_infra.ml import FeatureSpec, build_dataset
+from qfe_infra.research import forward_returns
+from qfe_infra.universe import MarketPanel, UniverseChange
 
 
 def make_engine(make_config, *, shock=False, gap=False, suspended=False):
@@ -100,7 +100,7 @@ def test_only_matured_labels_available_at_rolling_cutoff(make_config):
 
 def test_reject_reordered_labels(make_config, monkeypatch):
     engine = make_engine(make_config)
-    monkeypatch.setattr("quant_engine.ml.dataset.forward_returns",
+    monkeypatch.setattr("qfe_infra.ml.dataset.forward_returns",
                         lambda panel, h, **kwargs: forward_returns(panel, h, **kwargs).iloc[::-1])
     with pytest.raises(ValueError, match="exact feature grid"):
         build(engine)

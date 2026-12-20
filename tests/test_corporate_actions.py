@@ -3,10 +3,10 @@ from queue import Queue
 import pandas as pd
 import pytest
 
-from quant_engine import Backtest
-from quant_engine.data import HistoricCSVDataHandler
-from quant_engine.strategies import MovingAverageCrossStrategy
-from quant_engine.strategy import Strategy
+from qfe_infra import Backtest
+from qfe_infra.data import HistoricCSVDataHandler
+from qfe_infra.strategies import MovingAverageCrossStrategy
+from qfe_infra.strategy import Strategy
 
 
 def add_actions(config, cash, factors, symbol="AAPL"):

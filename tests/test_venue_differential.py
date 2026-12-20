@@ -5,8 +5,8 @@ import random
 
 import pytest
 
-from quant_engine.microstructure.book import replay
-from quant_engine.microstructure.venue import Cancel, Latency, Limit, Send, Timer, simulate
+from qfe_infra.microstructure.book import replay
+from qfe_infra.microstructure.venue import Cancel, Latency, Limit, Send, Timer, simulate
 
 
 def stream(seed):

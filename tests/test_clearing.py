@@ -5,8 +5,8 @@ from decimal import Decimal
 import pytest
 
 from examples.futures_account import check, roll
-from quant_engine.accounts.clearing import clear_futures, reconcile_futures
-from quant_engine.futures import FuturesInputs
+from qfe_infra.accounts.clearing import clear_futures, reconcile_futures
+from qfe_infra.futures import FuturesInputs
 
 
 def day(d):
@@ -97,8 +97,8 @@ def test_reject_bad_statements(field):
 
 
 def test_reentry_after_flat_uses_each_fills_effective_multiplier():
-    from quant_engine.futures import FuturesChain
-    from quant_engine.instruments import InstrumentRegistry
+    from qfe_infra.futures import FuturesChain
+    from qfe_infra.instruments import InstrumentRegistry
 
     s = roll()
     base = s["inputs"]

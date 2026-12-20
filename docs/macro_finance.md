@@ -10,7 +10,7 @@
 .venv/bin/python -m examples.macro_finance --scf-root market_data/expansion/survey
 ```
 
-[Python 入口](../src/quant_engine/economics/macro_finance.py)为
+[Python 入口](../src/qfe_infra/economics/macro_finance.py)为
 `macro_finance_study()`，返回报告和两张模型表。CLI 在 `outputs/macro_finance`
 下创建新目录并打印 `summary.json` 路径。报告包含参数、源码摘要、依赖版本、
 运行时间和误差。可用 `--output-dir` 更换目录。调查模式的 `--as-of` 要求带时区，
@@ -44,7 +44,7 @@
 
 ## 独立核验
 
-[Julia](../src/quant_engine/economics/julia/macro_finance.jl) 复用 CE5 稳态及其市场
+[Julia](../src/qfe_infra/economics/julia/macro_finance.jl) 复用 CE5 稳态及其市场
 Jacobian 的分解来迭代。每步按新利率重算合约结算、组合选择与非线性市场残差。
 Python 逐户检查结算、继承数量、四种退休预算、最优性和互补松弛，
 并独立检查政府、商品、债券、股票与政策方程。

@@ -15,8 +15,8 @@ installed [PyBLP](https://github.com/jeffgortmaker/pyblp) (MIT).
 .venv/bin/python -m pytest -q tests/test_product_market.py
 ```
 
-[Python](../src/quant_engine/economics/product_market.py) generates the
-observations, estimates demand and checks [Julia's](../src/quant_engine/economics/julia/product_market.jl)
+[Python](../src/qfe_infra/economics/product_market.py) generates the
+observations, estimates demand and checks [Julia's](../src/qfe_infra/economics/julia/product_market.jl)
 pricing and exit decisions. The report includes a summary, all observations
 and product and issuer tables. All markets are synthetic. The code makes no
 data requests.

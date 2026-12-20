@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine import isolated, research_code as rc
+from qfe_infra import isolated, research_code as rc
 
 ROWS = ((2., 4.), (3., 1.5))
 TARGET = (-1., .5)

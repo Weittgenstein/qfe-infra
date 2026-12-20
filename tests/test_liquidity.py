@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine._reports import save_tables
-from quant_engine.economics import liquidity as model
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra._reports import save_tables
+from qfe_infra.economics import liquidity as model
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 def test_enumerate_every_history_and_source_by_hand():

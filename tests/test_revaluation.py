@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.joint.revaluation import Leg, physical_paths, revalue
-from quant_engine.stochastic import GBM
+from qfe_infra.joint.revaluation import Leg, physical_paths, revalue
+from qfe_infra.stochastic import GBM
 
 
 DAYS = [date(2024, 1, 2)+timedelta(days=i) for i in range(4)]

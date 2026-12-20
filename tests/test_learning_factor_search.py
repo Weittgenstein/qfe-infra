@@ -10,10 +10,10 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from quant_engine.experiments import SearchSpace
-from quant_engine.learning import factor_search as search
-from quant_engine.research.demo import demo
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments import SearchSpace
+from qfe_infra.learning import factor_search as search
+from qfe_infra.research.demo import demo
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture(scope="module")

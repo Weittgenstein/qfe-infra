@@ -5,7 +5,7 @@ good for longer. Others switch to a cheaper substitute. An investor needs
 to know which firm loses orders and whether its capacity, inventories or
 access to funds amplify the effect.
 
-[CE19–CE21](roadmap.md) provide [public Python functions](../src/quant_engine/economics/transmission.py)
+[CE19–CE21](roadmap.md) provide [public Python functions](../src/qfe_infra/economics/transmission.py)
 for conditional experiments. The researcher supplies product characteristics,
 customer composition, the financing convention and the mapping into a
 particular firm's accounts. Different studies can use different industries.
@@ -126,7 +126,7 @@ case and check a two-period expansion threshold by hand.
 
 ### Dynamic pricing and entry
 
-The optional [Julia game](../src/quant_engine/economics/julia/industry_game.jl)
+The optional [Julia game](../src/qfe_infra/economics/julia/industry_game.jl)
 follows two single-product firms over four periods. Each simultaneously
 chooses absence or one of three posted prices. Production fills demand.
 Active firms pay a fixed cost and entrants also pay a sunk fee. A firm
@@ -136,7 +136,7 @@ pricing and entry from the separate inventory and credit experiment.
 
 Backward induction checks all 16 action pairs in each of 32 subgames.
 Among pure equilibria it takes the first lexicographic pair. The solve
-fails if any subgame lacks one. The [Python verifier](../src/quant_engine/economics/industry_game.py)
+fails if any subgame lacks one. The [Python verifier](../src/qfe_infra/economics/industry_game.py)
 rebuilds demand with CE19, checks every unilateral deviation, and
 reconstructs firm values by summing the eight possible future regime paths
 from the low state. No subgame had multiple pure equilibria in this case.

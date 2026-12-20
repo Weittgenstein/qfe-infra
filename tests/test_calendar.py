@@ -2,7 +2,7 @@ from datetime import date, datetime
 
 import pytest
 
-from quant_engine.datasets.calendar import expected_sessions
+from qfe_infra.datasets.calendar import expected_sessions
 
 
 @pytest.mark.parametrize("exchange", ["XNYS", "XNAS", "ARCX", "XASE"])

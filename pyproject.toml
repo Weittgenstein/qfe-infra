@@ -45,13 +45,13 @@ include-package-data = false
 
 [tool.setuptools.package-data]
 "qfe_infra" = ["DEMO.csv"]
-"quant_engine.lab" = ["skills/*/SKILL.md"]
-"quant_engine.economics" = ["julia/*.jl", "julia/*.toml"]
-"quant_engine.datasets" = ["migrations/*.sql"]
+"qfe_infra.lab" = ["skills/*/SKILL.md"]
+"qfe_infra.economics" = ["julia/*.jl", "julia/*.toml"]
+"qfe_infra.datasets" = ["migrations/*.sql"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["qfe_infra", "qfe_infra.*", "quant_engine", "quant_engine.*"]
+include = ["qfe_infra", "qfe_infra.*", "quant_engine"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

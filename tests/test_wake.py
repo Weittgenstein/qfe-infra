@@ -6,13 +6,13 @@ import sys
 
 import pytest
 
-from quant_engine.experiments.archive import digest
-from quant_engine.mission_store import MissionStore
-from quant_engine.qah import (Budget, Scripted, cancel_mission, create_mission, mission_status,
+from qfe_infra.experiments.archive import digest
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.qah import (Budget, Scripted, cancel_mission, create_mission, mission_status,
                               resume_mission)
-from quant_engine.research_memory import CUTOFF
-from quant_engine.research_mission import ResearchTask
-from quant_engine.wake import Release, Subscription, notify, route
+from qfe_infra.research_memory import CUTOFF
+from qfe_infra.research_mission import ResearchTask
+from qfe_infra.wake import Release, Subscription, notify, route
 
 
 RULE = Subscription(source="fixture", topic="validation", steps_per_wake=1,

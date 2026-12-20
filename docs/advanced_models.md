@@ -2,7 +2,7 @@
 
 在 `.[advanced]` 环境运行 `.venv/bin/python examples/advanced_models.py`。
 默认将 JSON 摘要和 CSV 明细写入 `outputs/advanced_models/<运行编号>`。
-[预测研究](../src/quant_engine/ml/advanced.py)和[定价研究](../src/quant_engine/ml/advanced_neural.py)
+[预测研究](../src/qfe_infra/ml/advanced.py)和[定价研究](../src/qfe_infra/ml/advanced_neural.py)
 使用独立的合成数据。只有预测结果进入账户，定价核只用于事后检验。
 
 ## 可得性与匹配比较

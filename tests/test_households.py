@@ -5,8 +5,8 @@ import shutil
 import numpy as np
 import pytest
 
-from quant_engine.economics import households as h, structural
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra.economics import households as h, structural
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 @pytest.fixture(scope="module")
@@ -77,7 +77,7 @@ def test_structural_imports_without_demand_or_agent_packages():
 import sys
 for module in ("linearmodels", "statsmodels", "arch", "pyarrow", "llama_cpp", "pydantic", "scipy"):
     sys.modules[module] = None
-from quant_engine.economics import households, dsge
+from qfe_infra.economics import households, dsge
 assert dsge.determinacy(dsge.calibration())["nk"]["determinate"]
 assert len(households.calibration()["grids"]) == 3
 """], check=True)

@@ -15,7 +15,7 @@ from time import monotonic
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from quant_engine.paper.contract import (AccountId, Conflict, Disconnected, Frame, Message,
+from qfe_infra.paper.contract import (AccountId, Conflict, Disconnected, Frame, Message,
                                          Order, Positive, Snapshot)
 
 _VERSION = "paper.stdio.v1"
@@ -75,7 +75,7 @@ def _dispatch(broker, op, body):
 
 
 def _serve(path):
-    from quant_engine.paper.broker import PaperBroker
+    from qfe_infra.paper.broker import PaperBroker
 
     seq = 0
     while raw := sys.stdin.buffer.readline(_MAX+1):

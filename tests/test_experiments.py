@@ -5,12 +5,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.experiments import FactorTrial, Registry
-from quant_engine.experiments import factors, registry
-from quant_engine.factors import FactorEngine
-from quant_engine.research import chronological_split, daily_metrics, forward_returns
-from quant_engine.research.demo import demo
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments import FactorTrial, Registry
+from qfe_infra.experiments import factors, registry
+from qfe_infra.factors import FactorEngine
+from qfe_infra.research import chronological_split, daily_metrics, forward_returns
+from qfe_infra.research.demo import demo
+from qfe_infra.universe import MarketPanel
 
 
 FAMILY = [FactorTrial("REV_5", 3, None, None), FactorTrial("MOM_252_21"), FactorTrial("VOL_20")]

@@ -1,7 +1,7 @@
 # Phase 23B · 整股结算与退市所得
 
-[settle](../src/quant_engine/paper/settlement.py) 接收上一账户余额、已准入的单帧
-[Tick](../src/quant_engine/paper/market.py) 和有效的待成交委托，返回新余额和按顺序产生的回报。
+[settle](../src/qfe_infra/paper/settlement.py) 接收上一账户余额、已准入的单帧
+[Tick](../src/qfe_infra/paper/market.py) 和有效的待成交委托，返回新余额和按顺序产生的回报。
 它不读取系统时钟、行情源或数据库。调用方管理帧的时序和去重、收盘授权、风险限额、
 委托到期和持久化。每笔有效委托只参与下一开盘一次。重复应用同一分红帧会再次派息，
 因此必须先按序号与内容核验输入。
@@ -46,7 +46,7 @@ assert resolved.positions == (("A", 20),) and resolved.nav == units("738.8")
    开盘收到新成分名单时，名单外标的只允许减仓。空名单禁止全部买入。
    `members=None` 表示本帧未更新名单，保留提交时的准入判断。
 2. 开盘逐标的按前一持仓派息，再按分子与分母的比例拆股。当日买入无权领息，
-   开盘卖出仍享有红利。遵循[原组合整股规则](../src/quant_engine/portfolio.py)，
+   开盘卖出仍享有红利。遵循[原组合整股规则](../src/qfe_infra/portfolio.py)，
    若结果包含碎股则整帧抛出 `Conflict`，保留原余额。拆股使该标的旧单失效，空仓挂单也撤销。
 3. 处理退市。每股所得为 `None` 时保留股份，不确认现金。确定为零时注销股份、现金不变。
    正值按持股数结算，不收成交佣金。此前未知可在后续开盘确认。同一所得重复发布不会重复入账，

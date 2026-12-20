@@ -27,23 +27,29 @@ python -m pip check
 qfe demo
 ```
 
-- The [public namespace](../src/qfe_infra/__init__.py) loads submodules on demand
-  from [one implementation](../src/quant_engine/). Types and trusted Joblib
-  archives retain their `quant_engine.*` names. Keep both trees in source builds.
-  Test module identity, packaged resources and CLI behavior outside the checkout.
-  Import submodules explicitly, for example `from qfe_infra.strategy import Strategy`.
-  Tools that only scan source directories may need the [implementation map](backtesting.md#code-map)
-  to locate these dynamically resolved modules.
-- Preserve the [Lab identifiers](llm_agents.md) in client configuration and tool calls.
-  Generated launchers use the compatible module paths. If the Python environment
-  moves, generate a new workspace for its new absolute path.
-- Preserve historical names, revisions and IDs in archived results. The
-  [experiment registry](../src/quant_engine/experiments/registry.py) records
-  the Git revision in new declarations and checks the [Python source digest and
-  dependency versions](../src/quant_engine/experiments/archive.py) on replay.
-  This digest covers the implementation in `src/quant_engine`. Keep the new
-  namespace limited to forwarding, CLI entry points and the offline fixture.
-  A later declaration can therefore have a different ID with the same inputs.
+### Moving from 0.2.0 to the S7 checkout
+
+The installed distribution is still named `qfe-infra`. The version on PyPI
+predates this change. Record the commit or wheel hash for development builds.
+
+- **Python and archives.** [Implementation modules](../src/qfe_infra/) now
+  live under their public names. New objects record `qfe_infra.*` as their
+  defining modules. The [compatibility package](../src/quant_engine/) resolves
+  old imports and trusted Pickle and Joblib class references to the same types.
+  Keep both packages in source builds. A class alias cannot migrate an
+  incompatible object schema or reproduce a prior numerical environment.
+- **Client workspaces.** New profiles use `qfe-lab` and `qfe_lab`. Retain
+  existing profiles or generate a separate [legacy profile](llm_agents.md#client-identifiers)
+  for a client with pinned permissions. Launchers contain absolute paths.
+  If the checkout moves, recreate the environment at its new path and
+  generate fresh profiles. Preserve earlier task directories and journals.
+- **Native libraries.** The [tick scanner](ticks.md) accepts both generations
+  of the v1 ABI. Rebuild in a fresh directory after moving a checkout.
+- **Research records.** Preserve historical names, revisions and IDs.
+  The [registry](../src/qfe_infra/experiments/registry.py) records the Git
+  revision at declaration. The [source digest](../src/qfe_infra/experiments/archive.py)
+  now covers the Python implementation under `src/qfe_infra`. The original
+  digest and dependency checks still apply to every replay.
 
 ## Replaying earlier results
 
@@ -117,7 +123,7 @@ The comparison was local. Neither the book nor the scripts are build inputs.
 ### Dependency scope
 
 [Python dependencies](../pyproject.toml) are installed separately. The
-[Julia manifest](../src/quant_engine/economics/julia/Manifest.toml) includes
+[Julia manifest](../src/qfe_infra/economics/julia/Manifest.toml) includes
 22 entries. The five external packages pinned by tree hash are JSON 1.12.2,
 Parsers 3.0.0, PrecompileTools 1.3.4, Preferences 1.6.1 and StructUtils 2.11.1.
 Their installed license files contain MIT terms. The distributions contain
@@ -181,7 +187,7 @@ URLs for links there and keep checkout-relative navigation in the
 [repository README](../README.md).
 
 1. Set `project.version` in [pyproject.toml](../pyproject.toml). Mirror it
-   in the [source version](../src/quant_engine/_version.py) used by both
+   in the [source version](../src/qfe_infra/_version.py) used by both
    imports and replay reports, and in [CITATION.cff](../CITATION.cff).
    Check the [CFF schema](https://github.com/citation-file-format/citation-file-format/blob/1.2.0/schema.json)
    if citation fields change. Record dates and identifiers only when assigned.

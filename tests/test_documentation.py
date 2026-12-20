@@ -40,6 +40,6 @@ def test_model_index_connects_families_to_evidence():
             paths = [(page.parent / link).resolve() for link in links if "://" not in link]
             for path in paths:
                 assert path.exists(), (title, path)
-            for group in ("src/quant_engine", "examples", "tests", "docs"):
+            for group in ("src/qfe_infra", "examples", "tests", "docs"):
                 assert any(p.is_relative_to(ROOT / group) for p in paths), (title, group)
             assert re.search(r"^\*\*(Synthetic|Historical|Controlled)", section, re.M), title

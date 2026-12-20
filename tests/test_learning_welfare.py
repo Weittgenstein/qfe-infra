@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.control import Preferences
-from quant_engine.control.costs import Band
-from quant_engine.learning import welfare as w
+from qfe_infra.control import Preferences
+from qfe_infra.control.costs import Band
+from qfe_infra.learning import welfare as w
 
 
 def test_constraint_accounting_and_additive_limit():

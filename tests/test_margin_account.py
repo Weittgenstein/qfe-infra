@@ -4,8 +4,8 @@ from decimal import Decimal as D
 import pytest
 
 from examples.margin_account import check, stress
-from quant_engine.accounts.audit import reconcile_equities
-from quant_engine.accounts.equity import Policy, replay_equities
+from qfe_infra.accounts.audit import reconcile_equities
+from qfe_infra.accounts.equity import Policy, replay_equities
 
 
 def test_weekend_deficit_and_delayed_cover():

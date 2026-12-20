@@ -6,7 +6,7 @@ import sys
 import numpy as np
 import pytest
 
-from quant_engine.derivatives.study import run_study, save_study
+from qfe_infra.derivatives.study import run_study, save_study
 
 
 @pytest.fixture(scope="module")
@@ -61,7 +61,7 @@ def test_study_cli_replay_and_unique_archive(study, tmp_path):
 
 
 def test_study_reports_a_failed_check_instead_of_silently_accepting(monkeypatch):
-    from quant_engine.derivatives import study as module
+    from qfe_infra.derivatives import study as module
     monkeypatch.setattr(module, "finite_difference", lambda *a, **k: 1.)
     result = module.run_study()
     assert not result.summary["passed"] and not result.summary["checks"]["call_space"]

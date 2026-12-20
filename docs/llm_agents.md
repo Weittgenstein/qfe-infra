@@ -17,7 +17,7 @@ separate grants.
 | --- | --- | --- |
 | 外部 Harness 调用 CLI 或 Python API | 用户和客户端管理模型、会话及工具调用 | 获准使用 Shell 的客户端能运行 `qfe demo` 或[自己的 Python 脚本](extensions.md)。可用范围取决于进程权限和已安装依赖。 |
 | 外部 Harness 通过 MCP 调用 Lab | 客户端按技能说明选择工具，宿主校验请求 | [Lab](#本地研究工具) 为限定的合成因子研究提供登记、查询、执行和重放。登记库保存实验和证据。 |
-| Quant Agent Harness（QAH） | 本地工作进程按任务、观测、权限和预算调用脚本或模型 | QAH 保存事件、检查点和任务状态。下方的任务只运行固定试验族，无需外部客户端。 |
+| QFE Agent Harness（QAH） | 本地工作进程按任务、观测、权限和预算调用脚本或模型 | QAH 保存事件、检查点和任务状态。下方的任务只运行固定试验族，无需外部客户端。 |
 
 还可以组合两条路径。宿主创建 QAH 任务，将[单个任务的 MCP 服务](#断开和重连)以
 `--read-only` 提供给外部客户端，只允许 `qah_status`。恢复和取消需要宿主另行授权。
@@ -69,18 +69,19 @@ print(summary["succeeded"], summary["failed"], summary["attempts"])
 要逐步执行或中断后继续，见[按任务 ID 恢复](#断开和重连)。
 
 **模型选择。** [内置本地推理](#llm3)需要 `qah` 依赖和兼容的 GGUF 模型，
-任务 CLI 的 `--model` 接收文件路径。Python 的 [`Model.decide`](../src/quant_engine/qah.py)
+任务 CLI 的 `--model` 接收文件路径。Python 的 [`Model.decide`](../src/qfe_infra/qah.py)
 允许扩展决策逻辑，跨进程恢复需绑定[配置摘要](#llm5)。当前 QAH 假定本地适配器的 API
 费用为零，尚无通过 API Key 和服务地址直接接入远程模型的适配器或付费调用核算。
 外部 Harness 使用自己的模型服务时，数据传输和计费由用户与客户端管理。
 
 ## 研究任务与验证范围
 
-下文的 Lab 指 [LLM1 本地研究工具](#本地研究工具)（`qfe_infra.lab`）。工具协议 `lab.v1`、
-MCP 服务名 `quant_lab` 和技能名 `quant-lab` 沿用原有标识。`examples/` 下的脚本需要源码目录。
+Lab refers to the [local research tools](#本地研究工具) in `qfe_infra.lab`.
+See [client identifiers](#client-identifiers) for the S7 and 0.2.0 names.
+Scripts under `examples/` require a source checkout.
 按任务查找[模型评估与独立复核](models/agents.md)，可分别核对运行时恢复、证据判读和模拟决策的结果。
 LLM2 提供[本地 MCP 服务](#本地-mcp-服务)和[三个客户端的配置与技能](#外部客户端)。
-[LLM3](#llm3) 用自研 Quant Agent Harness（QAH）执行有界合成任务。[LLM9](#llm9)增加独立复核，[LLM10](#llm10)在合成账户中验证有界意图。
+[LLM3](#llm3) 用自研 QFE Agent Harness（QAH）执行有界合成任务。[LLM9](#llm9)增加独立复核，[LLM10](#llm10)在合成账户中验证有界意图。
 [LLM11](#llm11)在专用本地模拟账户上演练单独授权、断线恢复与紧急停止。
 [LLM12](#llm12)对照确定性规则、两款本地模型和任务恢复。
 [LLM13](#llm13)核验跨任务的历史证据和反证。
@@ -205,6 +206,29 @@ Lab 负责校验与权限。选择低层回调可复用现有严格模式，避�
 
 ### 外部客户端
 
+#### Client identifiers
+
+Use the following names with the S7 source checkout. A launcher that runs
+an earlier `quant_engine` module keeps the earlier server name. The server names
+identify the endpoint. The tool names, schemas and permission checks stay
+the same.
+
+| Endpoint | Current module | Current server | Earlier server | Tool examples |
+| --- | --- | --- | --- | --- |
+| Synthetic Lab | `qfe_infra.lab.mcp_server` | `qfe_lab` | `quant_lab` | `lab_show`, `lab_replay` |
+| Single QAH mission | `qfe_infra.missions` with `stdio` | `qfe_missions` | `quant_missions` | `qah_status`, `qah_resume` |
+| Integrated research | `qfe_infra.lab.integrated` | `qfe_research` | `integrated_research` | `research_*` |
+
+The [profile generator](../src/qfe_infra/lab/profiles.py) installs one Lab
+skill per workspace. New profiles pair `qfe-lab` with `qfe_lab`. If a client
+has the 0.2.0 names pinned, pass `--legacy` or `prepare(..., legacy=True)`
+to generate `quant-lab` and `quant_lab` in a fresh directory. The historical
+`python -m quant_engine.lab.profiles` command also uses those names. Existing
+workspaces keep their own settings. Review grants for the chosen server
+before connecting. The `--read-only` option applies to either profile.
+
+#### Workspace setup
+
 用 `.[mcp]` 环境运行以下命令，按需将 `codex` 换成 `claude` 或 `agy`。
 
 ```bash
@@ -214,10 +238,10 @@ outputs/client-demo/codex/workspace/lab --describe
 ```
 
 第一条命令在新目录中生成工作区，拒绝覆盖已有客户端目录。以打印的 `workspace`
-为客户端的工作目录，检查本地命令后按客户端的项目授权流程启用 `quant_lab`。
+为客户端的工作目录，检查本地命令后按客户端的项目授权流程启用 `qfe_lab`。
 配置绑定当前环境的 Python 绝对路径和同级的 `state`，移动环境后需重新生成。
 第二条命令检查 CLI 发现。配置生成时指定 `--read-only` 可同时限制两个入口。
-技能 `quant-lab` 说明[六项实验](#首个验收任务)的声明、恢复与证据要求。
+技能 `qfe-lab` 说明[六项实验](#首个验收任务)的声明、恢复与证据要求。
 
 | 客户端与官方参考 | MCP 配置与技能目录 | 2026-12-14 本机验证 |
 | --- | --- | --- |
@@ -242,10 +266,11 @@ tools used an explicit stdio server in the [ACP session request](https://agentcl
 Automatic loading of the workspace MCP file remains unconfirmed.
 
 For a read-only check, generate the `agy` profile with `--read-only`. Inspect
-`mcpServers.quant_lab` in `.agents/mcp_config.json` and confirm that the
+`mcpServers.qfe_lab` in `.agents/mcp_config.json` and confirm that the
 arguments include `--read-only`. In `session/new`, set `cwd` to the absolute
 workspace path. Pass the reviewed `command` and `args` as one entry in the `mcpServers`
-array with `name` set to `quant_lab` and `env` set to `[]`. The server should
+array with `name` set to `qfe_lab` and `env` set to `[]`. For the earlier
+profile use `quant_lab` in both places. The server should
 list only `lab_show`. The host must already have declared a synthetic experiment
 in the same state directory. A prompt can send the query and tool output to a
 remote model and consume account credits.
@@ -374,7 +399,7 @@ LLM11 的验收范围止于模拟交易，实盘部署需要单独明确决定�
 .venv/bin/python examples/agent_mission.py --model outputs/models/smol-09816acd.gguf
 ```
 
-[运行时](../src/quant_engine/qah.py) 每次在 `outputs/qah/<run_id>` 新建登记库，
+[运行时](../src/qfe_infra/qah.py) 每次在 `outputs/qah/<run_id>` 新建登记库，
 写入 `trace.jsonl` 和 `summary.json`。模型只看到进度、可选操作与剩余预算。
 宿主固定种子、候选、日期、成本、身份和实验 ID，在每次调用前验证动作并写入意图。
 工具返回后，宿主从 Lab 审计表核对事件 ID、调用者、操作、请求 ID、实验 ID、
@@ -408,7 +433,7 @@ llama-cpp-python 0.3.38，解码两线程，512 上下文，种子 42，温度 0
 [Codex 的上下文循环](https://openai.com/index/unrolling-the-codex-agent-loop/)。
 当前任务只有三个已知因子，采用精确主题匹配，避免给小样本引入向量索引与额外模型调用。
 
-[ResearchMemory](../src/quant_engine/research_memory.py) 将每项验证后的尝试写入任务私有的 SQLite。
+[ResearchMemory](../src/qfe_infra/research_memory.py) 将每项验证后的尝试写入任务私有的 SQLite。
 先按任务、发布日、提供方可得时点和本地获知时点筛选，再对每个来源选最大可见修订号。
 同版不同内容拒绝写入，撤回记录阻止旧版复活。合成实验的源数据截止于验证段末日，
 本地获知时点按工具回执记录。压缩只合并因子、期限与结论相同的条目，保留每个
@@ -462,7 +487,7 @@ llama-cpp-python 0.3.38，解码两线程，512 上下文，种子 42，温度 0
 无法检测该实例内部配置的变化。旧版只记录类名的自定义任务仍可查询、请求取消或读取终态。
 若需继续研究，请用带摘要的适配器创建新任务，保留原任务供审计。
 
-[MissionStore](../src/quant_engine/mission_store.py) 复用登记库的本机文件锁，独占写者退出
+[MissionStore](../src/qfe_infra/mission_store.py) 复用登记库的本机文件锁，独占写者退出
 后由内核释放。每次将事件、链式摘要和最新检查点放在同一笔
 [SQLite 事务](https://www.sqlite.org/atomiccommit.html)中。终态导出的 JSONL 和 JSON
 可从数据库重建。摘要用于检查无意损坏，宿主仍须保护目录。当前支持单机 Linux/WSL。
@@ -584,7 +609,7 @@ MCP 另需 `.[mcp]`。为已创建的单个任务配置 stdio 进程
 
 - 宿主通过 `create_mission(..., subscription=Subscription(...))` 绑定来源、主题、
   新鲜度上限、唤醒总次数及每次最多决策步数。任务进入 waiting，释放工作进程。
-  [route](../src/quant_engine/wake.py) 只向宿主列出的任务投递。普通 resume 无法越过等待条件。
+  [route](../src/qfe_infra/wake.py) 只向宿主列出的任务投递。普通 resume 无法越过等待条件。
 - 来源、主题、观察时点和正整数版本确定身份。内容只收 SHA-256 摘要，
   观察、发布、供应商可得、本地接收和回放时间各自保存。时间换算到 UTC。
   同版本改变接收时间仍是重投，同键不同内容报冲突，旧版本和倒退的发布时间拒绝。
@@ -852,7 +877,7 @@ done
 ```
 
 第一条只需 `.[tools,risk]`。第二条在 `.[qah,risk]` 下依次运行确定性基线和两款受信任的
-本地 ChatML GGUF。脚本不会下载权重。在 [Python 入口](../src/quant_engine/allocation_benchmark.py)
+本地 ChatML GGUF。脚本不会下载权重。在 [Python 入口](../src/qfe_infra/allocation_benchmark.py)
 中还要显式传入 `paper_orders=True`。全部行情、账户和订单为本地合成演练。
 每次调用在新目录先写 `manifest.json`，固定代码、模型文件摘要、种子、输入前缀、授权、
 预算、评分和提示摘要。任务协议摘要为

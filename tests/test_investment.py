@@ -10,8 +10,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.economics import investment as firm
-from quant_engine.economics.julia_bridge import DEPOT, _encode, _invoke
+from qfe_infra.economics import investment as firm
+from qfe_infra.economics.julia_bridge import DEPOT, _encode, _invoke
 
 
 @pytest.mark.parametrize("productivity", [.6, .8, 1.])

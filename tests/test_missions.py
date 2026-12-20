@@ -7,21 +7,21 @@ import sys
 
 import pytest
 
-from quant_engine import qah
-from quant_engine.coordination import ReviewPair
-from quant_engine.experiments.archive import digest
-from quant_engine.experiments.registry import ExperimentBusy
-from quant_engine.lab import service, synthetic_tools
-from quant_engine.mission_store import MissionStore
-from quant_engine.qah import Budget, Scripted, cancel_mission, create_mission, mission_status, resume_mission
-from quant_engine.research_mission import ResearchPolicy, start_research
+from qfe_infra import qah
+from qfe_infra.coordination import ReviewPair
+from qfe_infra.experiments.archive import digest
+from qfe_infra.experiments.registry import ExperimentBusy
+from qfe_infra.lab import service, synthetic_tools
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.qah import Budget, Scripted, cancel_mission, create_mission, mission_status, resume_mission
+from qfe_infra.research_mission import ResearchPolicy, start_research
 
 
 KILL = """
 import os, sys
-from quant_engine.lab import LabTools
-from quant_engine.experiments import Registry
-from quant_engine.qah import resume_mission, Scripted
+from qfe_infra.lab import LabTools
+from qfe_infra.experiments import Registry
+from qfe_infra.qah import resume_mission, Scripted
 root, mid, point = sys.argv[1:]
 call, dispatch = LabTools.call, LabTools._dispatch
 

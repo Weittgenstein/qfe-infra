@@ -28,7 +28,7 @@
 | 留出行业 | [49_Industry_Portfolios_CSV.zip](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip) | `13935b0f6e09` |
 | 日频诊断 | [6_Portfolios_2x3_daily_CSV.zip](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_2x3_daily_CSV.zip) | `4cd6e9aa63b9` |
 
-[读取器](../src/quant_engine/asset_pricing/french.py)要求各文件声明相同的 CRSP 版本。
+[读取器](../src/qfe_infra/asset_pricing/french.py)要求各文件声明相同的 CRSP 版本。
 本次均为 **202610**。只选含分红的价值加权收益表，百分数除以 100，先把 −99.99
 和 −999 识别为缺失，不填零。月份用 UTC 月末零点标记，代表整月收益。
 训练组合和因子需要完整窗口，缺月、重月、混合版本或不匹配的年度参考会失败。
@@ -65,7 +65,7 @@
 
 ## 风险价格与评分日历
 
-[滚动估计](../src/quant_engine/asset_pricing/empirical.py)复用
+[滚动估计](../src/qfe_infra/asset_pricing/empirical.py)复用
 [Phase 12](asset_pricing.md) 的两步估计和秩检查，遵循
 [Fama–MacBeth 截面回归](https://www.journals.uchicago.edu/doi/pdfplus/10.1086/260061)
 的逐期定价思路。研究问题是新增的规模与价值风险价格能否降低后续行业组合的定价误差。

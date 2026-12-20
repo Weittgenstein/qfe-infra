@@ -14,7 +14,7 @@ risk or econometrics extra. Run from the source checkout.
 .venv/bin/python -m pytest -q tests/test_dynamic_firm.py
 ```
 
-The [study](../src/quant_engine/economics/dynamic_firm.py) writes a summary,
+The [study](../src/qfe_infra/economics/dynamic_firm.py) writes a summary,
 a convergence table and every reachable decision in each scenario tree.
 Node 1 in year 0 is the root. In the stochastic case the children of node
 n have numbers 2n and 2n + 1. Paths stop at liquidation. Units are real
@@ -22,7 +22,7 @@ consumption goods per firm with one normalized owner.
 
 ## Payment dates and seniority
 
-The [Julia solver](../src/quant_engine/economics/julia/dynamic_firm.jl)
+The [Julia solver](../src/qfe_infra/economics/julia/dynamic_firm.jl)
 works backward over capital K, cash M, debt due B and productivity z.
 It starts with K = 0.5 and no cash or debt. Productivity starts low.
 Each subsequent year, the chances of low (0.04) and high (1.45)

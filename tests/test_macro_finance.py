@@ -6,8 +6,8 @@ import pandas as pd
 import pytest
 
 from examples import macro_finance as cli, public_surveys
-from quant_engine.economics import macro_finance as model, survey_exposure
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra.economics import macro_finance as model, survey_exposure
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 @pytest.fixture(scope="module")

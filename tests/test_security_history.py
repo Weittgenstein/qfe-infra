@@ -2,10 +2,10 @@ from datetime import date
 
 import pytest
 
-from quant_engine import Backtest, BacktestConfig
-from quant_engine.datasets.history import Fact, SecurityHistory
-from quant_engine.universe import MarketPanel
-from quant_engine.fundamentals import Statement, attach_statements
+from qfe_infra import Backtest, BacktestConfig
+from qfe_infra.datasets.history import Fact, SecurityHistory
+from qfe_infra.universe import MarketPanel
+from qfe_infra.fundamentals import Statement, attach_statements
 
 
 def fact(field, value, effective=2, known=1, uid="ID1"):

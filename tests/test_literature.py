@@ -12,11 +12,11 @@ import pytest
 pytest.importorskip("pydantic")
 pytest.importorskip("pyarrow")
 
-from quant_engine import literature as lit
-from quant_engine.evidence_memory import EvidenceMemory
-from quant_engine.experiments import Registry
-from quant_engine.experiments.archive import canonical, digest
-from quant_engine.qah import Decision
+from qfe_infra import literature as lit
+from qfe_infra.evidence_memory import EvidenceMemory
+from qfe_infra.experiments import Registry
+from qfe_infra.experiments.archive import canonical, digest
+from qfe_infra.qah import Decision
 
 
 @pytest.fixture

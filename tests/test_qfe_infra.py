@@ -1,7 +1,8 @@
-"""Public entry points must reuse the implementation behind historical archives."""
+"""Check canonical modules and the historical import and archive boundary."""
 from importlib import import_module
 from importlib.resources import files
 import json
+import pickle
 from pathlib import Path
 import subprocess
 import sys
@@ -16,8 +17,11 @@ import pytest
 def test_import_identity_in_fresh_interpreter(first, second, tmp_path):
     code = """
 import importlib, sys
+from pathlib import Path
 a, b = sys.argv[1:]
 one = importlib.import_module(a)
+if a == "qfe_infra":
+    assert "quant_engine" not in sys.modules
 two = importlib.import_module(b)
 assert one.__all__ == two.__all__
 assert all(getattr(one, n) is getattr(two, n) for n in one.__all__)
@@ -26,9 +30,23 @@ for suffix in ('event', 'datasets.migrate', 'economics.hank', 'paper.account', '
     original = importlib.import_module(a + '.' + suffix)
     alias = importlib.import_module(b + '.' + suffix)
     assert original is alias
-    assert alias.__spec__.name == 'quant_engine.' + suffix
+    assert alias.__spec__.name == 'qfe_infra.' + suffix
+    assert alias.__package__ == alias.__name__.rpartition('.')[0]
+    assert "qfe_infra" in Path(alias.__file__).parts
 """
     subprocess.run([sys.executable, "-I", "-c", code, first, second], cwd=tmp_path, check=True)
+
+
+def test_historical_pickle_globals_resolve_to_canonical_classes():
+    from qfe_infra import BacktestConfig
+    from qfe_infra.event import FillEvent
+
+    # Protocol 0 GLOBAL records refer to the original module and class by name.
+    for record, cls in [(b"cquant_engine.config\nBacktestConfig\n.", BacktestConfig),
+                        (b"cquant_engine.event\nFillEvent\n.", FillEvent)]:
+        assert pickle.loads(record) is cls
+        assert cls.__module__.startswith("qfe_infra.")
+        assert b"qfe_infra." in pickle.dumps(cls)
 
 
 def test_packaged_resources_and_exports():
@@ -39,7 +57,8 @@ def test_packaged_resources_and_exports():
     assert FillEvent is LegacyFill
     demo = files(qfe_infra).joinpath("DEMO.csv").read_bytes()
     assert demo.rstrip(b"\n") == Path("examples/data/DEMO.csv").read_bytes().rstrip(b"\n")
-    for package, resource in [("lab", "skills/quant-lab/SKILL.md"), ("economics", "julia/batch.jl"),
+    for package, resource in [("lab", "skills/qfe-lab/SKILL.md"), ("lab", "skills/quant-lab/SKILL.md"),
+                              ("economics", "julia/batch.jl"),
                               ("datasets", "migrations/001_initial.sql")]:
         asset = files(f"qfe_infra.{package}").joinpath(resource)
         assert asset.is_file()
@@ -52,8 +71,9 @@ def test_packaged_resources_and_exports():
     "datasets", "experiments", "lab", "lab.profiles", "lab.mcp_server",
     "missions", "paper", "paper.manage",
 ])
-def test_module_cli_from_outside_checkout(tmp_path, suffix):
-    cmd = [sys.executable, "-I", "-m", f"qfe_infra.{suffix}", "--help"]
+@pytest.mark.parametrize("package", ["qfe_infra", "quant_engine"])
+def test_module_cli_from_outside_checkout(tmp_path, suffix, package):
+    cmd = [sys.executable, "-I", "-m", f"{package}.{suffix}", "--help"]
     assert "usage:" in subprocess.check_output(cmd, cwd=tmp_path, text=True)
 
 

@@ -1,4 +1,4 @@
-"""A bounded, offline Quant Agent Harness for the six-trial Lab mission."""
+"""A bounded, offline QFE Agent Harness for the six-trial Lab mission."""
 from collections.abc import Mapping
 from datetime import datetime, timezone
 from hashlib import file_digest

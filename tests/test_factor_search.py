@@ -4,8 +4,8 @@ from random import getstate
 
 import pytest
 
-from quant_engine.experiments.search import SearchSpace
-from quant_engine.factors import compile_expression
+from qfe_infra.experiments.search import SearchSpace
+from qfe_infra.factors import compile_expression
 
 
 def test_search_is_bounded_stable_and_independent():
@@ -34,8 +34,8 @@ def test_reject_bad_search_plan(kwargs):
 
 
 def test_generated_family_declared_before_evaluation(tmp_path):
-    from quant_engine.experiments import FactorTrial, Registry
-    from quant_engine.research.demo import demo
+    from qfe_infra.experiments import FactorTrial, Registry
+    from qfe_infra.research.demo import demo
 
     panel = demo(tmp_path, count=4, periods=100)
     db = Registry(tmp_path / "registry")

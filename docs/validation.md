@@ -35,7 +35,7 @@ and experiment ID, at most once per session.
 
 Before the second prompt, an offline SDK check confirmed that the relay
 blocked a different tool, a changed request ID, a changed experiment ID and
-a duplicate call. In the second native session, the [Lab journal](../src/quant_engine/lab/service.py)
+a duplicate call. In the second native session, the [Lab journal](../src/qfe_infra/lab/service.py)
 recorded one `show` event from `agy` with status `ok`, zero attempts and the
 same result hash as the original declaration. The model returned
 `pending = [1, 2, 3, 4]`, `complete = false` and `attempts = 0`, matching the
@@ -51,7 +51,7 @@ native client. The first cancellation occurred before Lab authorization.
 **December 21, 2026 (local time), source revision `8360a43`.** On Linux
 x86-64 under WSL, `agy --version` reported 1.6.1. The native checks used
 bubblewrap 0.9.0 with networking isolated, disposable home directories and
-no user credentials. The [profile generator](../src/quant_engine/lab/profiles.py)
+no user credentials. The [profile generator](../src/qfe_infra/lab/profiles.py)
 created a read-only synthetic workspace with `--read-only`.
 
 | Check | Observation |
@@ -546,7 +546,7 @@ or investment performance claim.
 
 **Historical compatibility.** Run each wheel in a separate interpreter with
 the same dependencies. Recheck results with the [independent account
-audit](../src/quant_engine/comparison/audit.py). The S6 wheel at `1fe9f75`
+audit](../src/qfe_infra/comparison/audit.py). The S6 wheel at `1fe9f75`
 and the replacements at `ac3b0de` and `7de56a2` gave identical digests over the nine N1
 result tables on the following local [2015–24 snapshots](history_pilot.md#daily).
 Use sorted symbols, USD 100,000 and 50 bps slippage. The periodic target
@@ -714,7 +714,7 @@ and missing files returned code 2 in both daily module CLIs.
   trials, including two expected failures. A fresh declaration under S5
   matched the input digest and all six outcome hashes.
 - A trusted synthetic Ridge archive created with the original wheel passed
-  [forecast verification](../src/quant_engine/ml/archive.py) under S5.
+  [forecast verification](../src/qfe_infra/ml/archive.py) under S5.
   All 30 predictions across three folds matched with scikit-learn 1.10.0
   and Joblib 1.6.0.
 - The [mission checks](llm_agents.md#llm5) covered permissions, failed

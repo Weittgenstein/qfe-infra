@@ -1,13 +1,13 @@
 # Phase 22 · 模拟行情流
 
-[行情接口](../src/quant_engine/paper/feed.py)一次交付一帧。
-[运行宿主](../src/quant_engine/paper/operations.py)负责选择时钟、保存已确认前缀、
+[行情接口](../src/qfe_infra/paper/feed.py)一次交付一帧。
+[运行宿主](../src/qfe_infra/paper/operations.py)负责选择时钟、保存已确认前缀、
 记录告警和恢复游标。每个账户使用一条连续编号的流。使用项目的 `.[tools,risk]` 环境，
 读取历史快照时另需 `.[research]` 中的交易日历。
 
 ## 时钟和恢复
 
-每条 `Delivery` 包含不可变的 [Frame](../src/quant_engine/paper/contract.py) 和接收时刻。
+每条 `Delivery` 包含不可变的 [Frame](../src/qfe_infra/paper/contract.py) 和接收时刻。
 `frame.at` 是行情发布时间，`received_at` 是接收时刻，`as_of` 由宿主提供。
 三个时刻都需时区，统一转为 UTC。`admit(history, delivery, as_of=..., max_age_seconds=...)`
 以已验证的连续帧元组为历史，返回下列状态，不写账户。
@@ -67,7 +67,7 @@ assert len(history) == 44
 ## 本地历史核验
 
 `historical_stream(path, start="2023-11-16", end="2024-01-03")` 读取
-[MarketPanel](../src/quant_engine/universe/panel.py) 的美股原始美元 v2 快照目录，
+[MarketPanel](../src/qfe_infra/universe/panel.py) 的美股原始美元 v2 快照目录，
 两端均须是交易日，含首尾。校验清单、文件摘要和行数。缺行、分红、拆股、
 缺公司行动列或价格含分以下尾数即停止。沿用项目的 XNYS 常规交易日历，
 按开盘和收盘分别读取价格。不会用当日总成交量推断开盘容量。

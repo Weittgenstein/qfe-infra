@@ -5,7 +5,7 @@ import pytest
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
-from quant_engine.econometrics import difference_in_differences, iv_2sls, local_projections, ols
+from qfe_infra.econometrics import difference_in_differences, iv_2sls, local_projections, ols
 
 
 def iv_data():

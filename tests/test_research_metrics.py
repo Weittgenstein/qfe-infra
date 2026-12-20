@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.research import daily_metrics, stability, summarize
+from qfe_infra.research import daily_metrics, stability, summarize
 
 
 def sample():

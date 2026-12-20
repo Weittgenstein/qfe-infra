@@ -3,8 +3,8 @@ import pandas as pd
 import pytest
 
 from examples.run_factors import synthetic_panel
-from quant_engine.factors import FactorEngine
-from quant_engine.research import factor_correlations, run_study, screen_redundancy
+from qfe_infra.factors import FactorEngine
+from qfe_infra.research import factor_correlations, run_study, screen_redundancy
 
 
 def test_pairwise_correlations_and_overlap():
@@ -39,7 +39,7 @@ def test_study_uses_only_training_for_selection(tmp_path):
 
 
 def test_report_has_all_blocks_and_replayable_tables(tmp_path):
-    from quant_engine.research import save_study
+    from qfe_infra.research import save_study
     panel = synthetic_panel(tmp_path, periods=100)
     values = FactorEngine(panel).compute(["REV_1", "MOM_252_21"])
     study = run_study(panel, values, train_end=panel.sessions[49], validation_end=panel.sessions[74],

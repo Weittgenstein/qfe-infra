@@ -2,10 +2,10 @@ from datetime import datetime, timezone
 
 import pytest
 
-from quant_engine.paper.broker import PaperBroker
-from quant_engine.paper.contract import Conflict, Frame, Order, Snapshot, Update
-from quant_engine.paper.feed import synthetic_stream
-from quant_engine.paper.ledger import audit
+from qfe_infra.paper.broker import PaperBroker
+from qfe_infra.paper.contract import Conflict, Frame, Order, Snapshot, Update
+from qfe_infra.paper.feed import synthetic_stream
+from qfe_infra.paper.ledger import audit
 
 
 def test_sealed_protocol_rejects_unknown_routes_and_nonexecution_terms():

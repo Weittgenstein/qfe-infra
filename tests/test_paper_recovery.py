@@ -8,8 +8,8 @@ import stat
 
 import pytest
 
-from quant_engine.paper.account import Account, Conflict, Tick, USD
-from quant_engine.paper.recovery import backup_account, restore_account
+from qfe_infra.paper.account import Account, Conflict, Tick, USD
+from qfe_infra.paper.recovery import backup_account, restore_account
 
 
 def tick(seq):

@@ -7,8 +7,8 @@ import pytest
 
 from examples.margin_account import stress
 from examples.order_replay import check, partial
-from quant_engine.accounts.audit import reconcile_equities
-from quant_engine.accounts.equity import Amend, Cancel, replay_equities
+from qfe_infra.accounts.audit import reconcile_equities
+from qfe_infra.accounts.equity import Amend, Cancel, replay_equities
 
 
 def test_partial_reprice_amend_and_cancel():

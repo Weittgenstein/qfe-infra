@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine._reports import save_tables
-from quant_engine.economics import structural_inference as model
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra._reports import save_tables
+from qfe_infra.economics import structural_inference as model
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 def test_four_sign_reduction_and_observational_equivalence():

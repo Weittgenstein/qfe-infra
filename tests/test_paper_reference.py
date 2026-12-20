@@ -5,9 +5,9 @@ import json
 
 import pytest
 
-from quant_engine.datasets.export import export_snapshot
-from quant_engine.datasets.history import Fact, SecurityHistory
-from quant_engine.paper.reference import ReferenceDay, reference
+from qfe_infra.datasets.export import export_snapshot
+from qfe_infra.datasets.history import Fact, SecurityHistory
+from qfe_infra.paper.reference import ReferenceDay, reference
 
 
 def day(n):

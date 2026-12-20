@@ -24,11 +24,11 @@ and the [strategy tutorial](extensions.md) for a standalone Python project.
 
 ## Code map
 
-Use `qfe_infra` in your project. The [public entry points](../src/qfe_infra/)
-delegate to the following implementation modules.
+Use `qfe_infra` in your project. Its [source tree](../src/qfe_infra/)
+follows the public import paths.
 
 ```text
-src/quant_engine/
+src/qfe_infra/
   event.py          Events and order-status notifications
   config.py         Validated configuration and UTC timestamps
   instruments.py    Versioned contract terms and daily equity validation
@@ -132,11 +132,11 @@ result = Backtest(config, instruments=terms).simulate_trading()
 print(result.metadata["instruments"])
 ```
 
-Each JSON array entry is one complete [Contract](../src/quant_engine/instruments.py)
+Each JSON array entry is one complete [Contract](../src/qfe_infra/instruments.py)
 version. Python callers can pass a sequence of contracts to `InstrumentRegistry`.
 
 - Use the same stable `instrument_id` for the CSV stem, `symbol_list`, orders and
-  holdings. Keep ticker changes in [security history](../src/quant_engine/datasets/history.py).
+  holdings. Keep ticker changes in [security history](../src/qfe_infra/datasets/history.py).
   IDs, venues and calendar codes follow the uppercase dataset identifier rules.
   Each futures expiry needs its own ID. Lookup includes the expiry date and
   makes no claim about tradable hours or final settlement.
@@ -272,7 +272,7 @@ book corrections, collateral, fees, transfers or rolls.
 ## Futures account
 
 Run `.venv/bin/python -m examples.futures_account` for the
-[synthetic roll](../examples/futures_account.py). The [clearing API](../src/quant_engine/accounts/clearing.py)
+[synthetic roll](../examples/futures_account.py). The [clearing API](../src/qfe_infra/accounts/clearing.py)
 accepts `clear_futures(inputs, orders, opens=..., cutoffs=..., capital=..., fee=...)`.
 Use unique `OrderEvent` IDs at the previous venue close and positive decimal
 open quotes keyed by session date and individual expiry ID. Include every
@@ -309,7 +309,7 @@ cross-expiry price gap produces no P&L.
 ## Equity margin account
 
 Run `.venv/bin/python -m examples.margin_account` for the synthetic stress case.
-The [opt-in replay](../src/quant_engine/accounts/equity.py) takes
+The [opt-in replay](../src/qfe_infra/accounts/equity.py) takes
 `replay_equities(sessions, orders, capital=..., policy=Policy(...))`.
 Use increasing `Session(day, opens, closes, short_limits)` observations, a fixed
 universe of raw USD equity marks in whole cents and unique `OrderEvent` IDs.
@@ -334,7 +334,7 @@ balance after liquidation remains a debt. No external top-ups. The synthetic
 weekend case charges USD 1.20 interest and 1.50 stock borrow, breaches
 maintenance by 874.70 and closes one side a day later than the other. Final
 NAV is 3,150.95 after 4.00 in commissions and 5.05 in financing costs.
-[reconcile_equities](../src/quant_engine/accounts/audit.py) checks routing by
+[reconcile_equities](../src/qfe_infra/accounts/audit.py) checks routing by
 deterministic replay, then rebuilds the account independently using rational
 arithmetic, source opens, marks and the reported executions.
 
@@ -370,7 +370,7 @@ cancels 3. Total fees are USD 1.80 and final cash is 98.20.
 ### Paired and linked orders
 
 Run `.venv/bin/python -m examples.paired_orders` to compare two non-atomic
-execution paths. Pass [OrderGroup](../src/quant_engine/accounts/groups.py)
+execution paths. Pass [OrderGroup](../src/qfe_infra/accounts/groups.py)
 objects alongside ordinary orders and revisions in `replay_equities`.
 
 ```python

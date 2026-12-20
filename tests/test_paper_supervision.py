@@ -5,8 +5,8 @@ import sqlite3
 
 import pytest
 
-from quant_engine.paper import manage
-from quant_engine.paper.account import Account, Conflict, Tick, USD
+from qfe_infra.paper import manage
+from qfe_infra.paper.account import Account, Conflict, Tick, USD
 
 START = datetime(2023, 1, 3, 14, tzinfo=timezone.utc)
 
@@ -110,7 +110,7 @@ def test_expiry_wins_at_boundary_even_on_denied_renewal(tmp_path):
 def test_schedule_retains_phase_and_before_opt_in_journal_format(tmp_path):
     a, _ = pending(tmp_path)
     with sqlite3.connect(a.path) as db:
-        from quant_engine.experiments.archive import canonical, digest
+        from qfe_infra.experiments.archive import canonical, digest
         initial = a.history()[0].receipt.state.model_dump(mode="json", exclude={"supervision"})
         assert db.execute("SELECT result FROM journal WHERE number=1").fetchone()[0] == digest(canonical(initial))
     for interval in (0, True, 86401):
@@ -125,7 +125,7 @@ def test_schedule_retains_phase_and_before_opt_in_journal_format(tmp_path):
 
 
 def test_wall_expiry_and_no_clock_override(tmp_path, monkeypatch):
-    from quant_engine.paper import account
+    from qfe_infra.paper import account
     a = Account.create(tmp_path, "wall")
     monkeypatch.setattr(account, "_utc", lambda: START)
     a.supervise(5)
@@ -153,7 +153,7 @@ def test_management_cli(tmp_path):
 
 
 def test_multi_session_outage_and_disaster_restore():
-    from quant_engine.paper.drill import rehearse
+    from qfe_infra.paper.drill import rehearse
     result = rehearse()
     assert result["notices"] == ["filled", "supervisor_gap", "revoked", "filled"]
     assert result["outage_sessions"] == 3 and result["breaches"] == 1

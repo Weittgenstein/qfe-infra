@@ -5,12 +5,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.experiments import FactorTrial, Registry
-from quant_engine.experiments.archive import canonical, checksum
-from quant_engine.experiments.holdout import open_holdout
-from quant_engine.experiments.reliability import ReliabilityPlan, declare, freeze, verify_frozen
-from quant_engine.research.demo import demo
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments import FactorTrial, Registry
+from qfe_infra.experiments.archive import canonical, checksum
+from qfe_infra.experiments.holdout import open_holdout
+from qfe_infra.experiments.reliability import ReliabilityPlan, declare, freeze, verify_frozen
+from qfe_infra.research.demo import demo
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture

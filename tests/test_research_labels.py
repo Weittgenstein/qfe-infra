@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from quant_engine.research import chronological_split, forward_returns
-from quant_engine.universe import MarketPanel
+from qfe_infra.research import chronological_split, forward_returns
+from qfe_infra.universe import MarketPanel
 
 
 def test_cash_and_share_basis_and_elapsed_horizon(make_config):

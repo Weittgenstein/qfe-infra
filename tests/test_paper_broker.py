@@ -8,11 +8,11 @@ import sys
 import pandas as pd
 import pytest
 
-from quant_engine.accounts.equity import replay_equities
-from quant_engine.accounts.sleeves import FEES, synthetic
-from quant_engine.event import OrderEvent
-from quant_engine.paper.broker import PaperBroker
-from quant_engine.paper.contract import Conflict, Frame, Order
+from qfe_infra.accounts.equity import replay_equities
+from qfe_infra.accounts.sleeves import FEES, synthetic
+from qfe_infra.event import OrderEvent
+from qfe_infra.paper.broker import PaperBroker
+from qfe_infra.paper.contract import Conflict, Frame, Order
 
 
 def frame(seq, a=100, b=200, capacity=()):
@@ -265,8 +265,8 @@ def test_process_loss_before_or_after_commit(tmp_path, committed):
     start(path)
     worker = """
 import os, sys
-from quant_engine.paper import broker
-from quant_engine.paper.contract import Order
+from qfe_infra.paper import broker
+from qfe_infra.paper.contract import Order
 b = broker.PaperBroker(sys.argv[1], 'paper')
 save = broker._save
 def interrupt(*args):

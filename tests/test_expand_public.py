@@ -8,8 +8,8 @@ import pandas as pd
 import pytest
 
 from examples import expand_public as public
-from quant_engine.datasets.macro import Observation
-from quant_engine.fundamentals import Statement, read_statements
+from qfe_infra.datasets.macro import Observation
+from qfe_infra.fundamentals import Statement, read_statements
 
 
 def save(path, provider, params, payload):

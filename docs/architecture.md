@@ -62,7 +62,7 @@ and checks. See [what changes with new data](models.md#what-changes-when-new-dat
 before updating a calibration, fit or state.
 
 - **Definitions and reference calibrations ship with the methods.** The lookback
-  and lag in [MOM_252_21](../src/quant_engine/factors/builtin.py) define the factor.
+  and lag in [MOM_252_21](../src/qfe_infra/factors/builtin.py) define the factor.
   Its portfolio weight belongs to a strategy. The [HANK benchmark](economics.md#ce5)
   includes household preferences, a policy rule and equilibrium checks. Its
   teaching calibration makes no claim about a particular country's policy effects.
@@ -124,10 +124,18 @@ orders each require separate authorization.
 ## What runs today
 
 The [qfe-infra distribution](../pyproject.toml) exposes the [qfe_infra API](../src/qfe_infra/)
-and the `qfe` command. Its [implementation](backtesting.md#code-map) lives in
-`quant_engine`. Both import paths share types, so existing strategies and trusted
-model archives keep their class identities. See [migration and replay](publishing.md#project-identity)
-for the compatibility boundary.
+and the `qfe` command. The [implementation](backtesting.md#code-map) follows
+the import hierarchy under `src/qfe_infra/`. The checkout directory can have
+any name. [Historical imports](../src/quant_engine/_aliases.py) resolve to
+the same modules and classes. Importing `qfe_infra` alone requires no alias
+finder. See [migration and replay](publishing.md#project-identity).
+
+Keep shared contracts such as events, configuration and instrument identities
+at their established paths. The top-level mission modules coordinate research,
+portfolio and paper operations across packages. Their imports also appear in
+client programs and saved objects. Keep these paths stable during S7. Place
+new domain implementations in the relevant subpackage and expose only the
+interfaces needed by other domains.
 
 The Python package combines vectorized equity research with a synchronous daily
 replay loop. The two paths share market observations, calendars and security
@@ -153,15 +161,15 @@ flowchart LR
 | --- | --- | --- |
 | Sources → panel | [Daily data](datasets.md), [membership](universe.md), [filings](fundamentals.md) | Raw execution prices stay separate from adjusted histories. Dated records cannot affect earlier signals. |
 | Panel → features | [Factor engine](factors.md) | Keep the full session grid through rolling calculations. Apply eligibility before cross-sectional transforms. |
-| Features → research | [Labels](../src/quant_engine/research/labels.py), [ML datasets](ml.md) | Align by UTC session and symbol. Purge crossing labels and separate unlabeled prediction inputs. |
-| Forecasts → targets | [Walk-forward models](../src/quant_engine/ml/rolling.py), [allocation](allocation.md), [risk](risk.md) | Fit only on mature data. At a rebalance use the actual marked account to constrain turnover. |
+| Features → research | [Labels](../src/qfe_infra/research/labels.py), [ML datasets](ml.md) | Align by UTC session and symbol. Purge crossing labels and separate unlabeled prediction inputs. |
+| Forecasts → targets | [Walk-forward models](../src/qfe_infra/ml/rolling.py), [allocation](allocation.md), [risk](risk.md) | Fit only on mature data. At a rebalance use the actual marked account to constrain turnover. |
 | Instruments → replay | [Dated terms](backtesting.md#dated-instruments) | Resolve terms by stable ID before matching. The equity cash account rejects futures. |
 | Futures → clearing inputs | [Venue sessions and settlement versions](backtesting.md#futures-sessions) | Freeze terms and margin at the venue open. Select each mark by contract, clearing date and cutoff. Keep selection separate from execution. |
 | Dated par quotes → USD curve | [Explicit coupon schedules](derivatives.md#curves-and-forwards) | Require same-day observations, visible revisions and positive discounts. Keep contractual carry separate from daily clearing. |
 | Model → European claim | [Constant-coefficient stock dynamics](derivatives.md) | Require Q and a money-market numeraire. Keep model values separate from market quotes and account marks. |
 | Dated option quotes → Q calibration | [European strike holdout](derivatives.md#dated-european-surface) | Validate static bounds on the visible chain. Exclude both sides of held-out strikes from initialization and estimation. |
-| Targets → fills | [Backtest](../src/quant_engine/backtest.py), [execution](../src/quant_engine/execution.py) | An omitted symbol requests no action. Zero requests an exit. A close decision can fill only at a later open. |
-| Ledger → evidence | [Account checks](../src/quant_engine/comparison/audit.py), [risk attribution](../src/quant_engine/risk/study.py) | Reconcile positions, cash and P&L against source bars and transactions. Keep target and realized risk distinct. |
+| Targets → fills | [Backtest](../src/qfe_infra/backtest.py), [execution](../src/qfe_infra/execution.py) | An omitted symbol requests no action. Zero requests an exit. A close decision can fill only at a later open. |
+| Ledger → evidence | [Account checks](../src/qfe_infra/comparison/audit.py), [risk attribution](../src/qfe_infra/risk/study.py) | Reconcile positions, cash and P&L against source bars and transactions. Keep target and realized risk distinct. |
 
 [Market and economic data](real_data.md) enter research through dated facts.
 Keep stable security IDs separate from provider tickers. Join financial statements
@@ -262,9 +270,9 @@ simulates fixed instructions for cash accounts. Each [workflow](workflows.md) do
 ### Library reuse
 
 Prefer mature libraries for standard algorithms. For example, the shared
-[IV estimator](../src/quant_engine/econometrics/causal.py) checks sample
+[IV estimator](../src/qfe_infra/econometrics/causal.py) checks sample
 alignment and rank, calls `linearmodels.iv.IV2SLS` and returns named diagnostics.
-The [investor demand study](../src/quant_engine/economics/demand.py) reuses that
+The [investor demand study](../src/qfe_infra/economics/demand.py) reuses that
 estimator to build a new capability. It selects dated holdings, defines fixed
 effects and records the researcher's identification argument. An
 [independent calculation](../tests/test_demand.py) checks the slope.
@@ -387,7 +395,9 @@ An LLM agent can run a simulation of many agents. If it also participates as
 a trader, give that role only the trader's observations and admissible actions.
 Keep research access, simulator state and withheld outcomes outside that role.
 
-### External integration and the Quant Agent Harness
+<a id="external-integration-and-the-quant-agent-harness"></a>
+
+### External integration and the QFE Agent Harness
 
 The [LLM roadmap](roadmap.md#llm-agent-engineering) has two independent consumers
 of one set of domain operations. Both can work without the other.
@@ -396,7 +406,7 @@ of one set of domain operations. Both can work without the other.
 flowchart TD
     H[Human researcher] --> C[CLI and Python API]
     E[Codex, Claude Code, Antigravity] --> T[MCP and CLI adapters]
-    H --> Q[Quant Agent Harness]
+    H --> Q[QFE Agent Harness]
     E -->|Submit or inspect a mission| Q
     Q -->|Typed tools| D[Validated domain operations]
     T --> D
@@ -418,7 +428,7 @@ flowchart TD
   belongs to the client. The experiment registry preserves the evidence. [LLM5](llm_agents.md#llm5) binds a
   separate stdio service to one host-created mission. Its client can reconnect
   without receiving general access to the worker or the research directory.
-- **Quant Agent Harness (QAH).** The [LLM3 loop](llm_agents.md#llm3) runs in
+- **QFE Agent Harness (QAH).** The [LLM3 loop](llm_agents.md#llm3) runs in
   a local Python worker. The project owns model dispatch, the observation and action loop,
   planning, context, memory, scheduling, durable state, permissions, budgets,
   traces and evaluation. Its unit of work is a mission with a verifiable
@@ -501,7 +511,7 @@ An unknown inference result stops the arm without issuing another call.
 
 ### Mission duration and market clocks
 
-[Mission timers](../src/quant_engine/mission_clock.py) keep duration budgets
+[Mission timers](../src/qfe_infra/mission_clock.py) keep duration budgets
 separate from the market data clock. On Linux, a boot identity digest scopes
 a [suspend-aware monotonic clock](https://docs.python.org/3/library/time.html#time.CLOCK_BOOTTIME)
 shared by processes. Each check charges the greater of elapsed wall time
@@ -543,9 +553,9 @@ Never treat a risk-neutral probability as a physical forecast without an explici
 
 [Phase 16A](derivatives.md) provides correlated Brownian increments, exact
 geometric Brownian paths and a one-dimensional diffusion generator on
-nonuniform nodes. These [NumPy tools](../src/quant_engine/stochastic.py)
+nonuniform nodes. These [NumPy tools](../src/qfe_infra/stochastic.py)
 can also support Phase 17. Itô's log correction belongs to the stock process.
-The [European solver](../src/quant_engine/derivatives/difference.py) owns
+The [European solver](../src/qfe_infra/derivatives/difference.py) owns
 the forward transformation, payoff, boundaries and time integration. It
 calls SciPy's banded linear solver through the optional pricing extra.
 This separation lets a wealth-control problem choose its own objective
@@ -783,7 +793,7 @@ valuation of investor claims. Preserve four boundaries as the models evolve.
 | --- | --- |
 | Filing to statement | Keep the original fact, units, fiscal period, publication and availability times. Record each derivation and amendment. Extend the [quarterly schema](fundamentals.md) without changing the meaning of existing fields or historical factors. |
 | Operations to forecast | Distinguish realized accounts, forecasts conditional on information at the cutoff and counterfactual scenarios. Map products to issuers and fiscal periods explicitly. [Investor demand](asset_demand.md) and product demand have different observations and identifying assumptions. |
-| Firm to claim | Specify the investment and financing policy, taxes, payment dates and claimant. Reconcile the value of operations to common equity before converting to a per-share value. A [kernel normalized for excess returns](../src/quant_engine/asset_pricing/kernels.py) needs a discount level before it can price cash payments. |
+| Firm to claim | Specify the investment and financing policy, taxes, payment dates and claimant. Reconcile the value of operations to common equity before converting to a per-share value. A [kernel normalized for excess returns](../src/qfe_infra/asset_pricing/kernels.py) needs a discount level before it can price cash payments. |
 | Research to decision | Verify forecasts against later disclosures, check pricing identities independently and evaluate any portfolio rule in a separate replay. A market quote is an observation. A valuation depends on the analyst's assumptions. Neither confers order authority. |
 
 Python owns the dated input selection, estimation and independent checks.
@@ -792,7 +802,7 @@ structural firm and equilibrium solves. Users retain their issuer coverage,
 proprietary assumptions, forecasts and investment mandates. External clients
 and QAH can use the same research operations under explicit grants.
 
-The [issuer package](../src/quant_engine/corporate/) extends the existing
+The [issuer package](../src/qfe_infra/corporate/) extends the existing
 quarterly statement schema. A separate pro forma type prevents a projection
 from becoming a target in the [forecast replay](issuer_forecast.md).
 [Product markets](product_market.md) pass prices and quantities to the
@@ -868,7 +878,7 @@ and net consumption have separate diagnostics.
 
 ### Assets and simulation
 
-- **Shared contracts.** The [registry](../src/quant_engine/instruments.py)
+- **Shared contracts.** The [registry](../src/qfe_infra/instruments.py)
   identifies an equity across ticker changes and distinguishes individual futures
   expiries. Each version specifies venue, calendar, currency, tick, lot and
   multiplier. The optional replay adapter checks effective and known terms
@@ -889,7 +899,7 @@ and net consumption have separate diagnostics.
   Settlement posts cash or shares against strike cash. Adjusted deliverables
   and early exercise require separate contract rules.
 - **Daily replay.** Retain the existing cash book and full-fill callbacks for
-  strategy compatibility. The opt-in [accounts](../src/quant_engine/accounts)
+  strategy compatibility. The opt-in [accounts](../src/qfe_infra/accounts)
   consume the same close-time `OrderEvent`. Their decimal execution records
   retain each fill sequence and fee. The equity margin ledger owns stock
   loans, forced exits, working orders and [group exposure](backtesting.md#paired-and-linked-orders).

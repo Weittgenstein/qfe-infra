@@ -1,6 +1,6 @@
 # Phase 23D · 按历史身份绑定模拟行情
 
-[with_history](../src/quant_engine/paper/securities.py) 把[原始开收盘数据](paper_market.md)
+[with_history](../src/qfe_infra/paper/securities.py) 把[原始开收盘数据](paper_market.md)
 中的交易代码转换为稳定证券 ID，生成可供[模拟结算](paper_settlement.md)使用的 `Tick`。
 持仓和委托从一开始就使用稳定 ID。历史研究面板和本模块共享
 [SecurityHistory](historical_universe.md) 的可见日期、终止日期和版本优先级。

@@ -5,12 +5,12 @@ import sys
 
 import pytest
 
-from quant_engine.accounts.sleeves import journal, metrics, replay, synthetic
-from quant_engine.experiments.archive import digest
-from quant_engine.mission_store import MissionStore
-from quant_engine.portfolio_mission import (Constant, DEFAULT, Intent, PortfolioModel,
+from qfe_infra.accounts.sleeves import journal, metrics, replay, synthetic
+from qfe_infra.experiments.archive import digest
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.portfolio_mission import (Constant, DEFAULT, Intent, PortfolioModel,
                                             resume_portfolio, start_portfolio, threshold)
-from quant_engine.qah import Decision, Scripted, _Stop, cancel_mission, mission_status, resume_mission
+from qfe_infra.qah import Decision, Scripted, _Stop, cancel_mission, mission_status, resume_mission
 
 
 class Probe:
@@ -160,7 +160,7 @@ def test_budget(tmp_path, change, status, n):
 def test_risk_rejection_independent_of_local_menu(tmp_path, monkeypatch):
     model = PortfolioModel.__new__(PortfolioModel)
     model.sha256 = "f"*64
-    monkeypatch.setattr("quant_engine.qah.version", lambda name: "stub")
+    monkeypatch.setattr("qfe_infra.qah.version", lambda name: "stub")
     prompts = []
 
     def choose(prompt, letters, tokens):

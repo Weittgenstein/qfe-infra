@@ -390,7 +390,7 @@ See [model and library choices](economics.md#计算经济学工具选型) and th
 evaluation tasks and permissions. The first tools use Phase 13's synthetic experiment.
 Every step includes evaluation, traceability, permissions, cost and failure
 handling. LLM7 expands the benchmark suite. External client installations
-are independent of the self-developed Quant Agent Harness (QAH).
+are independent of the self-developed QFE Agent Harness (QAH).
 
 | Step | Inputs | Deliverable and acceptance check |
 | --- | --- | --- |

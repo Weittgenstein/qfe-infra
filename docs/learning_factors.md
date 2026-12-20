@@ -1,6 +1,6 @@
 # Phase 21B · 自适应公式因子搜索
 
-[搜索器](../src/quant_engine/learning/factor_search.py)借鉴
+[搜索器](../src/qfe_infra/learning/factor_search.py)借鉴
 [Yu 等的组合增量奖励](https://arxiv.org/abs/2306.12964)，在有限的已编译表达式上用
 单步策略梯度学习提案分布。这里没有逐个生成语法符号，也没有训练长期回报的价值网络。
 

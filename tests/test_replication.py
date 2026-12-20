@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.experiments import FactorTrial, Registry
-from quant_engine.experiments.replication import independent
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments import FactorTrial, Registry
+from qfe_infra.experiments.replication import independent
+from qfe_infra.universe import MarketPanel
 
 
 def sample(*, ties=False):
@@ -106,7 +106,7 @@ def test_never_read_after_validation_or_rewrite_training(monkeypatch):
 
 
 def test_no_production_scorer_or_split_dependency(monkeypatch):
-    from quant_engine.experiments import factors
+    from qfe_infra.experiments import factors
 
     def forbidden(*args, **kwargs):
         pytest.fail("The independent calculation entered the production evaluator")

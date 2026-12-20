@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.optimize import minimize_scalar
 
-from quant_engine.control import solve_costs, solve_income
+from qfe_infra.control import solve_costs, solve_income
 
 
 def solve(**options):

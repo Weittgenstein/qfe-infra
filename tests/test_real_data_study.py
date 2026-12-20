@@ -4,8 +4,8 @@ import json
 import pytest
 
 from examples.real_data_study import study
-from quant_engine.datasets.calendar import expected_sessions
-from quant_engine.datasets.export import export_snapshot
+from qfe_infra.datasets.calendar import expected_sessions
+from qfe_infra.datasets.export import export_snapshot
 
 
 class Fixture:

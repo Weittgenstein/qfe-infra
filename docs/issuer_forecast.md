@@ -20,7 +20,7 @@ operating cash flow (CFO), one or four fiscal quarters ahead.
 
 ## What the forecaster knows
 
-[Replay](../src/quant_engine/corporate/forecast.py) advances on availability,
+[Replay](../src/qfe_infra/corporate/forecast.py) advances on availability,
 including simultaneous disclosures as a group. A new latest quarter creates
 one origin. A delayed older quarter cannot create a fresh forecast of a
 known outcome. Inputs use the latest published versions then visible.
@@ -67,7 +67,7 @@ to price four future markets at conditional mean inputs. No future shock
 enters a plan. This plug-in scenario omits nonlinear uncertainty and has
 more economic information than the four statement-only baselines.
 
-[Projection](../src/quant_engine/corporate/projection.py) rounds sales,
+[Projection](../src/qfe_infra/corporate/projection.py) rounds sales,
 variable cost and cash taxes to whole dollars. Operating working capital
 absorbs 12% of sales and capex uses 3%. The issuer pays 25% on positive
 profit with no loss credits. Quarterly overhead, depreciation and dividends

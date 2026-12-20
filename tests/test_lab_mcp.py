@@ -1,13 +1,14 @@
 import asyncio
 import json
 import socket
+import subprocess
 import sys
 
 from jsonschema import Draft202012Validator
 from mcp import Client, StdioServerParameters
 import pytest
 
-from quant_engine.lab import Receipt, synthetic_tools
+from qfe_infra.lab import Receipt, synthetic_tools
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -23,7 +24,7 @@ def asyncio_wakeup():
 
 def client(root, *flags, mode="auto"):
     return Client(StdioServerParameters(command=sys.executable, args=[
-        "-m", "quant_engine.lab.mcp_server", "--root", str(root), *flags,
+        "-m", "qfe_infra.lab.mcp_server", "--root", str(root), *flags,
     ]), mode=mode, read_timeout_seconds=15)
 
 
@@ -41,6 +42,8 @@ def test_discovery_strict_calls_and_denial(tmp_path, mode, version):
     async def scenario():
         async with client(tmp_path, mode=mode) as session:
             assert session.protocol_version == version
+            assert session.server_info.name == "qfe_lab"
+            assert session.server_info.version == "lab.v1"
             tools = (await session.list_tools()).tools
             assert [t.name for t in tools] == ["lab_declare", "lab_show", "lab_run", "lab_replay"]
             for tool in tools:
@@ -90,6 +93,30 @@ def test_stdio_reconnect_and_read_only_authorization(tmp_path):
     assert [e["status"] for e in audit] == ["ok", "ok", "denied", "ok", "cached", "ok", "ok"]
 
 
+def test_legacy_workspace_can_still_read_a_current_declaration(tmp_path):
+    from examples.lab_clients import sdk
+
+    root = tmp_path / "agy"
+    workspace = root / "workspace"
+    subprocess.run([sys.executable, "-I", "-m", "qfe_infra.lab.profiles", "agy", "--root", str(tmp_path),
+                    "--legacy", "--read-only"], check=True, capture_output=True, cwd=tmp_path)
+
+    async def scenario():
+        async with client(root / "state") as session:
+            plan = await invoke(session, "lab_declare", dict(
+                request_id="seed", idempotency_key="seed", dataset="synthetic_42", factors=["REV_5"],
+                horizons=[1], embargo=2, round_trip_bps=10, hypothesis="Reversal"))
+        async with sdk(workspace) as (call, evidence):
+            assert (evidence["server"], evidence["skill"]) == ("quant_lab", "quant-lab")
+            assert evidence["tools"] == ["lab_show"]
+            error, data, _ = await call("lab_show", dict(request_id="read", experiment_id=plan.result.experiment_id))
+            assert not error and Receipt.model_validate(data).result == plan.result
+            error, data, _ = await call("lab_run", dict(request_id="try", experiment_id=plan.result.experiment_id))
+            assert error and data["error"] == "denied" and data["attempts_started"] == 0
+
+    asyncio.run(scenario())
+
+
 def test_all_client_profiles_match_the_original_six_trials(tmp_path):
     from examples.lab_clients import evaluate
 
@@ -100,6 +127,7 @@ def test_all_client_profiles_match_the_original_six_trials(tmp_path):
     assert all(r["history"] == runs[0]["history"] for r in runs)
     for run in runs:
         assert run["transport"] == "sdk" and len(run["sessions"]) == 2
+        assert all((s["server"], s["skill"]) == ("qfe_lab", "qfe-lab") for s in run["sessions"])
         assert run["succeeded"] == 4 and run["failed"] == 2 and run["matched"] == 6
         events = run["events"]
         assert [e["caller"] for e in events] == [run["profile"], "cli"] + 6 * [run["profile"]]

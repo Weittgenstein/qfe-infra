@@ -5,6 +5,8 @@
 展示名为 QFE Infra，发行包名为 `qfe-infra`。新示例使用 `qfe_infra` 导入、
 `python -m qfe_infra` 或 `qfe`。保留 `quant_engine` 的导入和 CLI 兼容性，
 两种名称共享同一份实现和类型，见[包名迁移说明](docs/publishing.md#project-identity)。
+实现与包资源放在 `src/qfe_infra/`，`src/quant_engine/` 仅维护旧导入与命令入口。
+新增工作区采用[当前客户端标识](docs/llm_agents.md#client-identifiers)，保留历史协议和授权边界。
 
 遵循[基础设施与用户项目的分工](docs/architecture.md#infrastructure-and-user-projects)。
 项目提供可执行的金融与经济模型、参考校准和独立验证。用户自托管，自行控制数据、算力、

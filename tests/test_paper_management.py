@@ -2,12 +2,12 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from quant_engine import qah
-from quant_engine.mission_store import MissionStore
-from quant_engine.paper.account import Account, Conflict
-from quant_engine.paper.market import Action, Tick, USD
-from quant_engine.paper_management import Normal, Rule, reconcile, review, start, verify
-from quant_engine.qah import Budget, Decision
+from qfe_infra import qah
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.paper.account import Account, Conflict
+from qfe_infra.paper.market import Action, Tick, USD
+from qfe_infra.paper_management import Normal, Rule, reconcile, review, start, verify
+from qfe_infra.qah import Budget, Decision
 
 BUDGET = Budget(steps=8, tokens=2048, calls=0, attempts=0)
 FIRST = datetime(2023, 3, 1, 14, tzinfo=timezone.utc)

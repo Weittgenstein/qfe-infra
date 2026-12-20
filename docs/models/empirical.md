@@ -12,10 +12,10 @@ require the indicated archives. Each result below belongs to its own design.
 
 ### Market and accounting characteristics
 
-The [factor library](../../src/quant_engine/factors/builtin.py) fixes the
+The [factor library](../../src/qfe_infra/factors/builtin.py) fixes the
 windows for 30 market signals and 11 optional accounting ratios. For example,
 `MOM_252_21` compounds 231 returns with a 21-session lag.
-[Quarterly inputs](../../src/quant_engine/fundamentals/panel.py) enter strictly
+[Quarterly inputs](../../src/qfe_infra/fundamentals/panel.py) enter strictly
 after both publication and availability. Supply raw bars, corporate actions,
 membership histories and original filing versions for a historical study.
 
@@ -24,13 +24,13 @@ with [`--demo-statements`](../fundamentals.md#研究滚动训练和组合比较)
 [Formula checks](../../tests/test_builtin_factors.py) and
 [revision tests](../../tests/test_fundamentals.py) cover splits, late filings
 and stale ratios. [Rank correlations and grouped returns](../research.md#diagnostics)
-use [gross labels](../../src/quant_engine/research/labels.py) from open
+use [gross labels](../../src/qfe_infra/research/labels.py) from open
 *t+1* to open *t+1+h* after a signal at close *t*. Missing delisting
 payouts can bias them.
 
 ### Panel inference and time series
 
-The [factor study](../../src/quant_engine/econometrics/study.py) estimates
+The [factor study](../../src/qfe_infra/econometrics/study.py) estimates
 two-way fixed effects on mature labels. A separate frozen pooled regression
 predicts returns. The Diebold–Mariano comparison averages loss differences
 within sessions before estimating serial dependence. Provide a dated panel
@@ -39,7 +39,7 @@ and continuous return history for the selected security.
 **Synthetic and historical.** [econometric_study.py](../../examples/econometric_study.py)
 with [`--series-symbol DEMO00`](../econometrics.md#运行一次完整的因子研究)
 adds AR forecasts, GARCH and EWMA variances. The
-[time-series API](../../src/quant_engine/econometrics/timeseries.py)
+[time-series API](../../src/qfe_infra/econometrics/timeseries.py)
 also supports VAR and Engle–Granger tests. Check
 [dummy-variable OLS](../../tests/test_econometrics_panel.py) and
 [variance recursions](../../tests/test_econometrics_time.py). The
@@ -48,7 +48,7 @@ from selected survivors. Its loss comparison excludes execution costs.
 
 ### Identification and dynamic responses
 
-[Two-stage least squares, difference-in-differences and local projections](../../src/quant_engine/econometrics/causal.py)
+[Two-stage least squares, difference-in-differences and local projections](../../src/qfe_infra/econometrics/causal.py)
 estimate distinct causal designs. Users must justify the exclusion restriction,
 parallel trends for the common treatment date, or the shock timing and
 exogeneity for each response horizon.
@@ -64,10 +64,10 @@ requires [economic assumptions](../econometrics.md#识别与因果估计).
 
 ### Two-pass risk prices
 
-[Fama–MacBeth regressions](../../src/quant_engine/asset_pricing/two_pass.py)
+[Fama–MacBeth regressions](../../src/qfe_infra/asset_pricing/two_pass.py)
 use trailing betas at formation and realized excess returns one period later.
 Supply aligned factors, excess returns and optional lagged states. The
-[evaluation](../../src/quant_engine/asset_pricing/evaluation.py) freezes
+[evaluation](../../src/qfe_infra/asset_pricing/evaluation.py) freezes
 premium coefficients while allowing betas to update.
 
 **Synthetic.** [asset_pricing.py](../../examples/asset_pricing.py) uses a
@@ -79,9 +79,9 @@ check both passes and HAC inference.
 
 ### Spanning and linear discount factors
 
-[Spanning](../../src/quant_engine/asset_pricing/moments.py) tests traded
+[Spanning](../../src/qfe_infra/asset_pricing/moments.py) tests traded
 factor intercepts jointly. A centered linear stochastic discount factor (SDF)
-uses [two-step GMM](../../src/quant_engine/econometrics/gmm.py) and frozen
+uses [two-step GMM](../../src/qfe_infra/econometrics/gmm.py) and frozen
 training means. Realized Euler products measure ex-post pricing errors.
 [Known-kernel tests](../../tests/test_pricing_moments.py) check identification
 and the covariance calculation.
@@ -94,7 +94,7 @@ J test. One training stock cannot support a cross-sectional intercept and slope.
 
 ### Monthly industry portfolios
 
-The [monthly comparison](../../src/quant_engine/asset_pricing/empirical.py)
+The [monthly comparison](../../src/qfe_infra/asset_pricing/empirical.py)
 estimates risk prices on 25 size–value portfolios and scores 49 industries.
 Two rolling 60-month windows use data through month *t−2* for target month *t*.
 
@@ -110,9 +110,9 @@ cannot recover original releases from one revised vintage.
 
 ### Walk-forward linear and tree models
 
-[Validation MSE](../../src/quant_engine/ml/models.py) selects among OLS,
+[Validation MSE](../../src/qfe_infra/ml/models.py) selects among OLS,
 ridge, lasso, elastic net, random forests and gradient boosting.
-[Rolling fits](../../src/quant_engine/ml/rolling.py) update the scaler and
+[Rolling fits](../../src/qfe_infra/ml/rolling.py) update the scaler and
 estimator every 20 sessions in the demo. Supply dated features and retain
 each fitted pipeline with its input snapshot for [archive verification](../ml.md#8e-本地归档和复核).
 
@@ -125,7 +125,7 @@ classifications.
 
 ### Sequence forecasts and neural pricing moments
 
-[GRU forecasts](../../src/quant_engine/ml/advanced_neural.py) use four-day
+[GRU forecasts](../../src/qfe_infra/ml/advanced_neural.py) use four-day
 sequences per stock with optional receive-time book features. A separate
 positive neural SDF fits unconditional Euler moments on three assets using
 realized states. New applications require suitable book histories or pricing
@@ -142,9 +142,9 @@ One simulation cannot rank these methods in markets.
 
 ### Finite horizons and bounded actions
 
-[Temporal-difference and Q-learning](../../src/quant_engine/learning/mdp.py)
+[Temporal-difference and Q-learning](../../src/qfe_infra/learning/mdp.py)
 use a five-period switching problem. A separate
-[PPO and SAC benchmark](../../src/quant_engine/learning/gradients.py) uses
+[PPO and SAC benchmark](../../src/qfe_infra/learning/gradients.py) uses
 bounded Gaussian policy transformations and a quadratic objective. Both
 provide their own dynamics, rewards and seed schedules.
 
@@ -157,7 +157,7 @@ matches interaction counts across learners. Compute costs differ.
 
 ### Offline policies and counterfactual values
 
-[Tabular IQL and CQL](../../src/quant_engine/learning/offline.py) learn
+[Tabular IQL and CQL](../../src/qfe_infra/learning/offline.py) learn
 from fixed trajectories. Evaluating a new policy requires action logs with
 credible behavior probabilities, sufficient support, no hidden confounding
 and stable dynamics. Daily prices alone cannot supply these inputs.
@@ -171,9 +171,9 @@ when overlap or effective sample size fails.
 ### Consumption, hedging and recursive welfare
 
 [learning_control.py](../../examples/learning_control.py) fits three
-policies with separate objectives. [Bellman updates](../../src/quant_engine/learning/continuous.py)
-use simulated wealth transitions. [Neural hedges](../../src/quant_engine/learning/hedge.py)
-adjust discrete Delta for a short call. A [welfare tree](../../src/quant_engine/learning/welfare.py)
+policies with separate objectives. [Bellman updates](../../src/qfe_infra/learning/continuous.py)
+use simulated wealth transitions. [Neural hedges](../../src/qfe_infra/learning/hedge.py)
+adjust discrete Delta for a short call. A [welfare tree](../../src/qfe_infra/learning/welfare.py)
 learns branch probabilities from income and return draws. Each exercise fixes
 preferences or contract terms before fitting.
 
@@ -185,8 +185,8 @@ across all three seeds. The objective matters.
 
 ### Routing and market making
 
-[Routing](../../src/quant_engine/learning/execution.py) penalizes unfinished
-orders. [Quoting](../../src/quant_engine/learning/making.py) constrains
+[Routing](../../src/qfe_infra/learning/execution.py) penalizes unfinished
+orders. [Quoting](../../src/qfe_infra/learning/making.py) constrains
 inventory to two lots in either direction. Both estimate policies by replaying
 actions against common shocks. Queue priority, fees and latency are prescribed.
 
@@ -199,7 +199,7 @@ Real calibration requires event-level order flow and latency data.
 
 ### Competition and unilateral deviations
 
-[Two games](../../src/quant_engine/learning/competition.py) vary a buyer's
+[Two games](../../src/qfe_infra/learning/competition.py) vary a buyer's
 policy in a FIFO book and a trader's speed in a ten-person market. The
 researcher supplies opponent rules and shock distributions. Policies train
 against fixed or adaptive opponents before [paired comparisons](../../tests/test_learning_competition.py)
@@ -215,10 +215,10 @@ two alternative deviations cannot certify Nash equilibrium.
 
 ### Declared factor families
 
-The [registry](../../src/quant_engine/experiments/registry.py) records
-the proposal family before scoring. [Discovery](../../src/quant_engine/experiments/discovery.py)
-screens [typed expressions](../../src/quant_engine/factors/expressions.py)
-on mature training labels, applies [Holm and joint block corrections](../../src/quant_engine/experiments/multiplicity.py)
+The [registry](../../src/qfe_infra/experiments/registry.py) records
+the proposal family before scoring. [Discovery](../../src/qfe_infra/experiments/discovery.py)
+screens [typed expressions](../../src/qfe_infra/factors/expressions.py)
+on mature training labels, applies [Holm and joint block corrections](../../src/qfe_infra/experiments/multiplicity.py)
 across the full family and reselects at validation refits.
 [discover_factors.py](../../examples/discover_factors.py) stops at
 [frozen selection](../../tests/test_discovery.py) by default. Opening the
@@ -231,7 +231,7 @@ three-stock Tiingo snapshot. Its survivor sample limits inference.
 
 ### Adaptive expression proposals
 
-A [policy gradient](../../src/quant_engine/learning/factor_search.py) updates
+A [policy gradient](../../src/qfe_infra/learning/factor_search.py) updates
 proposal weights from incremental training loss reductions. Each declared
 seed gets six attempts over a 36-expression grammar. To model search under
 the null, repeat the whole adaptive procedure on fresh labels.
@@ -247,7 +247,7 @@ The simulation fixes the feature matrix and varies labels only.
 
 [search_reliability.py](../../examples/search_reliability.py) freezes
 12 candidates, costs and a validation calendar. Use a private snapshot or
-the generated panel. [Diagnostics](../../src/quant_engine/experiments/diagnostics.py)
+the generated panel. [Diagnostics](../../src/qfe_infra/experiments/diagnostics.py)
 compare deflated Sharpe ratios (DSR), dependence adjustments and symmetric
 splits for estimating backtest overfitting. The holdout remains sealed.
 

@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.economics.information import adverse_selection
+from qfe_infra.economics.information import adverse_selection
 
 
 def run(signs, informed=.4):

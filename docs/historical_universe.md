@@ -1,6 +1,6 @@
 # Phase 23D · 按历史时点重建研究股票池
 
-[历史股票池](../src/quant_engine/universe/historical.py)把当时可见的证券身份、代码、
+[历史股票池](../src/qfe_infra/universe/historical.py)把当时可见的证券身份、代码、
 成员资格和停复牌记录，与本地美股原始价格快照按日关联。结果沿用
 [MarketPanel](universe.md)，列为稳定证券 ID。只读取本地文件，不调用行情 API。
 
@@ -39,7 +39,7 @@ audit = audit_universe(panel, as_of="2024-02-26")
 
 ## 事实和时点
 
-[SecurityHistory](../src/quant_engine/datasets/history.py) 接受 JSON 数组。
+[SecurityHistory](../src/qfe_infra/datasets/history.py) 接受 JSON 数组。
 下例是合成记录，两条独立事实把稳定 ID 关联至当日代码和成员状态。
 
 ```json

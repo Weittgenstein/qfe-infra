@@ -10,9 +10,9 @@ import pandas as pd
 import pytest
 
 from examples.book_replay import fixture
-from quant_engine.microstructure.book import Book, Entry, Message, Trade, replay
-from quant_engine.microstructure.flow import features
-from quant_engine.ticks import Status
+from qfe_infra.microstructure.book import Book, Entry, Message, Trade, replay
+from qfe_infra.microstructure.flow import features
+from qfe_infra.ticks import Status
 
 
 def event(seq, kind, **values):

@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
-from quant_engine.economics.demand import estimate_demand
+from qfe_infra.economics.demand import estimate_demand
 from examples.julia_demand import panel
 
 

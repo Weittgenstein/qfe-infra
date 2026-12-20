@@ -1,6 +1,6 @@
 # LLM15 · 隔离计算数值因子
 
-[`execute`](../src/quant_engine/isolated.py) 接受一段算术源码和一批独立窗口。
+[`execute`](../src/qfe_infra/isolated.py) 接受一段算术源码和一批独立窗口。
 调用方须先获得执行授权，按时点构造窗口，并决定哪些输出可以交给模型。
 表达式可原样返回某一列，不能向运行器提供凭据、未获授权的数据或未来标签。
 
@@ -17,7 +17,7 @@ assert result["values"] == [-2., 0.75]
 以双精度传送。仅接受单一 `def factor(x)` 和一条 `return`，允许整数和浮点字面量、
 带整数常量下标的 `x`、括号、一元正负号及四则运算。负下标从末尾算起。
 禁用注释、调用、导入、属性、切片、赋值、循环和其他语法。
-固定[工作进程](../src/quant_engine/_isolated_worker.py)在隔离后用
+固定[工作进程](../src/qfe_infra/_isolated_worker.py)在隔离后用
 [`ast.parse`](https://docs.python.org/3/library/ast.html) 转为受限栈指令，
 不对生成代码调用 `eval` 或 `exec`。每行独立计算，任一中间结果非有限、
 除零或越界都会使整批失败。

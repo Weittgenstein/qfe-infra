@@ -6,6 +6,7 @@ from pathlib import Path
 import sqlite3
 
 from .experiments.registry import ExperimentBusy
+from .lab._names import for_entry_point
 from .qah import (Budget, LocalModel, Scripted, cancel_mission, create_mission,
                   mission_status, resume_mission)
 
@@ -55,7 +56,8 @@ async def serve(root, mid, *, read_only=False, model=None):
         return types.CallToolResult(content=[types.TextContent(text=json.dumps(data))],
                                     structured_content=data, is_error=error)
 
-    server = Server("quant_missions", version="qah.v1", on_list_tools=list_tools, on_call_tool=call_tool)
+    server = Server(for_entry_point(__spec__).missions, version="qah.v1",
+                    on_list_tools=list_tools, on_call_tool=call_tool)
     async with stdio_server() as (reader, writer):
         await server.run(reader, writer, server.create_initialization_options())
 

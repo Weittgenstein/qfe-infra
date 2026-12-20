@@ -4,7 +4,7 @@ from math import exp, sqrt
 import numpy as np
 import pytest
 
-from quant_engine.stochastic import GBM, brownian_increments
+from qfe_infra.stochastic import GBM, brownian_increments
 
 
 P = GBM(spot=100, volatility=.2, measure="P", drift=.08)

@@ -8,14 +8,14 @@ import sys
 import pandas as pd
 import pytest
 
-from quant_engine import Backtest
-from quant_engine.__main__ import main
-from quant_engine.comparison import reconcile
-from quant_engine.datasets.history import Fact, SecurityHistory
-from quant_engine.instruments import Contract, InstrumentRegistry
-from quant_engine.strategies import PeriodicTargetStrategy
-from quant_engine.strategy import Strategy
-from quant_engine.universe import MarketPanel
+from qfe_infra import Backtest
+from qfe_infra.__main__ import main
+from qfe_infra.comparison import reconcile
+from qfe_infra.datasets.history import Fact, SecurityHistory
+from qfe_infra.instruments import Contract, InstrumentRegistry
+from qfe_infra.strategies import PeriodicTargetStrategy
+from qfe_infra.strategy import Strategy
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture
@@ -208,7 +208,7 @@ def test_cli_contract_audit_and_invalid_input(tmp_path, monkeypatch, make_config
     path = tmp_path / "terms.json"
     path.write_text(json.dumps([equity.to_dict()]))
     out = tmp_path / "out"
-    monkeypatch.setattr(sys, "argv", ["quant_engine", "--csv-dir", str(tmp_path), "--symbols", "EQ1",
+    monkeypatch.setattr(sys, "argv", ["qfe_infra", "--csv-dir", str(tmp_path), "--symbols", "EQ1",
                                      "--instruments", str(path), "--lot-size", "5", "--output-dir", str(out)])
     main()
     summary = json.loads(next(out.glob("*/summary.json")).read_text())
@@ -221,7 +221,7 @@ def test_cli_contract_audit_and_invalid_input(tmp_path, monkeypatch, make_config
 
 
 def test_demo_calendar_validation_is_opt_in():
-    from quant_engine import BacktestConfig
+    from qfe_infra import BacktestConfig
 
     root = Path(__file__).resolve().parents[1] / "examples" / "data"
     registry = InstrumentRegistry.read(root / "instruments.json")

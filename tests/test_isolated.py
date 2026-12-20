@@ -7,7 +7,7 @@ import subprocess
 
 import pytest
 
-from quant_engine import isolated
+from qfe_infra import isolated
 
 
 SOURCE = "def factor(x):\n    return -(x[-1] / x[0] - 1.0)"
