@@ -28,8 +28,8 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 35A**. Load a documented benchmark through a local catalog and
-identify its model revision, inputs and calibration independently of the software version.
+**CE19**. Recover the simple logit limit of household demand and check
+how eligibility and heterogeneous price sensitivities change substitution.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -46,8 +46,8 @@ apply to the official example as well as private projects.
 | Milestone | Deliverable | Acceptance |
 | --- | --- | --- |
 | [34A–C](integration.md) | Economic quantities, dated research inputs and isolated providers | Reject incompatible quantities. Delay a revision and a parameter update past the close. Reproduce earlier inputs without the generator. |
-| 35A–C | Local model catalog, lifecycle and portable snapshots | Restore a solution, reject stale inputs and reproduce a filtered forecast without fitting again. |
-| CE18 | Household and macro reference models | Check HANK and Aiyagari benchmarks and a dated RBC posterior. Identify which moments are measured. |
+| [35A–C](reference_models.md) | Local model catalog, lifecycle and portable snapshots | Restore a solution, reject stale inputs and reproduce a filtered forecast without fitting again. |
+| [CE18](reference_models.md) | Household and macro reference models | Check HANK and Aiyagari benchmarks and a dated RBC posterior. Identify which moments are measured. |
 | [36A–C](integration.md#operating-forecasts) | Operations, financing and forecast revisions | Reconcile quantities, debt, taxes, working capital and cash across statements. Score each forecast vintage on the first release. |
 | CE19 | Household demand | Check heterogeneous substitution, credit eligibility and aggregation against a simpler limit. |
 | [37A–C](integration.md#market-expectations-and-physical-forecasts) | Implied expectations and return distributions | Reprice conditional solutions. Compare forecasts on common mature labels and separate valuation from returns. |
