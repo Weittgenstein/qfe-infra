@@ -2,4 +2,6 @@
 from .account import Account, Intent, Mandate, Put
 from .audit import audit
 
-__all__ = ["Account", "Intent", "Mandate", "Put", "audit"]
+from .protection import chain_inputs, protect, put_quote
+
+__all__ = ["Account", "Intent", "Mandate", "Put", "audit", "chain_inputs", "protect", "put_quote"]

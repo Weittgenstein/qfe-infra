@@ -187,7 +187,7 @@ class Account:
         """Reports are idempotent by match ID, including retries after cancellation."""
         integer(order, 1)
         integer(price, 1)
-        if not isinstance(match, str) or not match or type(quantity) is not int:
+        if not isinstance(match, str) or not match or match.startswith("expiry/") or type(quantity) is not int:
             raise ValueError("Invalid exchange report")
         when = instant(executed_at)
         key = order, quantity, price, when
