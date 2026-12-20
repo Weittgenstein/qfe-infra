@@ -28,8 +28,8 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**CE19**. Recover the simple logit limit of household demand and check
-how eligibility and heterogeneous price sensitivities change substitution.
+**Flagship V1**. Replay the dated stock and cash study against two offline
+archives without the simulator. Reconcile every decision and cash balance.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -49,13 +49,13 @@ apply to the official example as well as private projects.
 | [35A–C](reference_models.md) | Local model catalog, lifecycle and portable snapshots | Restore a solution, reject stale inputs and reproduce a filtered forecast without fitting again. |
 | [CE18](reference_models.md) | Household and macro reference models | Check HANK and Aiyagari benchmarks and a dated RBC posterior. Identify which moments are measured. |
 | [36A–C](integration.md#operating-forecasts) | Operations, financing and forecast revisions | Reconcile quantities, debt, taxes, working capital and cash across statements. Score each forecast vintage on the first release. |
-| CE19 | Household demand | Check heterogeneous substitution, credit eligibility and aggregation against a simpler limit. |
+| [CE19](transmission.md) | Household demand | Check heterogeneous substitution, credit eligibility and aggregation against a simpler limit. |
 | [37A–C](integration.md#market-expectations-and-physical-forecasts) | Implied expectations and return distributions | Reprice conditional solutions. Compare forecasts on common mature labels and separate valuation from returns. |
 | [38](integrated_investment.md) | Investment intent and account state | Distinguish abstention from liquidation. Reconcile partial fills and the next decision. |
 | Flagship V1 | From Monetary Policy to Market Execution | Run an external stock and cash study from public records alone. |
 | [LLM20](integrated_agents.md) | Research operations | Share dated, constrained domain tools across clients and the local harness. |
-| CE20 | Dynamic operating and investment decisions | Verify policies with an independent small economy and isolate financing effects. |
-| CE21 | Macro transmission and claims | Reconcile channel contributions to prices under explicit cash flow and discount assumptions. |
+| [CE20](transmission.md) | Dynamic operating and investment decisions | Verify policies with an independent small economy and isolate financing effects. |
+| [CE21](transmission.md) | Macro transmission and claims | Reconcile channel contributions to prices under explicit cash flow and discount assumptions. |
 | [39](integrated_investment.md) | Portfolio protection | Fund shares and index puts jointly. Check premiums, basis risk and final settlement. |
 | [40](integrated_investment.md) | Dynamic decisions | Compare feasible policies with an exact finite benchmark after costs. |
 | [41](integrated_investment.md) and Flagship V2 | Liquidity and execution feedback | Hold parent orders fixed before allowing feedback. Rebuild positions under partial execution. |
