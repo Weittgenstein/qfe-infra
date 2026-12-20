@@ -1,15 +1,15 @@
 # QFE Infra
 
 **Quantitative Finance & Economics Infrastructure** is an open-source,
-self-hosted toolkit for researchers and AI agents. Use economic models,
-statistical inference and trading simulations independently or connect
-them in a reproducible study.
+self-hosted toolkit for researchers and AI agents. QFE Infra brings
+economic theory, empirical research and financial decision-making into
+a shared computational framework. Study individual mechanisms or connect
+models across disciplines while keeping each model's assumptions,
+information set and accounting identities explicit.
 
-In [From Monetary Policy to Market Execution](#from-monetary-policy-to-market-execution),
-a change in mortgage rates affects which homes buyers can afford. Follow
-three firms from orders to cash flows, ask what their share prices imply
-and check which trades an investor could complete. Each step has a
-different test of success.
+Our flagship example, [From Monetary Policy to Market Execution](#from-monetary-policy-to-market-execution),
+shows how these models work together in a single study, from a policy
+announcement to the trades an investor can execute.
 
 [Source and examples](https://github.com/Weittgenstein/qfe-infra) · [Installation guide](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/getting_started.md)
 
@@ -94,7 +94,27 @@ Keep private inputs and fitted models in your own project. QFE Infra was formerl
 Quant Research Lab. See the [migration guide](docs/publishing.md#project-identity)
 for the `qfe-infra` distribution and compatible `quant_engine` entry points.
 
-## From Monetary Policy to Market Execution
+## Research examples
+
+Each example starts with a research question. Explore a single economic
+mechanism, compare competing models or follow an investment decision
+from its economic foundations through execution.
+
+### From Monetary Policy to Market Execution
+
+> **Flagship example**
+>
+> This study offers the most comprehensive demonstration of how QFE Infra
+> connects economics and finance. Follow a monetary policy shock through
+> mortgage rates and household purchasing decisions. Trace how three
+> competing homebuilders turn orders into cash flows and ask what their
+> share prices imply about future profitability.
+>
+> Test whether these insights improve machine learning forecasts of stock
+> returns. Build a portfolio and compare selling shares with buying
+> protective puts. Follow orders across two simulated venues, then
+> independently reconstruct cash and positions from fills before the
+> next decision.
 
 **Can a better understanding of customers improve an investment decision?**
 Start with 36 synthetic quarters of filings, lending rates, surveys and
@@ -134,8 +154,6 @@ economy and the analyst's assumptions.
 or [move the project outside the repository](examples/monetary_policy_to_execution/README.md).
 Remove the generator, replace the data provider and reproduce the ledger.
 Then change the business from home deliveries to subscription renewals.
-
-## Research examples
 
 <a id="from-policy-news-to-a-portfolio"></a>
 
