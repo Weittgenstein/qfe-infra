@@ -109,10 +109,14 @@ and add `--tree` to a study. Optional extras must come from the same checkout.
   execution uses a separately observed next open, two venues, spread, impact
   and one cent per filled share or contract. Residual cash earns zero.
 - **Audit.** [The standard-library verifier](verify.py) checks financial
-  roll-forwards, forecast moments, discrete stock choices and hedge rankings
-  using exported scenarios. It rebuilds cash and positions from fills and
-  fixings. Source authenticity, economic identification and predictive
-  validity need independent evidence. Reported costs and wealth are in cents.
+  roll-forwards and CFO errors against exported first disclosures. It
+  recomputes means, population covariances and forecast scores from the
+  equally weighted draws, using pairwise distances for CRPS. Return moments
+  and scores must agree within 1e−12. The verifier reconstructs stock
+  choices, each hedge budget, expiry wealth and tail constraints before
+  rebuilding custody from actual fills and fixings. Reported costs and
+  wealth are in cents. The host retains the original archive. Authenticity,
+  economic identification and predictive validity need independent evidence.
 
 ## An independent analyst
 

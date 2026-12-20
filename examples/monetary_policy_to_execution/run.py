@@ -1,23 +1,31 @@
 """Replay public observations on an isolated research host. No simulator dependency."""
 
 import argparse
-from dataclasses import asdict
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 from qfe_infra.corporate.expectations import Sample, evaluate, predict
 from qfe_infra.corporate.operations import score
 from qfe_infra.economics import reference
 from qfe_infra.integration import observe
-from qfe_infra.investment import Account, Intent, Mandate, Put, audit, execute, protect, put_quote
+from qfe_infra.investment import (
+    Account,
+    Intent,
+    Mandate,
+    Put,
+    audit,
+    execute,
+    protect,
+    put_quote,
+)
 
 from . import builders, research
 from .providers import records, tape
-from .verify import verify
 from .schema import INDEX, MARKET, SCHEMA, STOCKS, calendar, next_quarter
+from .verify import verify
 
 SYMBOLS = (*STOCKS, INDEX)
 STRIKES = range(4000, 32001, 1000)
@@ -31,7 +39,7 @@ def contracts(end):
 
 def decide(book, info, close, fit, indices, hedges, protection, method):
     if fit is None:
-        return Intent("ABSTAIN"), [], None
+        return Intent("ABSTAIN"), [], None, []
     paths = fit["scenarios"][method]
     targets = research.allocate(book, close, paths)
     contract = min(hedges, key=lambda p: abs(p.strike - close[INDEX]))
@@ -40,12 +48,13 @@ def decide(book, info, close, fit, indices, hedges, protection, method):
     close[contract.symbol] = put_quote(
         contract, spot=close[INDEX], as_of=info.as_of, rate=rate, volatility=vol
     )
+    scenarios = research.scenarios(close, paths, indices)
     intent, choices = protect(
         book,
         targets,
         close,
         contract,
-        research.scenarios(close, paths, indices),
+        scenarios,
         as_of=info.as_of,
         horizon=contract.expiry,
         rate=rate,
@@ -55,7 +64,7 @@ def decide(book, info, close, fit, indices, hedges, protection, method):
     if protection != "optimal":
         row = next(x for x in choices if x["method"] == protection)
         intent = Intent("REBALANCE", row["targets"]) if row["feasible"] else Intent("ABSTAIN")
-    return intent, choices, contract
+    return intent, choices, contract, [path[INDEX] for path in scenarios]
 
 
 def label(pending, close, at, samples, indices, scores):
@@ -133,14 +142,14 @@ def study(
         fit = (
             None if features is None else predict(samples, features, as_of=cutoff, methods=methods, draws=16)
         )
-        intent, choices, contract = decide(book, info, close, fit, indices, chain, protection, method)
+        intent, choices, contract, levels = decide(book, info, close, fit, indices, chain, protection, method)
         distribution = {}
         if fit is not None:
             for name, paths in fit["scenarios"].items():
                 distribution[name] = dict(
                     mean=paths.mean(axis=0).tolist(),
                     risk=paths.std(axis=0).tolist(),
-                    covariance=np.cov(paths.T).tolist(),
+                    covariance=np.cov(paths.T, ddof=0).tolist(),
                 )
         mortgage = info.history(MARKET, "mortgage")
         order_history = info.history(STOCKS[0], "orders")
@@ -171,6 +180,12 @@ def study(
             abstention=unavailable
             or ("insufficient history" if not fit else "risk limits" if intent.action == "ABSTAIN" else None),
             paths=fit["scenarios"][method].tolist() if fit else [],
+            components=[
+                (name, paths.tolist()) for name, paths in fit["scenarios"].items() if name != "ensemble"
+            ]
+            if fit
+            else [],
+            index_levels=levels,
             evidence={s: asdict(x) for s, x in outlook.items()},
             valuations=valuations,
             training=len(samples),
@@ -227,6 +242,17 @@ def study(
         final_nav=nav,
         scores=scores,
         forecasts=[builders.record(f) for f in issued],
+        disclosures=[
+            dict(
+                symbol=k,
+                target=x.period_end.date().isoformat(),
+                known_at=x.known_at.isoformat(),
+                source=x.source,
+                cfo=x.value,
+            )
+            for k in STOCKS
+            for x in info.history(k, "cfo", first=True)
+        ],
         cfo_scores=score(issued, info),
     )
 

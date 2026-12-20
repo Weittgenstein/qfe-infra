@@ -1,12 +1,12 @@
 """Transfer, data leakage, independent reconstruction and research permissions."""
 
-from copy import deepcopy
-from dataclasses import replace
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from copy import deepcopy
+from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -90,6 +90,36 @@ def test_approval_and_financial_evidence_are_reconstructed(portfolio):
         verify(copy)
 
 
+def test_risk_and_covariance_use_the_same_empirical_probability(portfolio):
+    for d in portfolio["decisions"]:
+        for model in d["distributions"].values():
+            for i, risk in enumerate(model["risk"]):
+                assert model["covariance"][i][i] == pytest.approx(risk**2, abs=1e-14)
+
+
+@pytest.mark.parametrize(
+    "field", ["covariance", "return label", "return score", "CFO score", "hedge payoff", "hedge feasibility"]
+)
+def test_verifier_rederives_scores_and_protection(portfolio, field):
+    report = deepcopy(portfolio)
+    d = report["decisions"][-1]
+    if field == "covariance":
+        d["distributions"]["factor"]["covariance"][0][1] += 0.01
+    elif field == "return label":
+        report["scores"][-1]["actual"][1] += 0.01
+    elif field == "return score":
+        report["scores"][-1]["metrics"]["ensemble"]["crps"] += 0.001
+    elif field == "CFO score":
+        report["cfo_scores"][0]["error"] += 1
+    elif field == "hedge payoff":
+        d["protection"][-1]["wealth"][0] += 1
+    else:
+        p = d["protection"][-1]
+        p["feasible"] = not p["feasible"]
+    with pytest.raises(ValueError, match=field):
+        verify(report)
+
+
 def test_next_open_and_delayed_restatement_cannot_rewrite_order(history, portfolio):
     d = portfolio["decisions"][10]
     changed = [
@@ -160,10 +190,11 @@ def test_agent_rejects_tampering_and_nonboolean_grants(portfolio, tmp_path):
 
 
 def test_revision_does_not_revalue_prior_equity(history):
+    from qfe_infra.integration import observe
+
     from examples.monetary_policy_to_execution.builders import forecasts
     from examples.monetary_policy_to_execution.research import value
     from examples.monetary_policy_to_execution.schema import calendar
-    from qfe_infra.integration import observe
 
     end = history[0].period_end
     _, close, _ = calendar(end)
