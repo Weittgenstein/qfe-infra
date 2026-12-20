@@ -205,3 +205,27 @@ check flagged four and five proposals respectively. Neither model
 produced an approved order. These small, related exercises establish
 specific failure modes under one decoding setup. They cannot rank
 general analyst ability or demonstrate an investment advantage.
+
+## Can an analyst change the portfolio under review?
+
+The [flagship project](../examples/monetary_policy_to_execution/README.md#an-independent-analyst)
+offers a separate case. Start from the [four-way comparison](research_evidence.md#where-did-the-structural-response-matter)
+with the household solution and the regression tree. Add `--agents --paper --score-agent`
+to the last study command and use a new output directory. Repeat with
+`--gguf "$MODEL_FILE"` for each local analyst. These options authorize
+the isolated simulated exercise and the subsequent outcome check.
+
+At 21:00 UTC on August 4, 2023 in the synthetic calendar, the script
+bought 355 shares of ASH on top of 236 existing shares. At the November 3
+mark the paper account held USD 99,319.14 after USD 7.10 in fees.
+Both local models failed review in the directed, research and paper arms.
+Each paper proposal lacked counterevidence, used an unsupported return
+source and violated the mandate. The blocked accounts retained 236 shares
+and ended at USD 99,738.04. The blocks happened to limit losses in this case.
+Review evaluates a proposal using the evidence available at the time.
+A later gain or loss cannot validate its reasoning.
+
+Removing the separate analyst results left identical portfolio reports
+for the script and both local models. This checks isolation of the host
+portfolio on one case. Keep this observation separate from the six
+benchmark tasks above.

@@ -4,7 +4,10 @@
 
 [QFE Infra](../README.md) connects computational economics, asset pricing,
 empirical research and simulated execution for researchers and LLM agents.
-The third research cycle ended with [LLM19](issuer_mission.md). Earlier milestones include
+The fourth research cycle connects [structural models](reference_models.md),
+[issuer research](corporate_finance.md) and [simulated investment](integrated_investment.md).
+See the [flagship results](research_evidence.md#monetary-policy-and-market-execution)
+and [independent analyst evaluation](integrated_agents.md). Earlier milestones include
 Phase 15, [Phase 16](derivatives.md), [Phase 17](control.md), [Phase 18](joint.md),
 [Phase 19](ticks.md), [Phase 20](#phase-20--market-microstructure),
 [Phase 21](#phase-21-research-sequence), [Phase 22](paper.md),
@@ -18,9 +21,9 @@ LLM2 adapters are implemented with [partial client coverage](llm_agents.md#外�
 
 | Track in this checkout | Owns |
 | --- | --- |
-| [Phase 1–33](#research-and-engineering-sequence) | Research data, issuer analysis, financial models, accounts, execution and market simulation |
-| [CE1–CE17](#computational-economics-with-julia) | Computational economics, industrial organization, structural estimation, equilibrium pricing and mean field games |
-| [LLM1–LLM19](#llm-agent-engineering) | External tool access, an independent mission runtime, evaluation and autonomous research and paper trading |
+| [Phase 1–42](#research-and-engineering-sequence) | Research data, issuer analysis, financial models, accounts, execution and market simulation |
+| [CE1–CE21](#computational-economics-with-julia) | Computational economics, industrial organization, structural estimation, equilibrium pricing and mean field games |
+| [LLM1–LLM22](#llm-agent-engineering) | External tool access, an independent mission runtime, evaluation and autonomous research and paper trading |
 
 Check the [implementation record](#implementation-record), Git and tests before
 starting. Use the number and name together. The [architecture](architecture.md#agents-and-llm-agents)
@@ -28,8 +31,9 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 42**. Check the installed wheel outside the source tree, run the full
-regression and connect the flagship results to the research and validation guides.
+**Planning.** The fourth cycle is complete within the
+[verified scope](validation.md#integrated-economic-research). No further
+development milestone has been selected. Wait for a maintainer decision.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -41,7 +45,11 @@ The fourth cycle tests whether a researcher can change data providers,
 operating models and investment policies while preserving the information
 available to each decision and independently reconciling the resulting trades.
 [Project boundaries](architecture.md#reference-models-and-research-projects)
-apply to the official example as well as private projects.
+apply to the official example as well as private projects. The three
+flagship stages share one [standalone project](../examples/monetary_policy_to_execution/README.md).
+V1 uses a stock portfolio, V2 adds protection and alternative execution
+schedules, and V3 evaluates transfer and independent analyst review.
+These stages describe study configurations within the development checkout.
 
 | Milestone | Deliverable | Acceptance |
 | --- | --- | --- |
@@ -58,9 +66,9 @@ apply to the official example as well as private projects.
 | [CE21](transmission.md) | Macro transmission and claims | Reconcile channel contributions to prices under explicit cash flow and discount assumptions. |
 | [39](integrated_investment.md) | Portfolio protection | Fund shares and index puts jointly. Check premiums, basis risk and final settlement. |
 | [40](integrated_investment.md) | Dynamic decisions | Compare feasible policies with an exact finite benchmark after costs. |
-| [41](integrated_investment.md) and Flagship V2 | Liquidity and execution feedback | Hold parent orders fixed before allowing feedback. Rebuild positions under partial execution. |
+| [41 and Flagship V2](../examples/monetary_policy_to_execution/README.md#operations-and-risk) | Liquidity and execution feedback | Hold parent orders fixed before allowing feedback. Rebuild positions under partial execution. |
 | [LLM21–22](integrated_agents.md) | Integrated missions and evaluation | Challenge investment proposals, deny unauthorized actions and compare matched tasks including recovery and costs. |
-| 42 and Flagship V3 | Independent validation and transfer | Compare economic and decision alternatives, change industry, replay outside the checkout and publish the evidence and limits. |
+| [42 and Flagship V3](research_evidence.md#monetary-policy-and-market-execution) | Independent validation and transfer | Compare economic and decision alternatives, change industry, replay outside the checkout and publish the evidence and limits. |
 
 ## Corporate Finance, Fundamental Analysis & Industrial Organization
 
@@ -305,6 +313,11 @@ account mechanics and Phase 22 owns paper brokerage.
 | 29–30 · Accounts and analysis | Dated statements, classification and returns | [Reconciled](issuer_accounts.md) original and amended journals and 190 annual flows across five archived issuers. |
 | 31 · Forecasts | Direct and linked quarterly CFO | [Scored](issuer_forecast.md) matched first releases at two horizons. Product inputs are synthetic. |
 | 32–33 · Valuation and policy | Enterprise and common equity claims, capital budgeting and payout | [Verified](corporate_valuation.md) a target leverage valuation and reconciled seven financing cases. |
+| 34–35 · Data and model reuse | Dated inputs, units and model snapshots | [Replayed](integration.md) two providers and [restored](reference_models.md) a fitted posterior. |
+| 36–37 · Forecasts and prices | Operating plans, implied margins and joint return scenarios | [Reconciled](integration.md#operating-forecasts) cash and credit. Checked first releases, repricing and probabilistic scores. |
+| 38–39 · Investment and protection | Account intents, stock and option budgets | [Tested](integrated_investment.md) withdrawals of authority, partial fills, basis risk and settlement. |
+| 40–41 · Control and execution | Finite-horizon decisions and liquidity feedback | [Compared](integrated_investment.md#phase-40--does-another-decision-date-help) seven policies on 64 paths. Checked execution under fixed orders and feedback. |
+| 42 · Transfer and validation | An external project using installed APIs | [Replayed](research_evidence.md#monetary-policy-and-market-execution) 11 specifications and changed the business to subscriptions. |
 
 ### Phase 23 acceptance
 
@@ -327,7 +340,7 @@ or compiled project extensions.
 
 ### Computational economics with Julia
 
-**CE1–CE17 implemented.** The numbers group related work.
+**CE1–CE21 implemented.** The numbers group related work.
 CE4 preceded CE3 because its discrete-time DSGE methods did not depend on 17D.
 
 **CE1 · Julia integration.** [Automated the Phase 14E check](economics.md#ce1) across the
@@ -353,6 +366,10 @@ The bridge checks units, cutoff, keyed residuals and solver failures offline.
 | CE15 · Industrial organization | 11, 14E, 31 | [Verified](product_market.md) pricing, entry, pass-through and issuer aggregation. Checked demand and supply against PyBLP. |
 | CE16 · Dynamic firms | CE9, 33 | [Verified](dynamic_firm.md) a competitive lending model and recovered the equity-only control under grid refinement. |
 | CE17 · Production pricing | CE7, CE16, 32 | [Verified](production_pricing.md) firm and household optimality and replicated a held-out claim. |
+| CE18 · Model reuse | 35, CE2, CE5, CE14 | [Checked](reference_models.md) equilibria, a survey income calibration and 25 forecasts under each of two GDP priors. |
+| CE19 · Household demand | CE15, CE18, 36 | [Verified](transmission.md) substitution, affordability and the homogeneous limit. |
+| CE20 · Operating decisions | CE16, CE19 | [Verified](transmission.md) inventory choices and capacity constraints. Checked unilateral pricing deviations in 32 subgames. |
+| CE21 · Valuation channels | CE17, CE20, 37 | [Reconciled](transmission.md) news about cash flows and discount rates and compared claims under common assumptions. |
 
 For the economic benchmarks, predeclare residual norms and tolerances. Report
 accuracy alongside cold start, repeated solve time, transfer cost and peak
@@ -364,7 +381,7 @@ See [model and library choices](economics.md#计算经济学工具选型) and th
 
 ### LLM agent engineering
 
-**LLM1–LLM19 implemented with partial LLM2 client coverage.** The [engineering guide](llm_agents.md) defines the mission,
+**LLM1–LLM22 implemented with partial LLM2 client coverage.** The [engineering guide](llm_agents.md) defines the mission,
 evaluation tasks and permissions. The first tools use Phase 13's synthetic experiment.
 Every step includes evaluation, traceability, permissions, cost and failure
 handling. LLM7 expands the benchmark suite. External client installations
@@ -391,6 +408,9 @@ are independent of the self-developed Quant Agent Harness (QAH).
 | LLM17 · Research teams | LLM9, LLM16 | [Verified locally](research_teams.md). Compared arbitration, failures and recovery with one worker at equal calls and tokens. No gain on either local model. |
 | LLM18 · Autonomous paper management | 28, LLM17 | [Verified offline](paper_management.md). Reconciled twelve 252-session accounts through drift, outages, revocation and handover. Both models missed all defensive actions. Live deployment requires a separate decision. |
 | LLM19 · Fundamental research | 29–32, LLM5, LLM9 | [Verified offline](issuer_mission.md). The script passed six issuer exercises. Neither local model produced an approved report. |
+| LLM20 · Shared research tools | 34–37, LLM19 | [Compared](integrated_agents.md) ten read-only operations across Python and two MCP SDK modes. |
+| LLM21 · Integrated missions | 38, LLM20 | [Verified](integrated_agents.md) review, denial and recovery on dated research proposals. |
+| LLM22 · Matched evaluation | 41, LLM21 | [Scored](integrated_agents.md#what-passed-review) six synthetic cases per arm. Neither local model produced an approved order. |
 
 ### Shared stochastic analysis for Phases 16 and 17
 
@@ -627,8 +647,6 @@ These additions shipped in the [first QFE Infra release](validation.md#public-re
 - Phase 26 [costs and capacity](capacity.md) with frozen orders, size stresses, financing and implementation shortfall.
 - Phase 27 [multi-strategy operation](strategy_operation.md) with risk budgets, shared shocks and capital-flow-adjusted alarms.
 - Phase 28 [scheduled paper supervision](paper_supervision.md), grant rotation, exact-tip recovery and a separate read-only confirmation adapter.
-- Phases 29–30 [issuer accounts](issuer_accounts.md) and Phase 31 [quarterly cash flows](issuer_forecast.md).
-- Phases 32–33 [corporate valuation and financial policy](corporate_valuation.md) with separate claim ledgers.
 - CE1 [isolated Julia solver](economics.md#ce1) with an independent synthetic IV check.
 - CE2 [discrete households](economics.md#ce2) and CE4 [RBC and New Keynesian responses](economics.md#ce4).
 - CE3 [continuous households](economics.md#ce3) with stationary and transient distribution checks.
@@ -642,7 +660,6 @@ These additions shipped in the [first QFE Infra release](validation.md#public-re
 - CE12 [macro-finance](macro_finance.md) with fixed and floating household exposures under matched policy innovations.
 - CE13 [structural inference](structural_inference.md) with noisy order signs, identification diagnostics and repeated coverage.
 - CE14 [empirical structural validation](empirical_validation.md) with common GDP vintages and separate fit, identification and welfare checks.
-- CE15 [product markets](product_market.md), CE16 [dynamic firms](dynamic_firm.md) and CE17 [production pricing](production_pricing.md).
 - LLM1 [offline research operations](llm_agents.md#本地研究工具) with versioned schemas,
   scoped authorization, persistent budgets, idempotent batches and a CLI comparison.
 - LLM2 [client workspaces](llm_agents.md#外部客户端), shared MCP stdio and CLI tools,
@@ -661,7 +678,20 @@ These additions shipped in the [first QFE Infra release](validation.md#public-re
 - LLM16 [factor discovery](agent_discovery.md) with equal budgets, paired samples, failures and independent refutation checks.
 - LLM17 [research teams](research_teams.md) with bounded scheduling, blinded replication, adjudication and a matched single worker.
 - LLM18 [autonomous paper management](paper_management.md) with grant-bound decisions, effect attribution and independent settlement checks.
+
+### Implemented after 0.2.0
+
+These studies require the matching development checkout and its dependencies.
+
+- Phases 29–30 [issuer accounts](issuer_accounts.md) and Phase 31 [quarterly cash flows](issuer_forecast.md).
+- Phases 32–33 [corporate valuation and financial policy](corporate_valuation.md) with separate claim ledgers.
+- CE15 [product markets](product_market.md), CE16 [dynamic firms](dynamic_firm.md) and CE17 [production pricing](production_pricing.md).
 - LLM19 [issuer research](issuer_mission.md) with filing cutoffs, claim review and recovery after interruption.
+- Phases 34–37 [dated observations and forecasts](integration.md) and [reference models](reference_models.md).
+- CE18–CE21 [household calibrations](reference_models.md), [operating decisions and conditional claim prices](transmission.md).
+- Phases 38–41 [investment, protection, control and execution](integrated_investment.md).
+- LLM20–LLM22 [read-only research operations and supervised evaluation](integrated_agents.md).
+- Phase 42 [From Monetary Policy to Market Execution](../examples/monetary_policy_to_execution/README.md) with matched comparisons and a second industry.
 
 The initial data target is **US equities, USD, daily bars**. See the
 [database guide](datasets.md) and [Tiingo guide](tiingo.md).

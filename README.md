@@ -1,15 +1,15 @@
 # QFE Infra
 
-**Quantitative Finance & Economics Infrastructure** gives researchers,
-practitioners and AI agents a shared, open-source foundation for building
-economic models and financial systems. Study household responses to
-monetary policy, estimate risk premia or build a simulated trading system.
-Use the models independently or connect them in a reproducible experiment.
+**Quantitative Finance & Economics Infrastructure** is an open-source,
+self-hosted toolkit for researchers and AI agents. Use economic models,
+statistical inference and trading simulations independently or connect
+them in a reproducible study.
 
-[From policy news to a portfolio](#from-policy-news-to-a-portfolio) follows
-one economic shock across household balance sheets, prices and investment
-decisions. It shows where the economic model ends, which assumptions connect
-it to a market, and how to check every simulated trade.
+In [From Monetary Policy to Market Execution](#from-monetary-policy-to-market-execution),
+a change in mortgage rates affects which homes buyers can afford. Follow
+three firms from orders to cash flows, ask what their share prices imply
+and check which trades an investor could complete. Each step has a
+different test of success.
 
 [Source and examples](https://github.com/Weittgenstein/qfe-infra) · [Installation guide](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/getting_started.md)
 
@@ -17,7 +17,7 @@ it to a market, and how to check every simulated trade.
 | --- | --- |
 | Try the CLI | [Quickstart](#quickstart) with Python 3.11+ and offline demo data |
 | Build your own research or trading project | [Python API](#python-api) · [Standalone example](examples/policy_to_portfolio/README.md) · [Agent access](#using-ai-agents) |
-| Reproduce a result | [Research workflow](#research-workflow) · [Six-account study](#six-account-study) · [Evidence and limitations](docs/research_evidence.md) |
+| Reproduce a result | [Flagship study](#from-monetary-policy-to-market-execution) · [Research examples](#research-examples) · [Evidence and limitations](docs/research_evidence.md) |
 | Propose or review a change | [Contributing](#contributing) · [Model proposals](CONTRIBUTING.md#propose-a-model) · [Governance](GOVERNANCE.md) |
 
 ## Research questions
@@ -94,7 +94,52 @@ Keep private inputs and fitted models in your own project. QFE Infra was formerl
 Quant Research Lab. See the [migration guide](docs/publishing.md#project-identity)
 for the `qfe-infra` distribution and compatible `quant_engine` entry points.
 
-## From policy news to a portfolio
+## From Monetary Policy to Market Execution
+
+**Can a better understanding of customers improve an investment decision?**
+Start with 36 synthetic quarters of filings, lending rates, surveys and
+market data. The analyst revises each cash flow forecast after a policy
+announcement. The investor sees only information received by the close.
+Orders compete for liquidity at two venues on the next trading day.
+
+| Research question | What to inspect |
+| --- | --- |
+| Which firms lose orders when mortgage payments rise? | [Household budgets and product choice](docs/transmission.md) determine who can buy and which alternatives remain. |
+| How much of a new order reaches shareholders? | [Deliveries, inventory and debt service](docs/integration.md#operating-forecasts) change the timing of revenue and cash. |
+| What does the market price imply? | [Reverse DCF](docs/integration.md#market-expectations-and-physical-forecasts) gives a range of conditional margins. Forecast returns separately on completed holding periods. |
+| Should the investor sell shares or buy puts? | Compare [risk, premiums and basis exposure](docs/integrated_investment.md) on the same scenarios, then settle the hedge. |
+| How much of the target can be filled? | Reconstruct [executions and custody](examples/monetary_policy_to_execution/verify.py) before using the account for another decision. |
+| Can an AI agent challenge the valuation? | Give a [second analyst](docs/integrated_agents.md) the dated evidence. Grant paper trading and outcome scoring separately. |
+
+Run from the root of a **source checkout** in an active environment. The
+flagship and issuer studies use APIs added after the PyPI 0.2.0 release.
+The default study runs offline with the base dependencies.
+
+```bash
+python -m pip install .
+work=$(mktemp -d)
+python -m examples.monetary_policy_to_execution.generate "$work/data"
+python -m examples.monetary_policy_to_execution.run "$work/data/public.jsonl" "$work/stocks"
+python -I -S examples/monetary_policy_to_execution/verify.py "$work/stocks/study.json"
+```
+
+The reference account starts with USD 100,000. The verifier reconstructs
+347 fills, USD 191.51 in commissions and USD 144,521.62 in ending wealth.
+The analyst abstains on 11 of 35 dates. In a matched experiment the
+product model increases cash flow forecast error but improves the investor's
+certainty equivalent on this path. Both effects depend on the simulated
+economy and the analyst's assumptions.
+
+[Run the eleven comparisons](docs/research_evidence.md#monetary-policy-and-market-execution)
+or [move the project outside the repository](examples/monetary_policy_to_execution/README.md).
+Remove the generator, replace the data provider and reproduce the ledger.
+Then change the business from home deliveries to subscription renewals.
+
+## Research examples
+
+<a id="from-policy-news-to-a-portfolio"></a>
+
+### Trading on policy expectations
 
 **Who pays when interest rates rise?** In a two-asset heterogeneous-household
 model, a change in floating payments redistributes income even when total
@@ -131,9 +176,10 @@ or [check the results across seeds](docs/research_evidence.md#policy-news-and-tr
 The simulated survey contains information by design. No historical
 investment performance is implied.
 
-## Research workflow
+<a id="research-workflow"></a>
 
-**Does better asset pricing lead to better investment decisions?**
+### Does better asset pricing improve investor welfare?
+
 In a [macro-finance experiment](docs/joint.md#18c--结构情景与同一投资者), an
 equilibrium model priced a held-out asset more accurately than an empirical
 model under two calibrations. After trading costs, the empirical rule delivered
@@ -142,7 +188,9 @@ when calibrated using historical GDP releases. Both markets and accounts were
 simulated. [Recompute the pricing, forecast and welfare scores](docs/research_evidence.md#recompute-the-three-scores)
 from the exported decisions and payoffs.
 
-**Can you study economic policy without a trading account?** Compare
+### How do households respond to monetary policy?
+
+Compare
 [household consumption under different rate exposures](docs/macro_finance.md)
 or [score GDP forecasts against first releases](docs/empirical_validation.md).
 For a market design question, examine [private information and liquidity](docs/liquidity.md)
@@ -152,7 +200,9 @@ Browse [commands by research question](docs/workflows.md). Reproduction
 requires the matching revision, assumptions and data vintage. Historical
 [coverage and exclusions](docs/history_pilot.md) vary across studies.
 
-## Six-account study
+<a id="six-account-study"></a>
+
+### From stock selection to portfolio risk
 
 How much of a result comes from the forecast and how much from the allocation
 rule? Run six accounts over the same dates with the same trading costs.
@@ -180,6 +230,22 @@ minimum variance, risk parity and mean–variance. The three optimized accounts
 use trailing covariance and the requested sector and volatility limits.
 Open the printed HTML report, then inspect `summary.csv`, `realized.csv` and
 the [account ledgers](docs/risk.md) to see where results diverge.
+These six accounts cover selected combinations. Isolating the effect of
+a new forecast requires holding the allocation rule and constraints fixed.
+
+### Hedging under trading frictions
+
+When does an option help more than a smaller position? Run the
+[finite investment study](docs/integrated_investment.md) to compare seven
+policies over 64 paths. Trace a put through purchase and expiry, then
+let the stock and its hedge move in different directions.
+
+### From portfolio targets to executed orders
+
+Keep the parent orders fixed and change the execution schedule. Then let
+[partial fills affect the next target](docs/integrated_investment.md#phase-41--what-does-liquidity-change).
+For a separate question about historical data, [replay a recorded book](docs/book_replay.md)
+and examine which quotes were visible when the order was sent.
 
 ## Using AI agents
 

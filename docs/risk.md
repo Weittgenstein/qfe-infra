@@ -65,11 +65,22 @@ study = replay_optimized(config, run, engine, method="mean_variance",
 风险使用收盘到收盘收益，预测标签为开盘到开盘毛收益。可选 sectors 为与面板日期和股票
 完全同序的历史行业表，仅读取决策日一行，不对未知行业自动填充。
 
-以开盘撮合及公司行为记账后的实际收盘市值为基准，取账户与优化器换手上限的较小值。
-从现金逐步建仓，每次投入目标为预算和剔除必须退出、单股及行业超限部分后的可保留仓位加换手额度两者的较小值。
-无预测时目标为全现金，若退出违反换手、共同样本不足或预算不可行则中止并报错。
-目标按原有手数和费用规则转换为订单，在后续开盘撮合。decisions 记录目标、计划与
-实际换手，assets 保存逐股初始权重、预测、目标和目标风险贡献。
+Use actual closing positions after opening fills and corporate actions.
+Apply the tighter of the account and optimizer turnover limits. Starting
+from cash, cap exposure at the smaller of the budget and the sum of
+permitted turnover and the weight that can be retained after required
+exits, single-name limits and sector limits.
+
+In [the development checkout](integrated_investment.md), an empty forecast
+cross-section records `ABSTAIN` and leaves holdings intact. Turnover is
+zero and volatility is unavailable if the account is invested. Earlier
+versions targeted cash on these dates. On dates with forecasts, ineligible
+holdings can still require an exit. Insufficient shared history or
+infeasible constraints stop the replay.
+
+Orders use the account's lot and fee rules and trade at a later open.
+`decisions` records targets and planned and realized turnover. `assets`
+records opening weights, forecasts, target weights and contributions to risk.
 
 ## 10G 六账户比较和事后归因
 

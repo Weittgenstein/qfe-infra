@@ -47,6 +47,14 @@ library. Promote a mechanism to the library when its assumptions, inputs and
 independent test have meaning outside the example. A new national market or
 industry does not entail a commitment to maintain its forecasts.
 
+The [homebuilder study](../examples/monetary_policy_to_execution/README.md)
+and the [subscription example](../examples/monetary_policy_to_execution/subscriptions.py)
+illustrate that boundary. A study supplies its release calendar, public
+records, operating assumptions and instruments. Both studies call the same
+forecasting and investment code. The subscription example changes the
+revenue model while retaining three stocks, a quarterly clock and a USD
+account. Extending those conventions calls for further checks.
+
 ### Model definitions, estimates and state
 
 The [model index](models.md) connects each family to its implementation
@@ -90,6 +98,28 @@ verdict or report insufficient evidence. Replaying a result establishes
 reproducibility. Its economic interpretation still depends on identification,
 sample coverage and model assumptions. Research, holdout evaluation and paper
 orders each require separate authorization.
+
+### From observations to a settled account
+
+1. The host retains the archive. Each analyst receives an [immutable view](integration.md)
+   at the decision cutoff. Inputs carry units, reference periods, publication
+   and receipt times. The [model catalog](reference_models.md) distinguishes
+   solved equilibria from estimates and filter updates. A digest permits a
+   comparison with a trusted copy. The host controls access to that copy.
+2. A project translates [household demand](transmission.md) into operating
+   plans. The library rolls orders, inventory, credit and cash forward.
+   Forecast statements have a distinct type. Score each forecast against
+   the first accessible disclosure. Estimate the distribution of returns
+   using only completed holding periods.
+3. [Investment decisions](integrated_investment.md) use physical scenarios
+   for utility and risk. Option premiums use a separate pricing measure.
+   The account accepts explicit intents, reserves cash and records execution
+   reports once. The venue supplies the fills. A second ledger reconstruction
+   checks the resulting positions and cash without matching the orders again.
+4. [Research tools](integrated_agents.md) expose the same dated evidence to
+   the local harness and an external MCP client. The optional paper exercise
+   has a separate account and a separate grant. Its trades cannot modify
+   the portfolio under review.
 
 ## What runs today
 
