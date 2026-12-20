@@ -3,7 +3,8 @@
 ## Project identity
 
 Use **QFE Infra** for the project and **Quantitative Finance & Economics Infrastructure**
-for the full name. S2 changed the display name. S2.5 changed the distribution
+for the full name. S2 changed the display name from Quant Research Lab.
+S2.5 changed the distribution
 from `personal-quant-engine` to `qfe-infra`. The historical tag `v0.1.0`
 identifies the initial implementation in `f500387`. Keep that tag intact.
 See the [distribution version](#distribution-version) for the current source.
@@ -45,6 +46,9 @@ predates this change. Record the commit or wheel hash for development builds.
   generate fresh profiles. Preserve earlier task directories and journals.
 - **Native libraries.** The [tick scanner](ticks.md) accepts both generations
   of the v1 ABI. Rebuild in a fresh directory after moving a checkout.
+- **Configuration.** Existing `QUANT_*` environment variables, database names
+  and protocol versions retain their meanings. See [configuration](configuration.md)
+  and the [S7 upgrade checks](validation.md#s7-project-identity-and-compatibility).
 - **Research records.** Preserve historical names, revisions and IDs.
   The [registry](../src/qfe_infra/experiments/registry.py) records the Git
   revision at declaration. The [source digest](../src/qfe_infra/experiments/archive.py)
