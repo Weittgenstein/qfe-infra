@@ -48,8 +48,11 @@ workspace=$(python -m qfe_infra.lab.profiles codex --root outputs/clients --read
 
 只读工作区的 CLI 应只列出 `show`，MCP 服务只列出 `lab_show`。上述命令不启动客户端或模型。
 需要调用工具时，先检查工作区内的配置和技能，再按[外部客户端说明](#外部客户端)启用。
-三套配置均通过 MCP SDK 验证。原生工具验证仅覆盖 Codex App Server，未启动模型轮次。
-Claude Code 和 Antigravity 的原生验证仍待完成。
+
+All three profiles passed the MCP SDK checks. Codex App Server exercised the
+tools without inference. [Antigravity CLI](validation.md#antigravity-cli)
+completed one model-driven, read-only query. See the
+[remaining native checks](roadmap.md#llm2--outstanding-native-client-verification).
 
 **运行离线 QAH 基线。** 在同一个环境中运行下列 Python 代码即可新建并执行一个任务。
 
@@ -233,10 +236,19 @@ SDK 默认协商 2026-07-28。另有 2025-11-25 兼容测试。若环境禁止�
 重放与六项原始试验逐一一致，包含两项符合预期的样本不足和一次越权留出请求被拒。
 模型调用为零。交互式 Bash 同样未找到 `claude`、`agy`，本次没有新增原生客户端覆盖。
 
-**December 21 follow-up.** [Antigravity CLI 1.6.1](validation.md#antigravity-cli)
-completed ACP initialization in an isolated environment. Creating a session
-required authentication. The global configuration appeared in `agy mcp list`.
-Workspace discovery and native tool calls remain open.
+**Antigravity CLI via ACP.** On December 21, [version 1.6.1](validation.md#antigravity-cli)
+listed the workspace skill `quant-lab` after sign-in. The verified path for
+tools used an explicit stdio server in the [ACP session request](https://agentclientprotocol.com/protocol/v1/session-setup).
+Automatic loading of the workspace MCP file remains unconfirmed.
+
+For a read-only check, generate the `agy` profile with `--read-only`. Inspect
+`mcpServers.quant_lab` in `.agents/mcp_config.json` and confirm that the
+arguments include `--read-only`. In `session/new`, set `cwd` to the absolute
+workspace path. Pass the reviewed `command` and `args` as one entry in the `mcpServers`
+array with `name` set to `quant_lab` and `env` set to `[]`. The server should
+list only `lab_show`. The host must already have declared a synthetic experiment
+in the same state directory. A prompt can send the query and tool output to a
+remote model and consume account credits.
 
 在 Linux 的可编辑安装、标准 Git 检出和可用的 bubblewrap 环境中，追加 `--with-codex`
 可运行[真实 App Server 适配检查](../examples/lab_codex.py)。它使用临时 HOME，

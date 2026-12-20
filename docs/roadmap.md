@@ -148,17 +148,18 @@ See [the checks and their scope](validation.md#community-and-external-use).
 | P2 | Show how household behavior, pricing, forecasting and decisions connect, alongside independent policy and market questions. | [Research workflow](../README.md#research-workflow) and [six accounts](../README.md#six-account-study) retained |
 | P3 | Install a checked wheel outside the checkout. Reproduce a structural study and test an external strategy with independent arithmetic. | Verified locally. Distribution CI repeats the [standalone example](getting_started.md#build-a-separate-research-project). |
 | A1 | Document and exercise external tool discovery and a local QAH mission. Distinguish protocol, native client and inference coverage. | [Usage and limits](llm_agents.md#使用方式与职责) verified within the documented scope |
-| A2 | Complete the outstanding native checks. Add remote model adapters with data permissions, measured usage and cost limits, and verify failure and recovery behavior. | Deferred to a later version. No remote model service is enabled. |
+| A2 | Complete the outstanding native checks. Add remote model adapters with data permissions, measured usage and cost limits, and verify failure and recovery behavior. | Deferred to a later version. QAH has no built-in remote model adapter. |
 | E1 | Provide a copyable project connecting monetary shocks to household responses, prices, a learned forecast, constrained decisions and simulated trades. Check timing and exported accounts independently. | [Example](../examples/policy_to_portfolio/README.md) and [sensitivity checks](research_evidence.md#policy-news-and-trading-costs) complete |
 
 ### LLM2 — Outstanding native client verification
 
-[Antigravity CLI 1.6.1](validation.md#antigravity-cli) completed ACP
-initialization. The isolated session required authentication. The remaining
-checks are deferred with A2. Verify skill and tool discovery, execution,
-recovery, replay and denial in [isolated workspaces](llm_agents.md#外部客户端).
-SDK profiles alone cannot close this item. Live deployment requires a
-separate decision.
+[Antigravity CLI 1.6.1](validation.md#antigravity-cli) discovered the workspace
+skill, listed the tools supplied through ACP and completed one read-only
+`lab_show` query. Automatic loading of the workspace MCP configuration,
+declaration, trial execution, recovery, replay and denial of unauthorized
+access remain unverified in this client. Native Claude Code checks also
+remain open. These [client checks](llm_agents.md#外部客户端) are deferred with
+A2. Live deployment requires a separate decision.
 
 ## Execution sequence
 
@@ -392,12 +393,12 @@ are independent of the self-developed Quant Agent Harness (QAH).
 | Step | Inputs | Deliverable and acceptance check |
 | --- | --- | --- |
 | LLM1 · Lab tools | 13 | [Implemented](llm_agents.md#本地研究工具). Typed operations, permissions, budgets, recovery and audit. Match six synthetic trials, including two expected failures. Reject holdout access. |
-| LLM2 · External harnesses | LLM1 | [CLI, MCP and skills implemented](llm_agents.md#外部客户端). Discovery, execution, recovery, replay and denial verified via three SDK profiles and Codex App Server. [Antigravity CLI checks](validation.md#antigravity-cli) are partial. Native Claude Code verification remains open. |
+| LLM2 · External harnesses | LLM1 | [CLI, MCP and skills implemented](llm_agents.md#外部客户端). Discovery, execution, recovery, replay and denial verified via three SDK profiles and Codex App Server. [Antigravity CLI](validation.md#antigravity-cli) verified discovery and one read-only call. [Further checks remain open](#llm2--outstanding-native-client-verification). |
 | LLM3 · Independent runtime | LLM1 | [Implemented](llm_agents.md#llm3). Scripted and local GGUF loops matched the CLI baseline. Tested permissions, budgets, retries and evidence checks. |
 | LLM4 · Context and memory | LLM3 | [Implemented](llm_agents.md#llm4). Compared four bounded evidence views and tested revisions, isolation and retention of counterevidence and task limits. |
 | LLM5 · Durable missions | LLM3–4 | [Implemented](llm_agents.md#llm5). Recovered committed effects across worker loss and checked cancellation, expiry, concurrent resume and CLI/MCP reconnection. |
 | LLM6 · Autonomous research | LLM5, 13 | [Implemented](llm_agents.md#llm6). Preregistered a primary, replayed all six trials, verified budgets and the sealed holdout, and rejected unsupported claims. |
-| LLM7 · Evaluation and optimization | LLM6, LLM2 for external comparisons | [Implemented](llm_agents.md#llm7). Compared deterministic, minimal and QAH runs, two ablations and three SDK profiles. Native inference remains untested. |
+| LLM7 · Evaluation and optimization | LLM6, LLM2 for external comparisons | [Implemented](llm_agents.md#llm7). Compared deterministic, minimal and QAH runs, two ablations and three SDK profiles. This comparison excluded native client inference. |
 | LLM8 · Event-driven missions | LLM5–7 | [Implemented](llm_agents.md#llm8). Replay a dated release, duplicate notification, correction and stale event. Wake the right mission once per eligible event and honor limits. |
 | LLM9 · Multi-LLM-agent coordination | LLM7–8 | [Verified](llm_agents.md#llm9). Compare isolated research and review roles with one LLM agent at equal budget. Audit handoffs, conflicting evidence and reviewer independence. |
 | LLM10 · Portfolio management | LLM7–8, 21D | [Verified](llm_agents.md#llm10). Submit bounded portfolio intents in simulation. Verify independent optimization, risk rejection, cost attribution and ledger parity against fixed rules. |

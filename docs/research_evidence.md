@@ -469,5 +469,7 @@ blocks of mature targets. Neither interval includes refitting uncertainty.
   archives have separate availability and identification limits.
 - **Unverified connections.** The [Alpaca paper adapter](external_paper.md)
   was checked with offline responses. The [client matrix](llm_agents.md#外部客户端)
-  separates native discovery and execution from SDK transport. Native Claude
-  Code and Antigravity coverage remains open. No live orders are involved.
+  separates native discovery and execution from SDK transport.
+  [Antigravity CLI](validation.md#antigravity-cli) read one synthetic plan.
+  [Outstanding checks](roadmap.md#llm2--outstanding-native-client-verification)
+  include recovery, replay and access denial. No live orders are involved.

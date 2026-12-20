@@ -16,17 +16,18 @@ separates task completion, evidence quality, costs and recovery.
 
 ### Tool access and external clients
 
-[Lab](../../src/quant_engine/lab/service.py) exposes a fixed family of six
-factor trials under the intersection of mission and caller permissions.
+[Lab](../../src/quant_engine/lab/service.py) exposes synthetic factor trials
+under the intersection of mission and caller permissions.
 [Profiles](../../src/quant_engine/lab/profiles.py) bind clients to a local
 interpreter and workspace. Supply a separate root for each experiment.
 
 **Synthetic.** [Lab tools](../../examples/lab_tools.py) expect four successes
 and two short-history failures. [Replay tests](../../tests/test_lab_study.py)
 check all six. [Client comparisons](../../examples/lab_clients.py) cover three
-SDK configurations. [Native evidence](../llm_agents.md#外部客户端) includes
-Codex App Server. Claude Code and Antigravity still need native validation.
-Configuration checks make no model-quality claim.
+SDK configurations. [Codex App Server](../llm_agents.md#外部客户端) exercised
+the six-trial workflow without inference. In a separate four-trial example,
+[Antigravity CLI](../validation.md#antigravity-cli) read the plan through
+`lab_show` without running a trial. This check measures tool access only.
 
 ### Budgets, interruptions and events
 

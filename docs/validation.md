@@ -8,6 +8,46 @@ Test counts belong to individual runs. A later run may cover different cases.
 
 ## Antigravity CLI
 
+### Authenticated session and read-only query
+
+**December 21, 2026 (local time).** Antigravity CLI 1.6.1 ran on Linux
+x86-64 under WSL with the same source tree as `8360a43`. Each
+[`agy acp`](https://antigravity.google/docs/cli/acp/) session used a fresh
+synthetic workspace, the client's existing sign-in, `--sandbox` and
+`--disable-telemetry`. The checks used ACP version 1.
+
+| Check | Observation |
+| --- | --- |
+| Workspace configuration only | The client listed `quant-lab` in its available commands. The file monitor saw no process open `.agents/mcp_config.json` during a 9-second check. In a second session with `--process-per-session`, the relay did not start within 10 seconds. Neither session received a prompt. Automatic loading remains unconfirmed. |
+| Explicit server in [`session/new`](https://agentclientprotocol.com/protocol/v1/session-setup) | With the workspace MCP file set aside, a local stdio relay observed `tools/list`. The read-only profile listed only `lab_show`. The full profile listed `lab_declare`, `lab_show`, `lab_run` and `lab_replay`. The full profile was used for discovery only. |
+
+The host declared four trials on `synthetic_42` using `REV_5` and `MOM_20`
+at one and five trading sessions, a two-session embargo and a round-trip
+cost of 10 basis points. Each of two separately authorized prompts requested
+one `lab_show` call and asked for the pending trial numbers, completion flag
+and attempt count. The relay allowed only the specified tool, request ID
+and experiment ID, at most once per session.
+
+| Prompt | ACP-reported total tokens | Result |
+| --- | ---: | --- |
+| First | 13,398 | The model selected `lab_show`. The verification script cancelled the permission request. No `tools/call` reached the server. |
+| Second | 27,462 | The script matched the [permission request](https://agentclientprotocol.com/protocol/v1/tool-calls) to prior updates by session and tool call ID and granted `allow_once`. The server received one `lab_show` call. |
+
+Before the second prompt, an offline SDK check confirmed that the relay
+blocked a different tool, a changed request ID, a changed experiment ID and
+a duplicate call. In the second native session, the [Lab journal](../src/quant_engine/lab/service.py)
+recorded one `show` event from `agy` with status `ok`, zero attempts and the
+same result hash as the original declaration. The model returned
+`pending = [1, 2, 3, 4]`, `complete = false` and `attempts = 0`, matching the
+plan exactly. Token counts include reported cache reads. Account charges
+were not measured.
+
+The prompts explicitly named the tool. Skill selection, trial execution,
+recovery, replay and denial of unauthorized access remain untested in the
+native client. The first cancellation occurred before Lab authorization.
+
+### Isolated configuration controls
+
 **December 21, 2026 (local time), source revision `8360a43`.** On Linux
 x86-64 under WSL, `agy --version` reported 1.6.1. The native checks used
 bubblewrap 0.9.0 with networking isolated, disposable home directories and
@@ -29,10 +69,8 @@ was a control for this check. Keep project settings local to the workspace.
 The [MCP SDK tests](../tests/test_lab_mcp.py) exercised the generated
 Antigravity profile separately. SDK 2.3.0 reproduced all six synthetic
 outcomes, including two expected insufficient-history failures, after a
-reconnection. It also denied a holdout request. Native skill and tool
-discovery, execution, recovery, replay and denial remain unverified.
-The [ACP setup guide](https://antigravity.google/docs/cli/acp/) describes
-authentication for a subsequent session. No model calls were made.
+reconnection. It also denied a holdout request. The isolated controls
+and SDK tests made no model calls.
 
 ## Integrated economic research
 
