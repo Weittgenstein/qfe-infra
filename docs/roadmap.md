@@ -28,8 +28,8 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Flagship V1**. Replay the dated stock and cash study against two offline
-archives without the simulator. Reconcile every decision and cash balance.
+**Phase 42**. Check the installed wheel outside the source tree, run the full
+regression and connect the flagship results to the research and validation guides.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -52,7 +52,7 @@ apply to the official example as well as private projects.
 | [CE19](transmission.md) | Household demand | Check heterogeneous substitution, credit eligibility and aggregation against a simpler limit. |
 | [37A–C](integration.md#market-expectations-and-physical-forecasts) | Implied expectations and return distributions | Reprice conditional solutions. Compare forecasts on common mature labels and separate valuation from returns. |
 | [38](integrated_investment.md) | Investment intent and account state | Distinguish abstention from liquidation. Reconcile partial fills and the next decision. |
-| Flagship V1 | From Monetary Policy to Market Execution | Run an external stock and cash study from public records alone. |
+| [Flagship V1](../examples/monetary_policy_to_execution/README.md) | From Monetary Policy to Market Execution | Run an external stock and cash study from public records alone. |
 | [LLM20](integrated_agents.md) | Research operations | Share dated, constrained domain tools across clients and the local harness. |
 | [CE20](transmission.md) | Dynamic operating and investment decisions | Verify policies with an independent small economy and isolate financing effects. |
 | [CE21](transmission.md) | Macro transmission and claims | Reconcile channel contributions to prices under explicit cash flow and discount assumptions. |
