@@ -27,7 +27,9 @@ def prepare(root, client, *, read_only=False, legacy=False) -> Path:
     state = base / "state"
     config = workspace / CONFIGS[client]
     config.parent.mkdir(parents=True, exist_ok=True)
-    python = sys.executable  # Keep the venv symlink.
+    # Resolve a checkout alias without following the venv interpreter to system Python.
+    executable = Path(sys.executable)
+    python = str(executable.parent.resolve() / executable.name)
     options = ["--root", str(state)] + (["--read-only"] if read_only else [])
     args = ["-I", "-m", f"{names.package}.lab.mcp_server", *options, "--client", client]
     if client == "codex":

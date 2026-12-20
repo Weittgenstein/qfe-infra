@@ -1,5 +1,6 @@
 from importlib.resources import files
 import json
+from pathlib import Path
 import subprocess
 import sys
 import tomllib
@@ -27,6 +28,22 @@ def test_profile_cli_preserves_the_invoked_namespace(tmp_path, module, skill):
     assert f"-m {module}.lab " in (workspace / "lab").read_text()
 
 
+def test_launchers_survive_retiring_a_checkout_symlink(tmp_path, monkeypatch):
+    checkout = tmp_path / "qfe-infra"
+    binary = checkout / ".venv" / "bin" / "python"
+    binary.parent.mkdir(parents=True)
+    binary.symlink_to(sys.executable)
+    alias = tmp_path / "old-checkout"
+    alias.symlink_to(checkout, target_is_directory=True)
+    monkeypatch.setattr(sys, "executable", str(alias / binary.relative_to(checkout)))
+    workspace = prepare(alias / "profiles", "agy", read_only=True)
+    alias.unlink()
+    server = json.loads((workspace / ".agents/mcp_config.json").read_text())["mcpServers"]["qfe_lab"]
+    assert server["command"] == str(binary)
+    launcher = (workspace / "lab").read_text()
+    assert str(binary) in launcher and str(alias) not in launcher
+
+
 @pytest.mark.parametrize("legacy,package,skill_name,identity", [
     (False, "qfe_infra", "qfe-lab", "qfe_lab"),
     (True, "quant_engine", "quant-lab", "quant_lab"),
@@ -47,7 +64,8 @@ def test_fresh_client_workspace_binds_both_transports(tmp_path, client, config, 
     server = servers[identity]
     if client == "claude":
         assert server.pop("type") == "stdio"
-    assert server == {"command": sys.executable, "args": [
+    executable = Path(sys.executable)
+    assert server == {"command": str(executable.parent.resolve() / executable.name), "args": [
         "-I", "-m", f"{package}.lab.mcp_server", "--root", str(state), "--read-only", "--client", client,
     ]}
     path = workspace / skills / "skills" / skill_name / "SKILL.md"

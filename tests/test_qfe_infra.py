@@ -22,6 +22,12 @@ a, b = sys.argv[1:]
 one = importlib.import_module(a)
 if a == "qfe_infra":
     assert "quant_engine" not in sys.modules
+else:
+    # Before any explicit submodule import, old scripts could use q.config directly.
+    assert one.config.BacktestConfig is one.BacktestConfig
+    assert one.backtest.Backtest is one.Backtest
+    assert one.event.FillEvent.__module__ == "qfe_infra.event"
+    assert {"config", "backtest", "event"} <= set(dir(one))
 two = importlib.import_module(b)
 assert one.__all__ == two.__all__
 assert all(getattr(one, n) is getattr(two, n) for n in one.__all__)
