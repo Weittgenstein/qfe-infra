@@ -51,7 +51,7 @@ apply to the official example as well as private projects.
 | 36A–C | Operations, financing and forecast revisions | Reconcile quantities, debt, taxes, working capital and cash across statements. Score each forecast vintage on the first release. |
 | CE19 | Household demand | Check heterogeneous substitution, credit eligibility and aggregation against a simpler limit. |
 | 37A–C | Implied expectations and return distributions | Reprice conditional solutions. Compare forecasts on common mature labels and separate valuation from returns. |
-| 38 | Investment intent and account state | Distinguish abstention from liquidation. Reconcile partial fills and the next decision. |
+| [38](integrated_investment.md) | Investment intent and account state | Distinguish abstention from liquidation. Reconcile partial fills and the next decision. |
 | Flagship V1 | From Monetary Policy to Market Execution | Run an external stock and cash study from public records alone. |
 | LLM20 | Research operations | Share dated, constrained domain tools across clients and the local harness. |
 | CE20 | Dynamic operating and investment decisions | Verify policies with an independent small economy and isolate financing effects. |

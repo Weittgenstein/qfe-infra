@@ -39,7 +39,11 @@ def _reachable_budget(current, names, sectors, limits):
 
 class _OptimizedStrategy(PeriodicTargetStrategy):
     def targets_for(self, day):
-        return self.plan(day)
+        weights = self.plan(day)
+        if weights is None:
+            # Preserve the decision calendar without sizing trades on a stale mark.
+            self.emit_targets({})
+        return weights
 
 
 def replay_optimized(config, run, engine, **options):
@@ -86,9 +90,9 @@ def _replay_verified(config, run, engine, *, method="mean_variance", frequency="
         if sectors is not None:
             table["sector"] = sectors.loc[day]
         if prediction.empty or (turn == 0 and invested == 0):
-            if turn is not None and invested > turn + 1e-9:
-                raise ValueError(f"Infeasible exit turnover on {day}")
-            record = dict(observations=0, effective_samples=0., volatility=0., candidates=0)
+            table["weight"] = current
+            record = dict(observations=0, effective_samples=0., volatility=None if invested else 0.,
+                          candidates=0, action="ABSTAIN" if prediction.empty else "HOLD")
         else:
             risk = estimate_risk(panel, as_of=day, symbols=prediction.index, **estimates)
             names = risk.covariance.index
@@ -101,13 +105,13 @@ def _replay_verified(config, run, engine, *, method="mean_variance", frequency="
             report = attribute(risk.covariance, weights)
             table.loc[names, "weight"] = weights
             table = table.join(report.assets.drop(columns="weight")).join(risk.coverage)
-            record = dict(observations=len(risk.returns), effective_samples=risk.effective_samples,
+            record = dict(action="REBALANCE", observations=len(risk.returns), effective_samples=risk.effective_samples,
                           volatility=report.volatility, candidates=len(names),
                           expected_return=float(weights @ expected))
         record.update(invested=invested, target=table.weight.sum())
         decisions[day] = record
         assets[day] = table
-        return table.weight.to_dict()
+        return None if prediction.empty else table.weight.to_dict()
 
     backtest.strategy.plan = plan
     result = backtest.simulate_trading()
