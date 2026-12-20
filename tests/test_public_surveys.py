@@ -74,7 +74,10 @@ def test_download_is_pinned_and_contact_stays_at_sec(tmp_path, monkeypatch):
 
     class Client:
         def open(self, request, timeout):
-            assert (request.get_header("User-agent") == contact) == (request.full_url == survey.SEC)
+            expected = contact if request.full_url == survey.SEC else (
+                f"qfe-infra/{survey.__version__} (public economic data research)"
+            )
+            assert request.get_header("User-agent") == expected
             body = BytesIO(original if request.full_url == survey.SCF else b"revision")
             body.headers = {"Last-Modified": "Tue, 12 Mar 2024 16:30:14 GMT"}
             return body

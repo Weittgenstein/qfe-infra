@@ -9,6 +9,7 @@ from urllib.error import HTTPError, URLError
 
 import pytest
 
+from qfe_infra import __version__
 from quant_engine.datasets.providers.tiingo import TiingoClient, TiingoError, normalize, trading_date
 from quant_engine.datasets.tiingo_pipeline import ingest_tiingo
 
@@ -57,6 +58,7 @@ def test_header_auth_and_raw_decimal_parsing():
     assert client.fetch("DEMO", start=START, end=END) == raw
     request, timeout = opener.requests[0]
     assert request.get_header("Authorization") == "Token " + TOKEN
+    assert request.get_header("User-agent") == f"qfe-infra/{__version__}"
     assert TOKEN not in request.full_url and "startDate=2024-01-02" in request.full_url
     assert "resampleFreq=daily" in request.full_url and timeout == 20
     exchange, bars, actions = normalize(META, raw, ticker="DEMO", start=START, end=END)

@@ -11,6 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
+from ..._version import __version__
 from ..models import DailyBar, identifier, session_date, validate_bars
 
 BASE_URL = "https://api.tiingo.com/tiingo/daily/"
@@ -141,7 +142,7 @@ class TiingoClient:
             })
         request = Request(BASE_URL + path, headers={
             "Authorization": "Token " + self.token, "Accept": "application/json",
-            "User-Agent": "event-driven-quant-engine/0.1",
+            "User-Agent": f"qfe-infra/{__version__}",
         })
         for attempt in range(self.attempts):
             self._before_request()
