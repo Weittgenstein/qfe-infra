@@ -71,3 +71,49 @@ def test_gap_costs_and_expiry_across_multiple_stock_and_put_positions():
     assert book.positions == {"A": 50, "B": 10, "X": 1}
     book.expire(p.expiry, {"INDEX": 9800})
     assert audit(book)["cash"] == 39779
+
+
+def test_authorized_quantity_does_not_override_name_cap_after_price_gap():
+    from qfe_infra.investment import Mandate
+
+    prices = {"A": 100}
+    book = Account(10000, mandate=Mandate(max_name=1000))
+    intent = Intent("REBALANCE", {"A": 10})
+    stats = execute(book, intent, close_prices=prices, open_prices={"A": 200}, depth={"A": 100}, **ARGS)
+    assert stats["filled"] == 4 and stats["unfilled"] == 6
+    assert audit(book)["positions"] == {"A": 4}
+
+    # Lower-level submissions go through the same gate independently of the scheduler.
+    other = Account(10000, mandate=Mandate(max_name=1000))
+    other.approve(intent, ARGS["decision_at"], prices)
+    with pytest.raises(ValueError, match="capacity"):
+        other.submit("A", 5, 201, ARGS["open_at"])
+
+
+@pytest.mark.parametrize("sale_depth, expected", [(0, 0), (4, 1), (10, 9)])
+def test_cannot_spend_unfilled_hedge_budget(sale_depth, expected):
+    from qfe_infra.investment import Mandate
+
+    puts = tuple(Put(k, "INDEX", 1000, "2025-04-03T21:00Z", multiplier=1) for k in ("X", "Y"))
+    book = Account(10000, mandate=Mandate(max_premium=1040), puts=puts)
+    marks = {"X": 100, "Y": 100}
+    execute(book, Intent("REBALANCE", {"X": 10}), close_prices=marks, open_prices=marks,
+            depth={"X": 100}, **ARGS)
+    assert book.positions == {"X": 10}
+    # Decision envisages replacing all X. At the open X jumps to 150.
+    execute(book, Intent("REBALANCE", {"X": 0, "Y": 10}), close_prices=marks,
+            open_prices={"X": 150, "Y": 105}, depth={"X": sale_depth, "Y": 100}, **LATER)
+    assert book.positions.get("Y", 0) == expected
+    assert book.positions.get("X", 0) == 10-sale_depth
+    audit(book)
+
+
+def test_cap_breach_allows_partial_deleveraging():
+    from qfe_infra.investment import Mandate
+
+    book = Account(10000, mandate=Mandate(max_name=2000))
+    execute(book, Intent("REBALANCE", {"A": 10}), close_prices={"A": 100}, open_prices={"A": 100},
+            depth={"A": 100}, **ARGS)
+    stats = execute(book, Intent("REDUCE", {"A": 9}), close_prices={"A": 250}, open_prices={"A": 250},
+                    depth={"A": 10}, **LATER)
+    assert stats["filled"] == 1 and audit(book)["positions"] == {"A": 9}

@@ -37,6 +37,9 @@ def audit(book):
                        and (limits.max_name is None or max(totals.values(), default=0) <= limits.max_name)
                        and (limits.max_premium is None or premium <= limits.max_premium))
             delta = {s: q-holdings.get(s, 0) for s, q in targets.items() if holdings.get(s, 0) != q}
+            if all(x < 0 for x in delta.values()):
+                allowed = limits.enabled and (limits.assets is None or set(targets) <= limits.assets)
+            marks = {}
             request = event["requested"]
             _require(request in {"REBALANCE", "REDUCE", "EXIT", "HOLD", "BLOCKED", "ABSTAIN"})
             if request == "EXIT":
@@ -47,12 +50,24 @@ def audit(book):
             _require(event["action"] == ("BLOCKED" if delta and not allowed else request))
             remaining = delta if allowed else {}
             _require(event["approved"] == remaining)
+        elif kind == "marks":
+            _require(decision is not None and t > decision and book.events[seq-2]["kind"] == "decision")
+            marks = event["prices"].copy()
+            _require(marks.keys() == holdings.keys() & expiry.keys() and all(v >= 0 for v in marks.values()))
         elif kind == "submit":
             _require(decision is not None and decision < t and child is None and seq == event["order"])
             _require(k not in book.indices and (k not in expiry or t < expiry[k]))
             left = remaining.get(k, 0)
             _require(left*n > 0 and abs(n) <= abs(left) and event["limit"] > 0)
             child, symbol, sent, size, limit = seq, k, t, n, event["limit"]
+            if n > 0:
+                exposure = (holdings.get(k, 0)+n)*limit*unit
+                _require(limits.max_name is None or exposure <= limits.max_name)
+                if k in expiry and limits.max_premium is not None:
+                    others = (holdings.keys() & expiry.keys())-{k}
+                    _require(others <= marks.keys())
+                    exposure += sum(holdings[s]*multipliers[s]*marks[s] for s in others)
+                    _require(exposure <= limits.max_premium)
             reserved = max(0, size)*(limit*unit+fee)
         elif kind == "cancel":
             _require(child is not None and (event["order"], k, n) == (child, symbol, size))
@@ -71,6 +86,8 @@ def audit(book):
                 _require(sent <= instant(event["executed_at"]) <= t and event["fee"] == abs(n)*fee)
                 _require(price > 0 and n*size > 0 and abs(n) <= abs(size) and n*(limit-price) >= 0)
                 _require(k not in expiry or t < expiry[k])
+                if k in expiry and n > 0:
+                    marks[k] = max(marks.get(k, 0), price)
                 remaining[k] -= n
                 size -= n
                 reserved = max(0, size)*(limit*unit+fee)

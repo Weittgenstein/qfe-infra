@@ -116,7 +116,7 @@ def _child(book, symbol, at, levels, requested, mid, fee, delay, rival):
     limit = max(1, mid+side*levels[-1][0])
     qty = abs(requested)
     if side > 0:
-        qty = min(qty, book.free//(limit*multiple+fee))
+        qty = min(qty, book.buy_capacity(symbol, limit))
     elif limit*multiple < fee:
         qty = 0
     if not qty or not mid:
@@ -167,8 +167,16 @@ def execute(book, intent, *, decision_at, open_at, close_prices, open_prices, de
     if any(finish >= instant(book.puts[k].expiry)
            for k in set(book.positions) | set(books) if k in book.puts):
         raise ValueError("Schedule crosses expiry")
+    mark_hedges = (book.mandate.max_premium is not None
+                   and any(k in book.puts and q > book.positions.get(k, 0)
+                           for k, q in intent.targets.items()))
+    if mark_hedges:
+        for k in book.positions.keys() & book.puts.keys():
+            integer(open_prices[k])
     changes = book.approve(intent, start, close_prices, fee=fee)
     action = book.events[-1]["action"]
+    if changes and mark_hedges:
+        book.mark_hedges(now, open_prices)
     rows, parents = [], []
     for k in sorted(changes, key=lambda name: (changes[name] > 0, name)):
         n = abs(changes[k])

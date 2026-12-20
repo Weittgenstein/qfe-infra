@@ -93,6 +93,7 @@ class Account:
         self._fee = 0
         self._last = None
         self._decision = None
+        self._premium_marks = {}
 
     @property
     def positions(self):
@@ -120,8 +121,8 @@ class Account:
         stamp = instant(at)
         if self._last is not None and stamp < self._last:
             raise ValueError("Backdated account event")
-        if not settling and any(stamp >= instant(p.expiry) for k, p in self.puts.items()
-                                if k in self.positions):
+        if not settling and any(stamp >= instant(self.puts[k].expiry) for k in self._positions
+                                if k in self.puts):
             raise ValueError("Settle expired options first")
         return stamp
 
@@ -134,6 +135,8 @@ class Account:
         m = self.mandate
         if not m.enabled or (m.assets is not None and targets.keys() - m.assets):
             return True
+        if all(q <= self.positions.get(k, 0) for k, q in targets.items()):
+            return False  # Existing breaches should not block risk reduction.
         values = {k: prices[k] * v * self.multiplier(k) for k, v in targets.items()}
         if m.max_name is not None and any(v > m.max_name for v in values.values()):
             return True
@@ -159,11 +162,38 @@ class Account:
         if delta and self._blocked(targets, marks):
             action, delta = "BLOCKED", {}
         self._fee = integer(fee)
+        self._premium_marks = {}
         self._remaining = delta.copy()
         self._decision = stamp
         self._record("decision", stamp, action=action, requested=intent.action,
                      targets=targets, prices=marks, fee=fee, approved=delta.copy())
         return delta
+
+    def mark_hedges(self, at, prices):
+        """Refresh all held put marks once at the open, before the first child."""
+        stamp = self._check(at)
+        if self._decision is None or stamp <= self._decision or self.events[-1]["kind"] != "decision":
+            raise ValueError("Expected opening marks before execution")
+        self._premium_marks = {k: integer(prices[k]) for k in self.positions if k in self.puts}
+        self._record("marks", stamp, prices=self._premium_marks.copy())
+
+    def buy_capacity(self, symbol, limit):
+        """Check remaining funding and mandate room using actual holdings at the limit."""
+        unit = integer(limit, 1)*self.multiplier(symbol)
+        count = self.free//(unit+self._fee)
+        held = self.positions.get(symbol, 0)
+        cap = self.mandate.max_name
+        if cap is not None:
+            count = min(count, cap//unit-held)
+        premium = self.mandate.max_premium
+        if premium is not None and symbol in self.puts:
+            for k, qty in self.positions.items():
+                if k in self.puts and k != symbol:
+                    if k not in self._premium_marks:
+                        raise ValueError("Missing opening hedge marks")
+                    premium -= self._premium_marks[k]*qty*self.multiplier(k)
+            count = min(count, premium//unit-held)
+        return max(0, count)
 
     def submit(self, symbol, quantity, limit, at):
         stamp = self._check(at)
@@ -176,6 +206,8 @@ class Account:
         unit = integer(limit, 1)*self.multiplier(symbol)
         if quantity > 0 and quantity*(unit+self._fee) > self.free:
             raise ValueError("Insufficient free cash")
+        if quantity > 0 and quantity > self.buy_capacity(symbol, limit):
+            raise ValueError("Order exceeds current mandate capacity")
         if quantity < 0 and (unit < self._fee or -quantity > self.positions.get(symbol, 0)):
             raise ValueError("Invalid sale")
         order = len(self.events)+1
@@ -192,7 +224,7 @@ class Account:
         when = instant(executed_at)
         key = order, quantity, price, when
         if match in self._matches:
-            if key != self._matches[match]:
+            if key != self._matches[match] or when > instant(at):
                 raise ValueError("Conflicting exchange report")
             return False
         stamp = self._check(at)
@@ -209,6 +241,8 @@ class Account:
         self._positions[symbol] = self.positions.get(symbol, 0)+quantity
         if not self.positions[symbol]:
             del self._positions[symbol]
+        if symbol in self.puts and quantity > 0:
+            self._premium_marks[symbol] = max(price, self._premium_marks.get(symbol, 0))
         self._remaining[symbol] -= quantity
         self._child = None if quantity == left else (order, symbol, left-quantity, limit, sent)
         self._matches[match] = key
@@ -237,7 +271,7 @@ class Account:
         stamp = self._check(at, settling=True)
         if self._decision is not None:
             raise ValueError("Complete execution before settlement")
-        due = [p for k, p in self.puts.items() if k in self.positions and stamp >= instant(p.expiry)]
+        due = [self.puts[k] for k in self.positions if k in self.puts and stamp >= instant(self.puts[k].expiry)]
         if any(stamp != instant(p.expiry) for p in due):
             raise ValueError("Use the contractual fixing instant")
         spots = {p.symbol: integer(fixings[p.index], 1) for p in due}

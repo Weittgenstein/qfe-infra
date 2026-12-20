@@ -38,8 +38,14 @@ assert audit(book)["cash"] == 6_140
 
 The host supplies the mandate and custody operations. Approval checks permission,
 universe, investment budget, per-name value and total option premium at decision
-marks. Limits on target value are pretrade checks. Price movement can raise
-subsequent exposures. At submission the account enforces signed parent size,
+marks. At each child submission, purchases must also satisfy per-name and
+premium caps at the limit given actual holdings. Other puts consume premium
+capacity at their opening marks or higher fills observed within this batch.
+When a premium cap applies, `execute` refreshes these marks before a new put
+purchase. Direct account callers supply `mark_hedges` for retained series.
+An unfilled hedge sale cannot finance a replacement. Price changes can still
+raise exposures after execution, so sell-only reductions remain available
+even if they leave a breach. The account enforces signed parent size,
 reserves purchases at limit plus commission and never spends expected sale
 proceeds. It processes one live child at a time. An exchange match becomes a
 position and settles immediately at report receipt. Earlier submissions and
