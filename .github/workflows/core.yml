@@ -36,6 +36,11 @@ jobs:
             tests/test_macro.py tests/test_research_labels.py tests/test_fundamentals.py \
             tests/test_issuer_accounts.py tests/test_issuer_filings.py tests/test_issuer_analysis.py \
             tests/test_issuer_forecast.py tests/test_corporate_valuation.py tests/test_corporate_policy.py \
+            tests/test_integration_contracts.py tests/test_integrated_operations.py \
+            tests/test_integrated_expectations.py tests/test_flagship.py \
+            tests/test_investment_account.py tests/test_investment_execution.py \
+            tests/test_investment_protection.py tests/test_investment_control.py \
+            tests/test_integrated_mission.py tests/test_integrated_mcp.py \
             tests/test_issuer_mission.py \
             tests/test_econometrics_regression.py tests/test_asset_pricing.py \
             tests/test_control.py tests/test_policy_to_portfolio.py \

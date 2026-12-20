@@ -25,7 +25,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_FILES = ("LICENSE", "NOTICE.md")
-RELEASE_FILES = (*LICENSE_FILES, "CITATION.cff", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md",
+FLAGSHIP = tuple("examples/monetary_policy_to_execution/" + name for name in (
+    "README.md", "builders.py", "experiments.py", "generate.py", "providers.py",
+    "research.py", "run.py", "schema.py", "subscriptions.py", "verify.py",
+))
+RELEASE_FILES = (*FLAGSHIP, *LICENSE_FILES, "CITATION.cff", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md",
                  "src/quant_engine/_version.py", "tools/check_dco.py", "tools/smoke_release.py",
                  "tools/check_testpypi.py", ".github/workflows/verify.yml", ".github/workflows/testpypi.yml",
                  "tools/check_pypi.py", "tools/check_publication.py", ".github/workflows/publish.yml",
@@ -43,6 +47,7 @@ SOURCE = re.compile(
     r"|\.github/(?:main-rules\.json|pull_request_template\.md|ISSUE_TEMPLATE/(?:bug_report|model_proposal)\.md)"
     r"|examples/data/(?:DEMO\.csv|(?:futures|instruments)\.json)"
     r"|examples/policy_to_portfolio/(?:README\.md|requirements\.txt|run\.py|verify\.py)"
+    r"|" + "|".join(map(re.escape, FLAGSHIP)) +
     r"|native/(?:CMakeLists\.txt|check_(?:ticks|replay)\.cpp|(?:ticks|replay)\.(?:cpp|h))"
     r"|src/(?:quant_engine|qfe_infra)/(?:\w+/)*\w+\.py|src/qfe_infra/DEMO\.csv"
     r"|src/quant_engine/(?:datasets/migrations/\w+\.sql|lab/skills/quant-lab/SKILL\.md"

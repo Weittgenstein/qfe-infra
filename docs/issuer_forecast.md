@@ -81,6 +81,11 @@ their generated filing IDs, such as `projection-2025Q2`. In the simulation,
 only the market outcome after the realized shock receives an `Account`
 with its own filing ID and a 35-day publication lag.
 
+For interest-bearing debt, inventory and refinancing, use the separate
+[quarterly operating model](integration.md#operating-forecasts). It also
+supports forecast revisions within a quarter. Its operating assumptions
+and scoring calendar differ from those of the original comparison.
+
 Pass a mapping from (symbol, origin ordinal) to a dated four-quarter
 `Plan` to require this fifth forecast. A missing or late plan excludes the
 target from the common comparison. Additional macro paths supplied by an

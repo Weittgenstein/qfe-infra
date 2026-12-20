@@ -6,8 +6,7 @@ from .corporate.research import Evidence, menu, propose, review
 from .experiments.archive import digest, revision
 from .mission_clock import start_timer
 from .mission_store import MissionStore
-from .qah import Budget, Decision, _identity, _InsufficientContext, _reported_tokens
-from .wake import budget_status
+from .qah import Budget, Decision, _identity, _run_menu
 
 LIMITS = Budget(calls=4, attempts=4, steps=4, tokens=1024, context_bytes=768, seconds=60.)
 GRANT = ("issuer_research",)
@@ -47,42 +46,6 @@ def create(root, packet, model, *, permissions, budget=LIMITS, expires_at=None):
     return mission_id
 
 
-def _choose(store, state, packet, model):
-    s = state["summary"]
-    limits = s["budget"]
-    prompt, letters = menu(packet, s["actions"])
-    if (any(s[key] >= limits[key] for key in ("steps", "calls", "attempts", "tokens"))
-            or len(prompt.encode()) > limits["context_bytes"]):
-        return "budget_exhausted"
-    s["calls"] += 1
-    s["attempts"] += 1
-    state["phase"] = "inference"
-    store.save(state, "intent", prompt=prompt, letters=letters)
-    try:
-        reply = model.choose(prompt, letters.copy(), limits["tokens"] - s["tokens"])
-    except _InsufficientContext:
-        return "budget_exhausted"
-    except Exception:
-        s["usage_unknown"] = True
-        return "model_error"
-    count = _reported_tokens(reply)
-    if count is None:
-        s["usage_unknown"] = True
-        return "invalid_usage"
-    s["tokens"] += count
-    if s["tokens"] > limits["tokens"]:
-        return "budget_exhausted"
-    try:
-        choice = Decision.model_validate(reply)
-    except ValueError:
-        return "invalid_decision"
-    if choice.action not in letters.values() or choice.tokens != count:
-        return "denied"
-    state.update(phase="confirmed", pending=choice.action)
-    store.save(state, "receipt", action=choice.action, tokens=count)
-    return None
-
-
 def resume(root, mission_id, packet, model, *, max_steps=4):
     """Resume confirmed choices once. Never retry an inference with unknown usage."""
     if type(max_steps) is not int or max_steps < 0:
@@ -95,52 +58,14 @@ def resume(root, mission_id, packet, model, *, max_steps=4):
                 or s["identity"] != _identity(model) or s["evidence_sha256"] != digest(packet.record())
                 or s["code"]["package_sha256"] != revision()["package_sha256"]):
             raise PermissionError("Issuer mission binding changed")
-        if s["status"] != "running":
-            store.export(s)
-            return s
-        target = s["steps"] + max_steps
-        while True:
-            reason, s["seconds"] = budget_status(state, store.cancelled(), time())
-            if state["phase"] == "inference":
-                s["usage_unknown"] = True
-                reason = reason or "interrupted_inference"
-            if reason:
-                break
-            if digest(packet.record()) != s["evidence_sha256"]:
-                reason = "evidence_changed"
-                break
-            if s["steps"] == 4:
-                try:
-                    proposal = propose(packet, s["actions"])
-                    s["errors"] = review(packet, proposal)
-                except (ValueError, ArithmeticError, TypeError):
-                    reason = "invalid_evidence"
-                    break
-                reason, s["seconds"] = budget_status(state, store.cancelled(), time())
-                if reason is None:
-                    if s["errors"]:
-                        reason = "rejected"
-                    else:
-                        reason = "completed"
-                        state["approved"] = proposal
-                break
-            if s["steps"] == target:
-                return s
-            if state["phase"] == "ready":
-                reason = _choose(store, state, packet, model)
-                if reason:
-                    break
-                continue
-            if state["phase"] != "confirmed":
-                raise ValueError("Unknown issuer checkpoint")
-            s["actions"].append(state.pop("pending"))
-            s["steps"] += 1
-            state["phase"] = "ready"
-            store.save(state, "applied", action=s["actions"][-1])
-        s["status"] = reason
-        store.save(state, "terminal", status=reason)
-        store.export(s)
-        return s
+
+        def grade(actions):
+            proposal = propose(packet, actions)
+            return proposal, review(packet, proposal)
+
+        return _run_menu(store, state, model, count=4, max_steps=max_steps, grade=grade,
+                         question=lambda actions: menu(packet, actions),
+                         fingerprint=lambda: digest(packet.record()))
 
 
 def approved(root, mission_id):

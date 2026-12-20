@@ -160,7 +160,9 @@ native libraries or a Julia depot would require a separate inventory.
 The published distribution is `0.2.0`, tagged `v0.2.0`. Development
 checkouts retain that metadata until a new version is chosen. Use the
 commit and artifact digest to identify a local build. The
-[issuer studies](corporate_finance.md) require a checkout after 0.2.0.
+[issuer studies](corporate_finance.md) and the
+[integrated research project](../examples/monetary_policy_to_execution/README.md)
+require a checkout after 0.2.0.
 The [TestPyPI candidate](#testpypi-rehearsal)
 has its own metadata and predates the standalone policy experiment.
 To evaluate a specific build, install the [checked wheel](getting_started.md#evaluate-a-candidate)
@@ -259,6 +261,8 @@ Ubuntu with Python 3.12. It installs `.[econometrics,ml,test]`, checks the
 dependencies and runs a fixed set of offline tests. These cover the public
 API, trade timing and accounting, release vintages, label maturity, regression
 inference, asset pricing, portfolio risk, tool permissions and mission recovery.
+They also exercise the two flagship providers, operating forecasts, joint
+hedges, execution feedback and the read-only research MCP server.
 The job fails on skipped tests. To reproduce it locally, use a fresh virtual
 environment, set `export RUNNER_TEMP=$(mktemp -d)` and run the shell steps in
 the workflow from the repository root.
@@ -268,6 +272,10 @@ checks, build, checksum verification, strict metadata check and clean wheel
 installation on Ubuntu with Python 3.11, 3.12 and 3.13. On pull requests a
 separate job reads the [sign-off checker](../tools/check_dco.py) from the
 target commit and checks the contributor's actual tip with complete history.
+For each supported Python version, the workflow copies the
+[flagship](../examples/monetary_policy_to_execution/README.md) outside the
+checkout and generates a 16-quarter archive. It removes the generator,
+compares the two reports byte for byte and runs the standard-library audit.
 The Python 3.12 job also copies the [standalone project](../examples/policy_to_portfolio/README.md)
 outside the checkout, installs its extras, rechecks the wheel identity and
 audits six accounts. The [branch rules](../GOVERNANCE.md#maintaining-the-branch-rules)

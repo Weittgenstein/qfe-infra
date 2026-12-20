@@ -9,7 +9,7 @@ The [policy example](../examples/policy_to_portfolio/README.md) connects
 household consumption, insurance pricing, a survey forecast, a portfolio
 rule and the cash ledger. It runs with a wheel and the example's four files.
 
-[Issuer research](#issuer-research) · [Data and factor research](#data-and-factor-research) · [Estimation and asset pricing](#estimation-and-asset-pricing) · [Economic models and policy](#economic-models-and-policy) · [Learning and stochastic control](#learning-and-stochastic-control) · [Allocation and strategy operations](#allocation-and-strategy-operations) · [Execution and market simulation](#execution-and-market-simulation) · [LLM agents and research](#llm-agents-and-research) · [Account checks and paper trading](#account-checks-and-paper-trading)
+[Integrated research](#integrated-research) · [Issuer research](#issuer-research) · [Data and factor research](#data-and-factor-research) · [Estimation and asset pricing](#estimation-and-asset-pricing) · [Economic models and policy](#economic-models-and-policy) · [Learning and stochastic control](#learning-and-stochastic-control) · [Allocation and strategy operations](#allocation-and-strategy-operations) · [Execution and market simulation](#execution-and-market-simulation) · [LLM agents and research](#llm-agents-and-research) · [Account checks and paper trading](#account-checks-and-paper-trading)
 
 Run these commands from the [checkout](getting_started.md#install-from-a-checkout)
 with its environment active. Install the extras for a group with a command
@@ -21,6 +21,28 @@ Commands with `--help` describe available operations. Some scripts import
 helpers from their own directory, so use the invocation shown in the table.
 The checkout contains synthetic examples. Supply private data separately for
 historical studies.
+
+## Integrated research
+
+The [flagship project](../examples/monetary_policy_to_execution/README.md)
+runs in a checkout after 0.2.0 or in its own directory with the matching
+wheel installed. Only the final row below requires the tools extra.
+The other commands use base Python dependencies.
+
+| Question | Command | Guide |
+| --- | --- | --- |
+| Which solved models and calibrations can I use? | `python -m examples.reference_models catalog` | [Snapshots, fits and filters](reference_models.md) |
+| How do costs and demand affect investment and prices? | `python -m examples.transmission` | [Choice, production and claims](transmission.md) |
+| How do I prepare a new synthetic archive? | `python -m examples.monetary_policy_to_execution.generate outputs/releases` | [Release clock](integration.md) |
+| Can I reproduce the account? | `python -m examples.monetary_policy_to_execution.run outputs/releases/public.jsonl outputs/stocks` | [Study and independent verification](../README.md#from-monetary-policy-to-market-execution) |
+| Which assumptions change the result? | `python -m examples.monetary_policy_to_execution.experiments outputs/releases/public.jsonl` | [Matched comparisons](research_evidence.md#monetary-policy-and-market-execution) |
+| How does the decision horizon affect welfare? | `python -m examples.investment_system` | [Finite control and execution](integrated_investment.md) |
+| Can an independent analyst challenge the evidence? | `python -m examples.integrated_mission` | [Permissions and matched evaluations](integrated_agents.md) |
+
+For the stock account, run `python -I -S examples/monetary_policy_to_execution/verify.py outputs/stocks/study.json`.
+Add `.[econometrics]` for paired intervals, `.[ml]` for trees, `.[mcp]` for
+the read-only research server or `.[qah]` for local GGUF inference.
+Solving a fresh structural model uses the [Julia environment](economics.md#ce1).
 
 ## Issuer research
 

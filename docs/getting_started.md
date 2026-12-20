@@ -9,12 +9,18 @@ runs offline on a CPU.
 | Intended use | Installation |
 | --- | --- |
 | Build a research or trading project | [Install from PyPI](#install-from-pypi), [pin a revision](#install-a-specific-revision) or [install a wheel](#install-a-wheel-in-a-separate-project). Write your own code outside the checkout. |
-| Reproduce an example | [Copy the policy study](#build-a-separate-research-project) or [clone the repository for the six accounts](../README.md#six-account-study). The matching source archive contains the scripts. |
+| Reproduce an example | [Copy the policy study](#build-a-separate-research-project), [compare six accounts](../README.md#six-account-study) or [run the integrated study](../README.md#from-monetary-policy-to-market-execution). Use the matching source archive for scripts. |
 | Change the implementation | [Use an editable checkout](#install-from-a-checkout) and follow the [contribution guide](../CONTRIBUTING.md#develop-and-verify). |
 
 If this environment already has `personal-quant-engine`, follow the
 [migration instructions](publishing.md#project-identity) first. The two
 distributions share files.
+
+For [From Monetary Policy to Market Execution](../examples/monetary_policy_to_execution/README.md),
+install a checkout after 0.2.0 or a local wheel from that revision.
+The stock portfolio, index puts and independent audit run offline without
+extras. Start from the two release archives before adding a structural
+solution or a separately authorized analyst.
 
 ## Install from PyPI
 

@@ -122,8 +122,8 @@ def _verify(p, result):
                 min_moment_slope=slopes.min(), max_iterations=max(r["iterations"] for r in result))
 
 
-def rbc_systems(rhos, **runtime):
-    """Compile the CE4 economy once for a sorted persistence grid, independent of data."""
+def calibration(rhos):
+    """CE4 parameters for the quarterly GDP measurement equation."""
     grid = np.asarray(rhos)
     require(grid.ndim == 1 and len(grid) >= 2 and grid.dtype.kind in "fiu"
             and np.all(np.diff(grid) > 0) and np.all((grid >= 0) & (grid < 1)),
@@ -131,7 +131,15 @@ def rbc_systems(rhos, **runtime):
     calibration = dsge.calibration()
     p = {k: calibration[k] for k in ("alpha", "beta", "delta")}
     p.update(rhos=grid.astype(float).tolist(), drift=2., noise_sd=.5, tol=1e-13, max_iter=1000)
-    units = dict(time="quarter", state="log deviations", observation="annualized log percent",
-                 innovation="quarterly log TFP", covariance="unit innovation variance")
-    report, result = benchmark("measurement", units, p, _verify, **runtime)
+    return p
+
+
+UNITS = dict(time="quarter", state="log deviations", observation="annualized log percent",
+             innovation="quarterly log TFP", covariance="unit innovation variance")
+
+
+def rbc_systems(rhos, **runtime):
+    """Compile the CE4 economy once for a sorted persistence grid, independent of data."""
+    p = calibration(rhos)
+    report, result = benchmark("measurement", UNITS, p, _verify, **runtime)
     return report, [_system(p, row) for row in result]

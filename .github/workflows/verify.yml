@@ -58,6 +58,17 @@ jobs:
           python -m pip check
           cd "$RUNNER_TEMP"
           python -I "$GITHUB_WORKSPACE/tools/smoke_release.py" "$GITHUB_WORKSPACE/dist/checked"
+      - name: Run the flagship against both archives outside the checkout
+        run: |
+          source "$RUNNER_TEMP/smoke/bin/activate"
+          cp -R examples/monetary_policy_to_execution "$RUNNER_TEMP/flagship"
+          cd "$RUNNER_TEMP"
+          python -m flagship.generate public --quarters 16
+          mv flagship/generate.py generator.disabled
+          python -m flagship.run public/public.jsonl primary --quarters 16
+          python -m flagship.run public/tape.csv secondary --quarters 16
+          cmp primary/study.json secondary/study.json
+          python -I -S flagship/verify.py primary/study.json
       - name: Run the standalone policy study with the installed wheel
         if: matrix.python == '3.12'
         run: |

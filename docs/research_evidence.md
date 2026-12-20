@@ -21,6 +21,188 @@ contain revisions. The commands below read local files or generate inputs.
 They need no provider credentials. Run them from an [activated checkout](getting_started.md)
 and retain the printed report paths. Keep data, fits and reports private by default.
 
+## Monetary policy and market execution
+
+Does a more detailed demand model improve forecasts and investment decisions
+at the same time? In the [homebuilder example](../examples/monetary_policy_to_execution/README.md)
+the answer varies across simulated histories. The reference path illustrates
+why the choice of outcome matters.
+
+### Reproduce the comparison
+
+Run from the development checkout with the econometrics extra for intervals.
+Omit `--intervals` for the base installation. Each invocation of the
+generator needs a new directory.
+
+```bash
+work=$(mktemp -d)
+python -m examples.monetary_policy_to_execution.generate "$work/data" --seed 3401
+python -m examples.monetary_policy_to_execution.experiments "$work/data/public.jsonl" \
+    --intervals > "$work/comparison.json"
+python -m examples.monetary_policy_to_execution.run "$work/data/tape.csv" "$work/positions" \
+    --dynamic --protection optimal --rule optimal
+python -I -S examples/monetary_policy_to_execution/verify.py "$work/positions/study.json"
+```
+
+The [generator](../examples/monetary_policy_to_execution/generate.py)
+produces operating disclosures and market prices under common shocks.
+Prices have their own innovations. There is no rule forcing them toward
+the analyst's valuation. The [analyst](../examples/monetary_policy_to_execution/builders.py)
+uses a reference income grid, a mortgage affordability test and product
+substitution to estimate new orders. Only the optional `--model` run
+applies a solved household consumption response. The example assumes
+one-way transmission from households to firms.
+
+**Timing and sample.** Use 36 simulated quarterly reports from 2014Q4 to
+2023Q3. The first decision is at 21:00 UTC on February 4, 2015. The final
+mark is at 21:00 UTC on November 3, 2023. The filing and post-announcement
+forecasts for three issuers give 210 errors against first releases of
+operating cash flow (CFO). Those errors share outcomes. The account starts
+with USD 100,000. Eight decisions lack sufficient training history. On
+three more dates no margin in the feasible grid explains BAY's quote.
+Abstention retains existing positions. The [comparison](../examples/monetary_policy_to_execution/experiments.py)
+checks identical realized return vectors on 24 scored dates across all
+eleven cases. This screen also restricts the factor benchmark. A strategy
+that trades on every date faces a different opportunity set.
+
+### Results on one public history
+
+Mean absolute CFO error is in whole USD. Quarterly certainty equivalent
+(CE) is in basis points. With risk aversion three, compute the mean of
+gross account returns raised to −2 over **all 35 periods**, raise that
+mean to −1/2 and subtract one. This includes idle cash, overnight moves,
+unfilled orders and execution costs. The fee column covers commissions.
+Spread and impact enter transaction prices.
+
+| Case | CFO MAE | CE | Fills | Fees (USD) | Final NAV (USD) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 1,064,907 | 79.50 | 347 | 191.51 | 144,521.62 |
+| No product model | 1,058,593 | 71.92 | 350 | 198.25 | 141,567.59 |
+| Fixed coupon | 1,067,482 | 79.17 | 332 | 174.78 | 144,601.37 |
+| Neither | 1,061,164 | 67.65 | 348 | 193.70 | 139,653.17 |
+| Factor only | 1,064,907 | 68.03 | 344 | 193.08 | 140,619.93 |
+| Valuation features | 1,064,907 | 73.11 | 352 | 192.22 | 140,597.19 |
+| Dynamic production | 1,973,923 | 73.75 | 383 | 212.53 | 141,861.10 |
+| Reduced exposure | 1,973,923 | 46.99 | 285 | 125.34 | 120,834.99 |
+| Index puts | 1,973,923 | −23.55 | 469 | 213.56 | 98,278.07 |
+| Scenario choice | 1,973,923 | 70.85 | 374 | 209.23 | 139,677.72 |
+| Cost-minimizing schedule | 1,973,923 | 70.81 | 288 | 209.65 | 139,658.58 |
+
+**Demand and financing.** The first four rows cross a 40% weight on
+modeled orders with a floating quarterly coupon. The alternatives use
+recent orders and leads alone or a fixed 1.25% quarterly coupon. Averaging
+over both coupon assumptions, adding product choice raises CFO error by
+USD 6,315.86 and CE by 9.56 bp. Floating interest changes them by
+−USD 2,572.79 and +2.30 bp. The difference in differences is −USD 3.27
+and −3.94 bp respectively. This changes analyst assumptions on a fixed
+history. It does not estimate the causal effect of changing loan terms.
+
+An early specification allowed every new order to close immediately.
+The delivery cap then masked changes in estimated orders. After inspecting
+that comparison we assumed only 35% of new orders were eligible in the
+current quarter, in addition to opening orders net of cancellations.
+The 18-unit cap remains. This is an exploratory timing assumption.
+
+**Sensitivity.** Repeat the first two rows with seeds 3402 through 3411
+and the same floating coupon. Product choice increased CFO error on all
+ten histories. The CE difference ranged from −11.52 to +11.14 bp.
+Five differences were positive, four negative and one zero. The number
+of scored dates ranged from zero to 27. On seed 3406 neither strategy
+traded. Including the inactive path makes the effect of the screen visible.
+
+For a shorter replication, run the following in the checkout. The second
+provider reads the same releases in reverse order. The comparison keeps
+the coupon, production rule, investor and execution schedule fixed.
+
+```bash
+python - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from examples.monetary_policy_to_execution.experiments import summarize
+from examples.monetary_policy_to_execution.generate import export
+from examples.monetary_policy_to_execution.providers import tape
+from examples.monetary_policy_to_execution.run import study
+from examples.monetary_policy_to_execution.schema import SCHEMA
+
+for seed in range(3402, 3412):
+    with TemporaryDirectory() as folder:
+        source = Path(folder) / "data"
+        export(source, seed=seed)
+        rows = tuple(tape(source / "tape.csv", SCHEMA))
+    a, b = (study(rows, competition=value) for value in (True, False))
+    assert [(s["origin"], s["actual"]) for s in a["scores"]] == [
+        (s["origin"], s["actual"]) for s in b["scores"]
+    ]
+    x, y = summarize(a), summarize(b)
+    print(seed, x["score_dates"], x["cfo_mae_usd"] - y["cfo_mae_usd"],
+          10000 * (x["quarterly_ce"] - y["quarterly_ce"]))
+PY
+```
+
+**Prediction.** The factor rule uses the previous quarter's price change.
+The other rules add financial, valuation and macroeconomic features.
+In the dynamic production cases, the equal mixture minus the factor rule
+has a mean absolute return error difference of −0.00046 with a 95% interval
+of [−0.00310, 0.00225]. The corresponding CRPS difference is −0.00061
+with interval [−0.00231, 0.00117]. Both intervals include zero.
+Average across issuers on each date, then use a circular block bootstrap
+with four consecutive scored observations, 2,000 draws and seed 4201.
+Dates can have gaps. These short series cannot establish predictive superiority.
+
+### Where did the structural response matter?
+
+Repeat the last row with and without a solved eight-type household response,
+then repeat both cases with a regression tree added to the mixture. Use
+the [Julia environment](economics.md#ce1) and the econometrics and ML extras.
+Run in the same shell as the initial comparison.
+
+```bash
+summary=$(python -m examples.reference_models hank)
+model="$(dirname "$summary")/model.json"
+for variant in income hank tree both; do
+    args=()
+    if [[ $variant == hank || $variant == both ]]; then args+=(--model "$model"); fi
+    if [[ $variant == tree || $variant == both ]]; then args+=(--tree); fi
+    python -m examples.monetary_policy_to_execution.run "$work/data/public.jsonl" \
+        "$work/$variant" --dynamic --protection optimal --rule optimal "${args[@]}"
+    python -I -S examples/monetary_policy_to_execution/verify.py "$work/$variant/study.json"
+done
+```
+
+On seed 3401 the consumption response changed three of 210 order forecasts.
+For BAY at the November 4, 2019 decision, estimated orders rose from 17 to
+18 but expected deliveries stayed at 17. The other two changes occurred
+at the January 21, 2020 filing. All three left current production and
+deliveries unchanged. The resulting CFO errors and account balances were
+identical to those using the income grid alone. An order can affect
+backlog without changing current cash flow. This experiment resets the
+opening ledger at each filing.
+
+Adding the tree increased return MAE from 0.08640 to 0.08757 on the
+same 24 dates. CE fell from 70.81 to 58.63 bp. This comparison also
+changes the number of draws in the mixture and the simulated index
+residuals. It measures the effect of adding that specification to this
+pipeline. It cannot isolate a general effect of using trees.
+
+### From forecasts to the account
+
+**Protection and execution.** The final five rows change production to
+a two-period plan. Compare equities, half exposure, index puts and a
+scenario-based choice among the three. The final row also changes the
+execution schedule. Once orders fill differently the next account and
+targets can change. Use the [fixed-order experiment](integrated_investment.md#phase-41--what-does-liquidity-change)
+to isolate execution costs. Use the [agent experiment](integrated_agents.md)
+to assess independent review and paper permissions on separate accounts.
+
+**Transfer.** The two archives encode the same releases. Removing the
+generator and changing the provider reproduces the report byte for byte.
+A separate [subscription business](../examples/monetary_policy_to_execution/subscriptions.py)
+replaces the operating model and the data. Sixteen quarters yielded seven
+scored dates and 109 fills. Both businesses are synthetic. The historical
+[household and GDP checks](reference_models.md) test individual inputs and
+model restoration. Historical issuer forecasts, loan conditions and market
+capacity for this strategy remain untested.
+
 ## Issuer cash flows and claim prices
 
 How much of a change in reported earnings should enter a valuation?

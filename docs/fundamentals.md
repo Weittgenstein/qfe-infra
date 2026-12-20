@@ -20,6 +20,12 @@ DEMO,Q4-v1,2023,4,2023-12-31,2024-02-01T16:15:00-05:00,2024-02-02T01:00:00Z,100,
 `read_statements(path)` 读取并校验，`write_statements(rows, path)` 只新建文件，
 `fingerprint(rows)` 计算与输入顺序无关的规范化摘要。真实数据放在 Git 忽略的 market_data/ 下。
 
+Only observed disclosures belong in a filing history. In the development
+checkout, panel construction and storage reject [projected statements](issuer_forecast.md)
+and reserve the generated filing ID for each period, such as
+`projection-2025Q2`. Preserve the filing ID through exports. A CSV row
+alone cannot establish that a disclosure is authentic.
+
 ## 按交易日还原
 
 ```python

@@ -9,7 +9,7 @@ from numbers import Real
 
 from ..datasets.models import instant
 from ..fundamentals import Statement
-from ..fundamentals.statements import validated
+from ..fundamentals.statements import require_filing, validated
 
 
 @dataclass(frozen=True)
@@ -69,14 +69,14 @@ EXTRA = tuple(f.name for f in fields(Account)[len(fields(Statement)):])
 class ProForma(Account):
     """A scenario with synthetic dates, ineligible as a filing or realized label."""
 
+    projected = True
+
 
 def _visible_filings(rows, as_of):
     cutoff = instant(as_of)
     visible = []
     for row in rows:
-        # The generated ID also protects a round trip through plain records.
-        if isinstance(row, ProForma) or row.filing_id == f"projection-{row.fiscal_year}Q{row.quarter}":
-            raise ValueError("Pro forma accounts cannot enter a filing history")
+        require_filing(row)
         if row.known_at <= cutoff:
             visible.append(row)
     return validated(visible)

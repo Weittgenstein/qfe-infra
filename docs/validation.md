@@ -6,6 +6,82 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## Integrated economic research
+
+**Development checkout after 0.2.0, December 20, 2026 (local time).**
+The [fourth cycle](roadmap.md#integrated-economic-research--investment-decision-systems)
+covers Phases 34–42, CE18–21 and LLM20–22. Reproduce the code with these
+Git tree IDs. They are independent of subsequent commit sign-offs.
+
+| Directory | Tree |
+| --- | --- |
+| `src/` | `14d29652d7ecc2b93c57b4f274c0074af7e0094b` |
+| `tests/` | `7b45fe12c16c307b606b3f9cecedb88281c2fc3d` |
+| `examples/` | `13f33f178d43f2982302c9499af23316869c3a30` |
+
+**Environment.** Linux, Python 3.12.3, pytest 9.1.1, NumPy 2.5.3,
+pandas 3.0.6, SciPy 1.18.1, scikit-learn 1.10.0, statsmodels 0.14.6,
+Julia 1.13.0, JSON.jl 1.12.2, MCP 2.3.0 and llama-cpp-python 0.3.38.
+Set `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` for regression.
+
+**Regression.** All **2,792 tests passed in 630.37 seconds with zero
+skips**, including 17 PostgreSQL tests. The temporary clusters stopped
+after each run.
+The [database tests](datasets.md#tests-and-current-limitations) used
+disposable PostgreSQL 16.16 clusters listening on private Unix sockets
+with TCP disabled. The final run used `.venv/bin/python -m pytest -q`
+with dedicated temporary and pytest cache directories.
+
+An earlier pass of 2,785 tests preceded seven additional checks for risk
+and report integrity. During documentation work, the next run passed 2,791
+tests and failed one. A second Python example on the evidence page broke
+the existing script extraction test. The new sensitivity study now runs
+as a Bash command. The original reconstruction script, expected scores
+and test assertions were unchanged. These test counts overlap.
+
+**Local workflow checks.** The [core selection](../.github/workflows/core.yml)
+passed all 490 tests and its zero-skip guard with a separate Python 3.12
+environment, NumPy 2.5.5 and pandas 3.1.2. The run emitted 131 warnings
+including pandas deprecation notices in statsmodels. The two MCP SDK
+modes require local socket-pair writes for the asynchronous event loop.
+An earlier restricted run skipped those checks. Both passed with local
+socket access. Native client coverage remains [partial](roadmap.md#llm2--outstanding-native-client-verification).
+
+**Packaging.** The five offline release test files in
+[distribution verification](../.github/workflows/verify.yml) passed 176
+tests on each of Python 3.11.18, 3.12.3 and 3.13.15. A local build from
+Git passed `tools/check_release.py`, SHA-256 checks and strict Twine checks.
+We installed the same wheel by file path in three separate environments
+outside the repository. Each passed `pip check` and
+[`tools/smoke_release.py`](../tools/smoke_release.py). Both import names
+and the command line reproduced USD 100,798.70 on the demo account.
+All three environments reproduced the 16-quarter workflow with 107 fills
+and USD 96,401.46. The older [policy example](../examples/policy_to_portfolio/README.md)
+also reconciled all six accounts on Python 3.12.
+These are local development builds. The published package and tag remain
+at [0.2.0](#public-release-020).
+
+| Scope | Evidence | Interpretation |
+| --- | --- | --- |
+| [Dated inputs](integration.md) | Delayed corrections and parameter changes left earlier information intact. Both filing paths rejected projected accounts. An empty prediction panel preserved existing holdings. | Replay on dates without predictions can differ from the previous version. A cooperating analyst receives only the public prefix. The host must restrict access to private files separately. |
+| [Structural models](reference_models.md) | Aiyagari capital cleared within 6.64e−8 goods against 1e−6. The 2022 SCF calibration used 4,595 households. The largest household response derivative error against nonlinear paths was 2.15e−9 against 1e−6. | The survey supplies the shape of income by age. Preferences and monetary transmission remain model assumptions. |
+| [GDP forecasts](reference_models.md#gdp-posterior-and-filtered-state) | Sixteen first releases fixed a posterior at 2018-07-28T04:00Z. Restoring the posterior reproduced 25 subsequent forecasts per prior within 4.45e−16 percentage points of the annualized growth rate against 1e−10. | This is a provider-time replay. Local availability at those dates is unknown. |
+| [Demand and firm policy](transmission.md) | A Python forward calculation and Julia backward induction agreed to 1.4e−15 currency units against 1e−10. The maximum gain from a unilateral deviation was zero across 32 subgames. | The conditional pricing examples assume a specified kernel, tax treatment and financing rule. |
+| [Control and execution](integrated_investment.md) | The finite study compared seven policies on 64 paths. An exhaustive two-step comparison covered 7,776 assignments. Separate two-venue checks reconciled fees and fills through partial execution. | The control benchmark uses a known finite law. The execution benchmark uses simulated books. |
+| [Standalone study](research_evidence.md#monetary-policy-and-market-execution) | On all three Python versions the generator was removed before replay. Equivalent JSON and CSV archives produced identical reports within each environment. Stock and dynamic accounts reconstructed to the cent at USD 144,521.62 and USD 139,658.58. | The 36 quarters, three homebuilders, market and alternative subscription provider are synthetic. The two formats describe the same history. |
+| [Independent review](integrated_agents.md) | The script passed all six cases per arm. Both local models recorded zero approvals in every model-driven arm. On the separate flagship decision, the script bought 355 shares with USD 7.10 in fees. The two models received no approval and left the main report unchanged. | The single-security exercise used its own paper account and explicit grants. The directed arm used fixed instructions. No live orders or remote model calls were involved. |
+
+The [standalone verifier](../examples/monetary_policy_to_execution/verify.py)
+uses only the Python standard library. It independently recalculates
+first-disclosure errors, equally weighted return moments, scores, hedge
+budgets, expiry wealth and the account ledger. The first implementation
+used different divisors for variance and covariance. Using the same
+scenario probabilities left all eleven comparison summaries unchanged.
+The [flagship checks](../tests/test_flagship.py) cover altered evidence,
+missing filings, provider replacement and rejected grants. Synthetic
+performance and the two historical input checks provide no evidence of
+historical trading profitability.
+
 ## Issuer research
 
 **Development checkout after 0.2.0, December 20, 2026 (local time).**

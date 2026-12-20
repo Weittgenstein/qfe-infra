@@ -154,6 +154,92 @@ def _reported_tokens(reply) -> int | None:
     return used if type(used) is int and used >= 0 else None
 
 
+def _choose_menu(store, state, model, prompt, letters):
+    """Journal one bounded choice. Resume a confirmed receipt without incurring another call."""
+    s = state["summary"]
+    limits = s["budget"]
+    if (any(s[key] >= limits[key] for key in ("steps", "calls", "attempts", "tokens"))
+            or len(prompt.encode()) > limits["context_bytes"]):
+        return "budget_exhausted"
+    s["calls"] += 1
+    s["attempts"] += 1
+    state["phase"] = "inference"
+    store.save(state, "intent", prompt=prompt, letters=letters)
+    try:
+        reply = model.choose(prompt, letters.copy(), limits["tokens"] - s["tokens"])
+    except _InsufficientContext:
+        return "budget_exhausted"
+    except Exception:
+        s["usage_unknown"] = True
+        return "model_error"
+    count = _reported_tokens(reply)
+    if count is None:
+        s["usage_unknown"] = True
+        return "invalid_usage"
+    s["tokens"] += count
+    if s["tokens"] > limits["tokens"]:
+        return "budget_exhausted"
+    try:
+        choice = Decision.model_validate(reply)
+    except ValueError:
+        return "invalid_decision"
+    if choice.action not in letters.values() or choice.tokens != count:
+        return "denied"
+    state.update(phase="confirmed", pending=choice.action)
+    store.save(state, "receipt", action=choice.action, tokens=count)
+    return None
+
+
+def _run_menu(store, state, model, *, count, max_steps, question, grade, fingerprint):
+    """Resolve an exclusive, read-only research mission against frozen evidence."""
+    s = state["summary"]
+    if s["status"] != "running":
+        store.export(s)
+        return s
+    target = s["steps"] + max_steps
+    while True:
+        reason, s["seconds"] = budget_status(state, store.cancelled(), time())
+        if state["phase"] == "inference":
+            s["usage_unknown"] = True
+            reason = reason or "interrupted_inference"
+        if reason:
+            break
+        if fingerprint() != s["evidence_sha256"]:
+            reason = "evidence_changed"
+            break
+        if s["steps"] == count:
+            try:
+                proposal, s["errors"] = grade(s["actions"])
+            except (ValueError, ArithmeticError, TypeError):
+                reason = "invalid_evidence"
+                break
+            reason, s["seconds"] = budget_status(state, store.cancelled(), time())
+            if reason is None:
+                if s["errors"]:
+                    reason = "rejected"
+                else:
+                    reason = "completed"
+                    state["approved"] = proposal
+            break
+        if s["steps"] == target:
+            return s
+        if state["phase"] == "ready":
+            reason = _choose_menu(store, state, model, *question(s["actions"]))
+            if reason:
+                break
+            continue
+        if state["phase"] != "confirmed":
+            raise ValueError("Unknown menu checkpoint")
+        s["actions"].append(state.pop("pending"))
+        s["steps"] += 1
+        state["phase"] = "ready"
+        store.save(state, "applied", action=s["actions"][-1])
+    s["status"] = reason
+    store.save(state, "terminal", status=reason)
+    store.export(s)
+    return s
+
+
 def _checked_decision(model, view, summary, budget):
     """Account for reported usage even if the rest of a model reply is unusable."""
     try:
