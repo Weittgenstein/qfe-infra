@@ -31,3 +31,32 @@ up to its cutoff. Raw data, future outcomes, the simulator and its seed stay
 with the host. The [contract tests](../tests/test_integration_contracts.py)
 include a delayed filing and a parameter update at the same close. They also
 check that projected statements cannot enter the legacy panel or database.
+
+## Operating forecasts
+
+[Phase 36](../src/quant_engine/corporate/operations.py) starts from a reported
+balance sheet and an operating ledger in units and whole USD. A `Plan` describes
+one fiscal quarter. Keep gross orders and cancellations separate. Subtract
+deliveries from both orders on hand and available output. Revenue is recognized
+on delivery. Pool opening inventory and current production at average cost
+and round cost of sales to the nearest dollar, half up. Period overhead and
+adjustment costs are expensed. The opening equipment balance limits depreciation.
+
+Collect all old receivables and pay old suppliers. Ending trade credit comes
+from current sales and production. Interest applies to opening principal.
+Repay the short maturity, draw within the new credit limit and reclassify
+the amount due next quarter. Tax positive profit, round tax and interest
+to whole dollars using ties to even and assume no loss carryforward. Reject a
+cash deficit rather than introduce an unreported loan. Recompute taxes without
+interest for FCFF. FCFE includes net borrowing and precedes dividends.
+
+Use `revise(info, opening, plan, target=..., method=...)` at each new information
+event. The analyst constructs the plan from visible inputs and declared
+assumptions. The result retains both the plan and the opening ledger. Its
+projected account can seed another scenario period through `advance`. Only
+observed openings can start a new forecast. `score` compares every vintage
+with the first accessible quarterly operating cash flow. Report missing,
+pending and scored observations separately. The [two-period example](../tests/test_integrated_operations.py)
+checks direct cash receipts against the indirect method and includes an
+amended disclosure. The example assumes one homogeneous inventory pool and
+delivery accounting. A researcher must supply any other recognition rule.

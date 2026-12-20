@@ -48,7 +48,7 @@ apply to the official example as well as private projects.
 | [34A–C](integration.md) | Economic quantities, dated research inputs and isolated providers | Reject incompatible quantities. Delay a revision and a parameter update past the close. Reproduce earlier inputs without the generator. |
 | 35A–C | Local model catalog, lifecycle and portable snapshots | Restore a solution, reject stale inputs and reproduce a filtered forecast without fitting again. |
 | CE18 | Household and macro reference models | Check HANK and Aiyagari benchmarks and a dated RBC posterior. Identify which moments are measured. |
-| 36A–C | Operations, financing and forecast revisions | Reconcile quantities, debt, taxes, working capital and cash across statements. Score each forecast vintage on the first release. |
+| [36A–C](integration.md#operating-forecasts) | Operations, financing and forecast revisions | Reconcile quantities, debt, taxes, working capital and cash across statements. Score each forecast vintage on the first release. |
 | CE19 | Household demand | Check heterogeneous substitution, credit eligibility and aggregation against a simpler limit. |
 | 37A–C | Implied expectations and return distributions | Reprice conditional solutions. Compare forecasts on common mature labels and separate valuation from returns. |
 | [38](integrated_investment.md) | Investment intent and account state | Distinguish abstention from liquidation. Reconcile partial fills and the next decision. |
