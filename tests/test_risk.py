@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.risk import estimate_risk
-from quant_engine.universe import MarketPanel
+from qfe_infra.risk import estimate_risk
+from qfe_infra.universe import MarketPanel
 
 
 def panel_for(make_config, prices):
@@ -44,7 +44,7 @@ def diagonal():
 
 
 def test_euler_and_active_risk():
-    from quant_engine.risk import attribute
+    from qfe_infra.risk import attribute
     cov = diagonal()
     w = pd.Series([.3, .6], index=cov.index)
     b = pd.Series([0., 1.], index=cov.index)
@@ -61,7 +61,7 @@ def test_euler_and_active_risk():
 
 
 def test_reject_misalignment_and_indefinite_risk():
-    from quant_engine.risk import attribute
+    from qfe_infra.risk import attribute
     cov = diagonal()
     w = pd.Series([.4, .6], index=cov.index)
     with pytest.raises(ValueError, match="aligned"):

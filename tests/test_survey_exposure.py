@@ -10,7 +10,7 @@ import pytest
 
 from examples.public_surveys import SCF, PINS
 from examples.survey_exposure import main
-from quant_engine.economics.survey_exposure import survey_exposure
+from qfe_infra.economics.survey_exposure import survey_exposure
 
 
 def frame():

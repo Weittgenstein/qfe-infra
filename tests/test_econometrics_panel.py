@@ -4,8 +4,8 @@ import pytest
 
 pytest.importorskip("linearmodels")
 
-from quant_engine.econometrics import factor_regression, ols, panel_regression
-from quant_engine.ml import Dataset
+from qfe_infra.econometrics import factor_regression, ols, panel_regression
+from qfe_infra.ml import Dataset
 
 
 def panel():

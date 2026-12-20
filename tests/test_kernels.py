@@ -10,9 +10,9 @@ import pytest
 
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
-from quant_engine.asset_pricing.kernels import compare_kernels
-from quant_engine.economics.julia_bridge import DEPOT
-from quant_engine.economics import pricing_study
+from qfe_infra.asset_pricing.kernels import compare_kernels
+from qfe_infra.economics.julia_bridge import DEPOT
+from qfe_infra.economics import pricing_study
 
 
 def inputs():
@@ -54,9 +54,9 @@ def test_bad_kernel(case):
 
 
 def test_historical_clock_and_embargo(monkeypatch):
-    from quant_engine.economics import study
-    from quant_engine.datasets.macro import Observation
-    from quant_engine.datasets.calendar import expected_sessions
+    from qfe_infra.economics import study
+    from qfe_infra.datasets.macro import Observation
+    from qfe_infra.datasets.calendar import expected_sessions
     days = sorted(expected_sessions("XNAS", pd.Timestamp("2022-03-31").date(), pd.Timestamp("2024-12-31").date()))
     dates = pd.DatetimeIndex(days, tz="UTC")
     daily = pd.DataFrame(np.random.default_rng(772).normal(.0002, .01, (len(days), 3)), index=dates,

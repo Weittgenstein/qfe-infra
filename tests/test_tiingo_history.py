@@ -7,8 +7,8 @@ import pyarrow.parquet as pq
 import pytest
 
 from examples import tiingo_history as history
-from quant_engine.datasets.export import export_snapshot
-from quant_engine.datasets.tiingo_pipeline import ingest_tiingo
+from qfe_infra.datasets.export import export_snapshot
+from qfe_infra.datasets.tiingo_pipeline import ingest_tiingo
 
 
 class Store:

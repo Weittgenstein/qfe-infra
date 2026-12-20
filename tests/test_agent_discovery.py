@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from quant_engine import agent_discovery as ad, isolated
-from quant_engine.experiments.archive import digest
-from quant_engine.qah import Decision
+from qfe_infra import agent_discovery as ad, isolated
+from qfe_infra.experiments.archive import digest
+from qfe_infra.qah import Decision
 
 
 def test_grant_and_preregistered_scope(tmp_path):

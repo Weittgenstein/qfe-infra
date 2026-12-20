@@ -172,7 +172,7 @@ For the checkout examples below, use `.[tools,mcp,research,ml,risk]`. Check
 | Question | Command | Guide |
 | --- | --- | --- |
 | Can a tool resume the same six trials and deny holdout access? | `python examples/lab_tools.py` | [Offline benchmark](llm_agents.md#首个验收任务) |
-| Can the Quant Agent Harness run a mission independently? | `python examples/agent_mission.py` | [Script and model verification](llm_agents.md#llm3) |
+| Can the QFE Agent Harness run a mission independently? | `python examples/agent_mission.py` | [Script and model verification](llm_agents.md#llm3) |
 | Does an independent reviewer catch unsupported research claims? | `python examples/review_missions.py` | [Paired review](llm_agents.md#llm9) |
 | Can a later mission cite an earlier result without seeing future corrections? | `python examples/evidence_memory.py` | [Dated evidence and counterevidence](evidence_memory.md) |
 | Can two papers lead to a falsifiable study before seeing outcomes? | `python examples/literature.py` | [Evidence and preregistration](literature.md) |

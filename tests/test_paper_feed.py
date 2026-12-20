@@ -7,8 +7,8 @@ import pytest
 
 pytest.importorskip("pydantic")
 
-from quant_engine.paper.contract import Frame
-from quant_engine.paper.feed import (
+from qfe_infra.paper.contract import Frame
+from qfe_infra.paper.feed import (
     MAX_LINE_BYTES, Delivery, admit, freshness, historical_stream, read_stream,
     synthetic_stream, utc_now,
 )
@@ -42,7 +42,7 @@ def test_synthetic_replay_recovers_contiguous_prefix(tmp_path):
 
 
 def test_synthetic_only_reads_close_after_open(monkeypatch):
-    from quant_engine.accounts import sleeves
+    from qfe_infra.accounts import sleeves
 
     class Pending:
         day = date(2026, 4, 1)

@@ -2,7 +2,7 @@ from math import exp
 
 import pytest
 
-from quant_engine.control import Preferences
+from qfe_infra.control import Preferences
 
 
 @pytest.mark.parametrize("gamma", [.5, 2., 3.])

@@ -1,6 +1,6 @@
 # Phase 20B · 订单时序与账户
 
-[simulate](../src/quant_engine/microstructure/venue.py) 在单一证券、单一场所的合成连续竞价中
+[simulate](../src/qfe_infra/microstructure/venue.py) 在单一证券、单一场所的合成连续竞价中
 处理限价单和整笔撤单。交易所和每个交易者各自重建一份 [L3 簿](book_replay.md)。
 原日线回测及其成交模型保持独立。这里的账户初始现金和库存均为零，允许借款及卖空，
 不检查保证金。以整数 tick 计价，每手乘数为 1，买卖双方各付固定每手费用。

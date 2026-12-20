@@ -3,7 +3,7 @@ from math import exp, log
 import numpy as np
 import pytest
 
-from quant_engine.learning import making as mm
+from qfe_infra.learning import making as mm
 
 
 def test_quote_reservation_center_and_capped_inventory():

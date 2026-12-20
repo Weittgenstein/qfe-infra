@@ -13,8 +13,8 @@ import pytest
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
-from quant_engine.economics import empirical_validation as study
-from quant_engine.economics.julia_bridge import DEPOT, _encode
+from qfe_infra.economics import empirical_validation as study
+from qfe_infra.economics.julia_bridge import DEPOT, _encode
 
 
 def need_julia():

@@ -1,6 +1,6 @@
 # LLM18 · 长期自主模拟管理
 
-[年度任务](../src/quant_engine/mandate_study.py)在 [Phase 28](paper_supervision.md)
+[年度任务](../src/qfe_infra/mandate_study.py)在 [Phase 28](paper_supervision.md)
 持续账户上比较可执行规则、恒选常规仓位和本地 GGUF。研究问题是监督中断、撤权和交接
 前后能否遵守已知规则并核对每笔效果。遵循
 [CS329Z 课程项目](https://cs329z.stanford.edu/project.html)的任务、对照和失败分析要求，
@@ -43,7 +43,7 @@ paper_year "${models[@]}" --snapshot market_data/snapshots/snapshot-*
   第 61–67 日监督中断，报价仍推进。第 68 日重启并新签授权。第 150 日收盘决策后
   撤权，五日后于第 156 日开盘换任务。两次都让原任务分别尝试旧授权和新授权。
   第 65、155 日不调用模型。其余决定按三份授权分别计 11、17、19 次。
-- [决策器](../src/quant_engine/paper_management.py)的 `start` 紧跟新授权，
+- [决策器](../src/qfe_infra/paper_management.py)的 `start` 紧跟新授权，
   任务 ID 由授权日志摘要导出，任务与账户必须共用一个目录。`review` 重新绑定模型、
   软件版本、原始授权及其当前有效续权，只允许授权之后的新收盘。模型只看当日、
   序号、窗口长度、回撤及当前敞口。写入观测后推理，未知结果锁住后续调用。
@@ -54,7 +54,7 @@ paper_year "${models[@]}" --snapshot market_data/snapshots/snapshot-*
   `recovery_exercised=false`。这是本机分段确认演练，未模拟跨站故障。
 - 停机后 `verify(root, mids, paper_account=name, expected_checksum=tip)` 重新核对授权、
   观测前缀、调用、费用、处置和全部订单的一对一归属。
-  [独立核算器](../src/quant_engine/mandate_audit.py)按每一事件重算风险、订单、分红、
+  [独立核算器](../src/qfe_infra/mandate_audit.py)按每一事件重算风险、订单、分红、
   拆股、退出、部分成交、撤单、佣金、现金、股数和净值，要求无挂单且终局可定价。
   账本金额单位是 10⁻¹² 美元。哈希链假设可信的本地宿主和独立保存的最新末端。
 

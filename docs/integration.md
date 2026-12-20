@@ -1,7 +1,7 @@
 # From dated observations to investment decisions
 
 A researcher must be able to explain why two numbers can enter the same
-equation and when the result became available. The [economic contracts](../src/quant_engine/integration.py)
+equation and when the result became available. The [economic contracts](../src/qfe_infra/integration.py)
 let an adapter declare units, frequency, stock or flow, population, price
 basis and measure. For example, an annual mortgage rate in decimals and an
 innovation in a model-period log rate require different declarations.
@@ -34,7 +34,7 @@ check that projected statements cannot enter the legacy panel or database.
 
 ## Operating forecasts
 
-[Phase 36](../src/quant_engine/corporate/operations.py) starts from a reported
+[Phase 36](../src/qfe_infra/corporate/operations.py) starts from a reported
 balance sheet and an operating ledger in units and whole USD. A `Plan` describes
 one fiscal quarter. Keep gross orders and cancellations separate. Subtract
 deliveries from both orders on hand and available output. Revenue is recognized
@@ -63,7 +63,7 @@ delivery accounting. A researcher must supply any other recognition rule.
 
 ## Market expectations and physical forecasts
 
-[Phase 37](../src/quant_engine/corporate/expectations.py) reports a set of conditional
+[Phase 37](../src/qfe_infra/corporate/expectations.py) reports a set of conditional
 margins. Given enterprise value, base annual sales S, tax t, growth g,
 incremental return R and annual WACC w, year j contributes
 `margin × S × (1-t) × (1+g)^j × (1-g/R)` through year N. The investment in N

@@ -8,6 +8,7 @@ from mcp.server.stdio import stdio_server
 import mcp_types as types
 
 from . import LabTools, VERSION, synthetic_tools
+from ._names import for_entry_point
 
 
 def server(tools: LabTools) -> Server:
@@ -41,7 +42,7 @@ def server(tools: LabTools) -> Server:
             structured_content=receipt.model_dump(mode="json"), is_error=receipt.status == "error",
         )
 
-    return Server("quant_lab", version=VERSION, on_list_tools=list_tools, on_call_tool=call_tool,
+    return Server(for_entry_point(__spec__).lab, version=VERSION, on_list_tools=list_tools, on_call_tool=call_tool,
                   instructions="Synthetic research only. Check complete, failed and replay_matched separately.")
 
 

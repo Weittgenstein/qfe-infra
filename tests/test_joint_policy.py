@@ -13,8 +13,8 @@ from scipy.optimize import brentq
 
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
-from quant_engine.economics.julia_bridge import DEPOT
-from quant_engine.joint import policy
+from qfe_infra.economics.julia_bridge import DEPOT
+from qfe_infra.joint import policy
 
 
 @pytest.fixture(scope="module")

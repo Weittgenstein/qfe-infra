@@ -5,10 +5,10 @@ from random import Random
 
 import pytest
 
-from quant_engine.paper.broker import PaperBroker
-from quant_engine.paper.contract import Conflict, Frame, Order
-from quant_engine.paper.market import CENT, USD, Action, Tick
-from quant_engine.paper.settlement import Balance, Notice, Ticket, commission, settle
+from qfe_infra.paper.broker import PaperBroker
+from qfe_infra.paper.contract import Conflict, Frame, Order
+from qfe_infra.paper.market import CENT, USD, Action, Tick
+from qfe_infra.paper.settlement import Balance, Notice, Ticket, commission, settle
 
 
 def tick(day=1, *, kind="open", **data):

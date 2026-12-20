@@ -97,7 +97,7 @@ def test_gap_recovery_and_timestamp_ties_have_distinct_contracts(make_config, re
         Message(10, 26, 31, "snapshot", entries=(Entry("bid", 100, 1),)),
     ]
     headers = pack(m.tick for m in tape)
-    states = NativeScanner(library.with_name("libquant_ticks.so")).scan(headers) if native else scan(headers)
+    states = NativeScanner(library.with_name("libqfe_ticks.so")).scan(headers) if native else scan(headers)
     book = list(replay(tape, "L2"))
     assert states.tolist() == [v.status for v in book] == [
         Status.SNAPSHOT, Status.GAP, Status.STALE, Status.WAIT, Status.SNAPSHOT]

@@ -1,10 +1,10 @@
 import pandas as pd
 import pytest
 
-from quant_engine import Backtest
-from quant_engine.comparison import reconcile
-from quant_engine.strategies import PeriodicTargetStrategy
-from quant_engine.universe import MarketPanel
+from qfe_infra import Backtest
+from qfe_infra.comparison import reconcile
+from qfe_infra.strategies import PeriodicTargetStrategy
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture

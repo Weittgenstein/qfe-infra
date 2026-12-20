@@ -9,8 +9,9 @@ from urllib.error import HTTPError, URLError
 
 import pytest
 
-from quant_engine.datasets.providers.tiingo import TiingoClient, TiingoError, normalize, trading_date
-from quant_engine.datasets.tiingo_pipeline import ingest_tiingo
+from qfe_infra import __version__
+from qfe_infra.datasets.providers.tiingo import TiingoClient, TiingoError, normalize, trading_date
+from qfe_infra.datasets.tiingo_pipeline import ingest_tiingo
 
 START, END = date(2024, 1, 2), date(2024, 1, 3)
 TOKEN = "synthetic-secret-token-not-valid"
@@ -57,6 +58,7 @@ def test_header_auth_and_raw_decimal_parsing():
     assert client.fetch("DEMO", start=START, end=END) == raw
     request, timeout = opener.requests[0]
     assert request.get_header("Authorization") == "Token " + TOKEN
+    assert request.get_header("User-agent") == f"qfe-infra/{__version__}"
     assert TOKEN not in request.full_url and "startDate=2024-01-02" in request.full_url
     assert "resampleFreq=daily" in request.full_url and timeout == 20
     exchange, bars, actions = normalize(META, raw, ticker="DEMO", start=START, end=END)
@@ -86,12 +88,12 @@ def test_bounded_retry():
 
 
 def test_redirects_are_disabled():
-    from quant_engine.datasets.providers.tiingo import NoRedirect
+    from qfe_infra.datasets.providers.tiingo import NoRedirect
     assert NoRedirect().redirect_request(None, None, 302, "", {}, "https://evil.invalid") is None
 
 
 def test_response_size_and_token_echo(monkeypatch):
-    import quant_engine.datasets.providers.tiingo as module
+    import qfe_infra.datasets.providers.tiingo as module
     monkeypatch.setattr(module, "MAX_BYTES", 10)
     with pytest.raises(TiingoError, match="size"):
         TiingoClient(TOKEN, _opener=Opener([b"x" * 11])).fetch("DEMO")

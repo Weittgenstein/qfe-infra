@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from quant_engine.datasets.providers.sec import fiscal_year, shares
-from quant_engine.datasets.providers.public import archive, read_archive
+from qfe_infra.datasets.providers.sec import fiscal_year, shares
+from qfe_infra.datasets.providers.public import archive, read_archive
 
 START = date(2023, 1, 1)
 ENDS = [date(2023, m, d) for m, d in [(3, 31), (6, 30), (9, 30), (12, 31)]]
@@ -51,7 +51,7 @@ def test_no_secret_on_network_error(tmp_path, monkeypatch):
     monkeypatch.setenv("SEC_USER_AGENT", "example test@invalid")
     def fail(*args):
         raise OSError("test@invalid")
-    monkeypatch.setattr("quant_engine.datasets.providers.public.build_opener", fail)
+    monkeypatch.setattr("qfe_infra.datasets.providers.public.build_opener", fail)
     with pytest.raises(RuntimeError) as exc:
         archive(tmp_path, "sec", {"cik": "1"})
     assert "test@" not in str(exc.value) and not list(tmp_path.iterdir())

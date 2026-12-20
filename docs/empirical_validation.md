@@ -19,7 +19,7 @@
 .venv/bin/python -m pytest -q tests/test_empirical_validation.py
 ```
 
-[Python 入口](../src/quant_engine/economics/empirical_validation.py)
+[Python 入口](../src/qfe_infra/economics/empirical_validation.py)
 为 `empirical_validation_study(rows, source, as_of=...)`。可用
 `synthetic_archive()` 或 `archived_gdp([path], cutoff, growth_only=True)` 得到输入。
 CLI 打印报告路径，默认在 `outputs/empirical_validation` 下新建目录，

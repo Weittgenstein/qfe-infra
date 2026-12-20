@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.datasets.macro import Observation
-from quant_engine.economics import filter_factor, replay_nowcast
+from qfe_infra.datasets.macro import Observation
+from qfe_infra.economics import filter_factor, replay_nowcast
 
 
 def test_factor_matches_gaussian_conditioning_with_gaps():

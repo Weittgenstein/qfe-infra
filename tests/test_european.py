@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from quant_engine.derivatives import EuropeanOption, black_scholes, monte_carlo
-from quant_engine.stochastic import GBM
+from qfe_infra.derivatives import EuropeanOption, black_scholes, monte_carlo
+from qfe_infra.stochastic import GBM
 
 
 Q = GBM(spot=100, volatility=.2, measure="Q", drift=.05)

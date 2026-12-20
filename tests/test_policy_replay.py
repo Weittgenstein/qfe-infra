@@ -4,10 +4,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.comparison.audit import reconcile
-from quant_engine.control import (Control, Market, Preferences, attribute_policy, merton,
+from qfe_infra.comparison.audit import reconcile
+from qfe_infra.control import (Control, Market, Preferences, attribute_policy, merton,
                                   replay_policy)
-from quant_engine.universe import MarketPanel
+from qfe_infra.universe import MarketPanel
 
 
 MARKET = Market(log(1.01), [.05], [[.04]])
@@ -146,8 +146,8 @@ def test_signal_alignment_audited(make_config, column):
 
 
 def test_zero_flow_replay_preserves_existing_account(make_config):
-    from quant_engine import Backtest
-    from quant_engine.strategy import Strategy
+    from qfe_infra import Backtest
+    from qfe_infra.strategy import Strategy
 
     class Fixed(Strategy):
         def calculate_signals(self, event):

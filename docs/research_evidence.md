@@ -289,7 +289,7 @@ structural model being evaluated.
    into a [consumption tree](equilibrium.md). This mapping is assumed. It
    leaves out parameter uncertainty.
 2. Generate 400 model quarters. Use the first 240 to fit the empirical discount
-   factor and [normalize both kernels](../src/quant_engine/asset_pricing/kernels.py)
+   factor and [normalize both kernels](../src/qfe_infra/asset_pricing/kernels.py)
    to a training mean of one. On the remaining 160 measure the absolute mean
    of each kernel times the held-out interaction claim's excess return. This
    Euler error scores pricing after realizations are known.

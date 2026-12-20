@@ -90,9 +90,9 @@ print(result.metrics["final_equity"])
 ```
 
 Next, [write a strategy](docs/extensions.md) or [use your own data](docs/configuration.md#use-your-own-data).
-Keep private inputs and fitted models in your own project. QFE Infra was formerly called
-Quant Research Lab. See the [migration guide](docs/publishing.md#project-identity)
-for the `qfe-infra` distribution and compatible `quant_engine` entry points.
+Keep private inputs and fitted models in your own project. The
+[migration guide](docs/publishing.md#project-identity) covers earlier imports,
+saved objects and client workspaces.
 
 ## Research examples
 
@@ -270,11 +270,12 @@ and examine which quotes were visible when the order was sent.
 - **Bring a client.** Use Codex or Antigravity CLI (`agy`) with the permissions
   you grant. [Generated workspaces](docs/llm_agents.md#外部客户端) include a
   shared skill and expose a synthetic experiment through the CLI and MCP.
+  This checkout uses [`qfe-lab` and `qfe_lab`](docs/llm_agents.md#client-identifiers).
   Both profiles passed the MCP SDK checks. Codex App Server ran the tools
   without model inference. [Antigravity CLI](docs/validation.md#antigravity-cli)
   used a model to read one experiment through `lab_show` with the MCP
   server supplied explicitly at session start.
-- **Run a local mission.** The [Quant Agent Harness](docs/llm_agents.md#在自己的项目中试用)
+- **Run a local mission.** The [QFE Agent Harness](docs/llm_agents.md#在自己的项目中试用)
   handles task state, budgets, permissions, recovery and evidence. Start with
   a script or supply a compatible local GGUF model. The current worker has
   no built-in hosted model API or paid usage accounting.

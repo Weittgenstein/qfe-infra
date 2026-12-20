@@ -7,11 +7,11 @@ from uuid import uuid4
 
 import pytest
 
-from quant_engine import Backtest, BacktestConfig
-from quant_engine.datasets import DatabaseConfig, MarketStore, DailyBar
-from quant_engine.datasets.__main__ import demo_bars
-from quant_engine.datasets.export import export_snapshot
-from quant_engine.datasets.migrate import migrate
+from qfe_infra import Backtest, BacktestConfig
+from qfe_infra.datasets import DatabaseConfig, MarketStore, DailyBar
+from qfe_infra.datasets.__main__ import demo_bars
+from qfe_infra.datasets.export import export_snapshot
+from qfe_infra.datasets.migrate import migrate
 
 pytestmark = pytest.mark.postgres
 
@@ -42,8 +42,8 @@ def test_migrations_repeatable(database):
 def test_migrations_ignore_checkout_line_endings(database, monkeypatch):
     import importlib
     from types import SimpleNamespace
-    module = importlib.import_module("quant_engine.datasets.migrate")
-    originals = list(module.files("quant_engine.datasets").joinpath("migrations").iterdir())
+    module = importlib.import_module("qfe_infra.datasets.migrate")
+    originals = list(module.files("qfe_infra.datasets").joinpath("migrations").iterdir())
     resources = [
         SimpleNamespace(
             name=p.name,
@@ -175,7 +175,7 @@ def test_server_side_failure_rolls_back_all_rows_and_metadata(database):
 
 def test_tiingo_pipeline_to_database_and_backtest(database, tmp_path):
     import json
-    from quant_engine.datasets.tiingo_pipeline import ingest_tiingo
+    from qfe_infra.datasets.tiingo_pipeline import ingest_tiingo
     ticker = "T" + uuid4().hex[:12].upper()
     records = [
         dict(date=b.price_date.isoformat() + "T00:00:00.000Z",
@@ -212,14 +212,14 @@ def test_tiingo_pipeline_to_database_and_backtest(database, tmp_path):
 def test_validate_cli_and_snapshot(database, monkeypatch, capsys, tmp_path):
     import json
     import sys
-    from quant_engine.datasets.__main__ import main
+    from qfe_infra.datasets.__main__ import main
 
     ticker = "T" + uuid4().hex[:12].upper()
     store = MarketStore(database)
     store.ingest(vendor="TEST", exchange="XNAS", ticker=ticker,
                  bars=demo_bars(), source_label="calendar fixture")
     monkeypatch.setattr(DatabaseConfig, "from_env", lambda: database)
-    monkeypatch.setattr("quant_engine.datasets.__main__.getpass", lambda _: None)
+    monkeypatch.setattr("qfe_infra.datasets.__main__.getpass", lambda _: None)
     args = ["datasets", "validate", "--vendor", "TEST", "--exchange", "XNAS",
             "--start", "2024-01-02", "--end", "2024-01-12", "--tickers", ticker]
     monkeypatch.setattr(sys, "argv", args)
@@ -245,8 +245,8 @@ def test_validate_cli_and_snapshot(database, monkeypatch, capsys, tmp_path):
 def test_tiingo_actions_roundtrip_and_export_guard(database, tmp_path, monkeypatch, capsys):
     import json
     from decimal import Decimal
-    from quant_engine.datasets.__main__ import main
-    from quant_engine.datasets.tiingo_pipeline import ingest_tiingo
+    from qfe_infra.datasets.__main__ import main
+    from qfe_infra.datasets.tiingo_pipeline import ingest_tiingo
 
     ticker = "T" + uuid4().hex[:12].upper()
     store = MarketStore(database)
@@ -281,7 +281,7 @@ def test_tiingo_actions_roundtrip_and_export_guard(database, tmp_path, monkeypat
     export_snapshot(store, tmp_path / "clean", **{**scope, "end": first.price_date})
 
     monkeypatch.setattr(DatabaseConfig, "from_env", lambda: database)
-    monkeypatch.setattr("quant_engine.datasets.__main__.getpass", lambda _: None)
+    monkeypatch.setattr("qfe_infra.datasets.__main__.getpass", lambda _: None)
     args = ["datasets", "actions", "--vendor", "TIINGO", "--exchange", "XNAS",
             "--symbols", ticker, "--start", "2024-01-02", "--end", "2024-01-03"]
     monkeypatch.setattr("sys.argv", args)
@@ -338,8 +338,8 @@ def test_update_cli_dry_run_budget_and_resume(database, tmp_path, monkeypatch, c
     from io import BytesIO
     from urllib.parse import parse_qs, urlsplit
 
-    from quant_engine.datasets.__main__ import main
-    from quant_engine.datasets.providers import tiingo
+    from qfe_infra.datasets.__main__ import main
+    from qfe_infra.datasets.providers import tiingo
 
     first, second = ["T" + uuid4().hex[:12].upper() for _ in range(2)]
     bars = demo_bars()[:4]
@@ -366,7 +366,7 @@ def test_update_cli_dry_run_budget_and_resume(database, tmp_path, monkeypatch, c
     monkeypatch.setattr(tiingo, "build_opener", lambda *args: Opener())
     monkeypatch.setattr(DatabaseConfig, "from_env", lambda: database)
     monkeypatch.delenv("TIINGO_API_TOKEN", raising=False)
-    monkeypatch.setattr("quant_engine.datasets.__main__.getpass",
+    monkeypatch.setattr("qfe_infra.datasets.__main__.getpass",
                         lambda prompt: None if prompt.startswith("Database") else pytest.fail("token prompt"))
     args = ["datasets", "update-tiingo", "--exchange", "XNAS", "--symbols", first, second,
             "--start", "2024-01-02", "--end", "2024-01-05", "--archive-dir", str(tmp_path),
@@ -399,8 +399,8 @@ def test_update_cli_dry_run_budget_and_resume(database, tmp_path, monkeypatch, c
 
 
 def test_statement_history_idempotency_conflicts_and_cutoff(database):
-    from quant_engine.fundamentals import Statement
-    from quant_engine.fundamentals.store import StatementStore
+    from qfe_infra.fundamentals import Statement
+    from qfe_infra.fundamentals.store import StatementStore
 
     symbol = "F" + uuid4().hex[:8].upper()
     ingest(MarketStore(database), symbol)

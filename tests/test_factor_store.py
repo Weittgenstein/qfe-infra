@@ -3,8 +3,8 @@ import json
 import pandas as pd
 import pytest
 
-from quant_engine.factors import Factor, FactorEngine, FactorRegistry, FactorStore
-from quant_engine.universe import MarketPanel, UniverseChange
+from qfe_infra.factors import Factor, FactorEngine, FactorRegistry, FactorStore
+from qfe_infra.universe import MarketPanel, UniverseChange
 
 
 def engine_for(config, **kwargs):

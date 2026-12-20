@@ -8,7 +8,7 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python examples/asset_demand.py
 .venv/bin/python -m pytest -q tests/test_asset_demand.py
 ```
 
-[研究入口](../src/quant_engine/economics/asset_demand.py) 在
+[研究入口](../src/qfe_infra/economics/asset_demand.py) 在
 `outputs/asset-demand/<运行编号>` 保存 `summary.json` 和五张 CSV。
 `holdings` 保留三种识别设计的时点持仓与版本，`issuers` 给出企业校准和边际冲击，
 `market` 记录分情景资产价格和超额需求，`accounts` 核对基金预算、资金流与现金，
@@ -52,7 +52,7 @@ Pⱼ Sⱼ = Σᵢ Bᵢ wᵢⱼ
 
 ## 弱工具与错误排除限制
 
-[识别检查](../src/quant_engine/economics/_asset_iv.py)对每家基金的平衡面板
+[识别检查](../src/qfe_infra/economics/_asset_iv.py)对每家基金的平衡面板
 分别消去资产与日期均值，再加回总均值。记变换后的对数股数、对数价格和工具为
 y、x、z。独立点估计 η̂=−zᵀy/(zᵀx)。按资产和日期分别汇总
 zₙ(yₙ+η̂xₙ)/(zᵀx) 的组内和，再平方求和，两维相加减去交集。
@@ -90,7 +90,7 @@ F(η) = 896 (zᵀu)² / [(zᵀz)(uᵀu) − (zᵀu)²]
 
 ## 资金流与价格冲击
 
-[Julia 求解器](../src/quant_engine/economics/julia/asset_demand.jl)固定最后一期供给，
+[Julia 求解器](../src/qfe_infra/economics/julia/asset_demand.jl)固定最后一期供给，
 把已观察股票权重及现金权重作为分子起点。冲击后对股票权重乘以
 `[(P/P⁰)/(V/V⁰)]^(1−η)`，再与原现金权重共同归一。无需用到隐藏偏好冲击。
 令 x=log(P/P⁰)，超额供给按美元计，F=P⊙S−Σᵢ Bᵢwᵢ。其 Jacobian 为

@@ -4,10 +4,10 @@ import pytest
 
 pytest.importorskip("sklearn")
 
-from quant_engine.ml import FeatureSpec, build_dataset
-from quant_engine.ml.models import ModelSpec, evaluate, fit_model, select_model
-from quant_engine.factors import FactorEngine
-from quant_engine.universe import MarketPanel
+from qfe_infra.ml import FeatureSpec, build_dataset
+from qfe_infra.ml.models import ModelSpec, evaluate, fit_model, select_model
+from qfe_infra.factors import FactorEngine
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture
@@ -65,7 +65,7 @@ def test_nonlinear_reproducible_and_predicts_unlabeled(sample, kind):
 
 
 def forecast(sample, **kwargs):
-    from quant_engine.ml.rolling import walk_forward
+    from qfe_infra.ml.rolling import walk_forward
 
     engine, features, _ = sample
     days = engine.panel.sessions
@@ -101,7 +101,7 @@ def test_future_shock_does_not_change_earlier_predictions(sample, make_config):
 
 
 def test_forecast_archive_and_audit(sample, tmp_path):
-    from quant_engine.ml.archive import save_forecast
+    from qfe_infra.ml.archive import save_forecast
     from qfe_infra.ml.archive import audit_forecast, load_forecast
     from qfe_infra.ml.rolling import Forecast
 
@@ -128,9 +128,9 @@ def test_forecast_archive_and_audit(sample, tmp_path):
 
 def test_replay_audited_forecast_only(sample, tmp_path):
     from dataclasses import replace
-    from quant_engine import BacktestConfig
-    from quant_engine.ml.replay import replay_forecast
-    from quant_engine.universe import UniverseChange
+    from qfe_infra import BacktestConfig
+    from qfe_infra.ml.replay import replay_forecast
+    from qfe_infra.universe import UniverseChange
 
     engine = sample[0]
     run = forecast(sample)
@@ -149,9 +149,9 @@ def test_replay_audited_forecast_only(sample, tmp_path):
 
 def test_three_accounts_and_offline_export(sample, tmp_path):
     import re
-    from quant_engine import BacktestConfig
-    from quant_engine.ml.archive import load_forecast
-    from quant_engine.ml.comparison import compare_models, save_model_comparison
+    from qfe_infra import BacktestConfig
+    from qfe_infra.ml.archive import load_forecast
+    from qfe_infra.ml.comparison import compare_models, save_model_comparison
 
     engine = sample[0]
     run = forecast(sample)
@@ -175,8 +175,8 @@ def test_three_accounts_and_offline_export(sample, tmp_path):
 
 
 def test_no_oos_candidates_still_replays_cash(make_config):
-    from quant_engine.ml.replay import replay_forecast
-    from quant_engine.universe import UniverseChange
+    from qfe_infra.ml.replay import replay_forecast
+    from qfe_infra.universe import UniverseChange
     days = pd.date_range("2024-01-01", periods=60, tz="UTC")
     changes = [UniverseChange("A", days[0], days[0], member=True),
                UniverseChange("A", days[45], days[45], suspended=True)]
@@ -191,7 +191,7 @@ def test_no_oos_candidates_still_replays_cash(make_config):
 
 
 def test_reject_custom_future_factor(sample):
-    from quant_engine.factors import Factor
+    from qfe_infra.factors import Factor
     engine = sample[0]
     engine.registry.register(Factor("FUTURE", ("close",), 1, lambda x: x["close"].shift(-1)))
     with pytest.raises(ValueError, match="prefix audit"):
@@ -199,8 +199,8 @@ def test_reject_custom_future_factor(sample):
 
 
 def test_training_only_membership_change_invalidates_archive(make_config):
-    from quant_engine.ml.archive import audit_forecast
-    from quant_engine.universe import UniverseChange
+    from qfe_infra.ml.archive import audit_forecast
+    from qfe_infra.universe import UniverseChange
 
     config = make_config(opens=range(100, 160))
     def engine(start):

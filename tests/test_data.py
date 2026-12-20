@@ -4,7 +4,7 @@ from queue import Queue
 import pandas as pd
 import pytest
 
-from quant_engine.data import HistoricCSVDataHandler, HistoricCSVDataHandlerHFT
+from qfe_infra.data import HistoricCSVDataHandler, HistoricCSVDataHandlerHFT
 
 
 def test_first_bar_not_published_until_update_and_no_extra_market_at_eof(make_config):

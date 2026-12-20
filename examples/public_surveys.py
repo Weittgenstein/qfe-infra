@@ -14,6 +14,7 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 
+from qfe_infra import __version__
 from qfe_infra._reports import save_tables
 from qfe_infra.datasets.models import instant
 from qfe_infra.datasets.providers.tiingo import NoRedirect
@@ -39,7 +40,7 @@ def fetch_missing(root):
             raise ValueError(f"Incomplete archive for {path.name}")
         if path.exists():
             continue
-        agent = "QuantResearchLab/0.1 (public economic data research)"
+        agent = f"qfe-infra/{__version__} (public economic data research)"
         if url == SEC:
             agent = os.environ.get("SEC_USER_AGENT", "")
             if "@" not in agent:

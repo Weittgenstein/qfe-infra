@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.economics import crowding as game
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra.economics import crowding as game
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 def test_terminal_cost_only_and_single_step_feedback():

@@ -13,7 +13,7 @@ CE10 需求弹性或 CE12 家庭利率敞口。
 .venv/bin/python -m pytest -q tests/test_structural_inference.py
 ```
 
-[Python](../src/quant_engine/economics/structural_inference.py) 的
+[Python](../src/qfe_infra/economics/structural_inference.py) 的
 `structural_inference_study()` 返回报告和四张表。CLI 在 `outputs/structural_inference`
 下创建新目录，打印 `summary.json` 路径。可用 `--output-dir` 更改根目录。
 报告记录设计、版本、输入与代码摘要、最大误差和成本。`binding.csv` 保存候选参数对应的
@@ -37,7 +37,7 @@ CE10 需求弹性或 CE12 家庭利率敞口。
 T 为符号和的平方除以四，D 表示末笔是否同前三笔的多数方向一致。观测分布只取决于 b。
 若误分率也未知，(α,e)=(.3,0) 和 (.6,.25) 完全等价。e=.5 时，所有 α 的似然相同。
 
-[Julia](../src/quant_engine/economics/julia/structural_inference.jl) 穷举终值与方向路径，
+[Julia](../src/qfe_infra/economics/julia/structural_inference.jl) 穷举终值与方向路径，
 对每个 e 及 321 个候选 α（含 0 和 .8，步长 .0025）用逆分布法模拟 128 份样本。
 所有候选共用同一组均匀随机数，种子 13000。Python 用上表闭式概率独立复算模拟结果，
 在 e=0 时另与 CE11 第五笔交易前的状态概率对账。观测样本另用种子 13001 至 13005

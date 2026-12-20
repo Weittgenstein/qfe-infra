@@ -9,11 +9,11 @@ from uuid import UUID
 
 import pytest
 
-from quant_engine.paper import external
-from quant_engine.paper.contract import Conflict, Disconnected
-from quant_engine.paper.external import PaperCheck, Reply, confirm_paper
-from quant_engine.paper.market import units
-from quant_engine.paper.settlement import Ticket
+from qfe_infra.paper import external
+from qfe_infra.paper.contract import Conflict, Disconnected
+from qfe_infra.paper.external import PaperCheck, Reply, confirm_paper
+from qfe_infra.paper.market import units
+from qfe_infra.paper.settlement import Ticket
 
 
 NOW = datetime(2025, 1, 6, 15, tzinfo=timezone.utc)

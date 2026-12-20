@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import pytest
 
-from quant_engine.learning.mdp import (HORIZON, backward, check_policy, hidden_rollout, learn,
+from qfe_infra.learning.mdp import (HORIZON, backward, check_policy, hidden_rollout, learn,
                                        mdp_study, rule, sample, shocks)
 
 

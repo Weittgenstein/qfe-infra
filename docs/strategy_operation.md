@@ -9,7 +9,7 @@
 .venv/bin/python -m pytest -q tests/test_strategy_operation.py tests/test_operating_risk.py
 ```
 
-[operation_study(snapshot=None)](../src/quant_engine/accounts/strategy_operation.py) 返回摘要与
+[operation_study(snapshot=None)](../src/qfe_infra/accounts/strategy_operation.py) 返回摘要与
 六张表。每次 CLI 在 `outputs/strategy_operation/<id>/` 下保存参数、版本、输入摘要及首条
 路径全部八个账本的日记账。金额单位为美分。用 accounts 和 pairs 对照终值、费用、告警
 和动态减固定的配对差，用 daily、books 和 decisions 跟踪每日净账、子账和决策，
@@ -26,13 +26,13 @@
 
 - 以截至当日的 10–20 期标的简单收益率估计样本协方差，年化乘 252，
   向对角收缩 20%，加 1e−8 单位阵。在三个策略所选标的上取子矩阵，
-  相同证券共享风险，仅求解时再加 1e−8 脊项。调用[风险平价优化器](../src/quant_engine/risk/optimizer.py)，
+  相同证券共享风险，仅求解时再加 1e−8 脊项。调用[风险平价优化器](../src/qfe_infra/risk/optimizer.py)，
   权重和为一、各不超过 .45。用可行三角形的三个顶点检查目标函数方向导数，
   容差 2e−5，异常则拒绝。最大余数法转为整数基点。上限和取整均可能使风险份额偏离三等分。
 - 正常目标为 45%。前五个已结账交易日任一天触发任一告警时上限降到 25%。
   当日价格进入协方差，当日完整告警在下次决策生效。按年化波动率 15% 上限继续下调，
   向下取整基点和股数。取整后重新检查组合风险，超限拒绝。
-- [收盘监测](../src/quant_engine/accounts/operating_risk.py)按实际持股市值除以净账净值
+- [收盘监测](../src/qfe_infra/accounts/operating_risk.py)按实际持股市值除以净账净值
   构造策略乘证券的 W。用 W C Wᵀ 的行和除以组合波动率求各策略的波动贡献，
   与标的合并后的边际风险独立对照，保留负贡献。10 期前风险估计留空。
   当日净损失至少 3%、任一子账扣除资本划转后损失至少 5%、缺开盘、订单失败、

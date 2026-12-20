@@ -3,11 +3,11 @@ import json
 
 import pytest
 
-from quant_engine import mission_clock as clock
-from quant_engine import mission_store, qah, wake
-from quant_engine.paper import operations as op
-from quant_engine.paper.feed import synthetic_stream
-from quant_engine.portfolio_mission import Constant, resume_portfolio, start_portfolio
+from qfe_infra import mission_clock as clock
+from qfe_infra import mission_store, qah, wake
+from qfe_infra.paper import operations as op
+from qfe_infra.paper.feed import synthetic_stream
+from qfe_infra.portfolio_mission import Constant, resume_portfolio, start_portfolio
 
 
 @pytest.fixture
@@ -102,7 +102,7 @@ def test_simulation_exhaustion_before_resume_even_if_wall_clock_lags(tmp_path, t
 
 def test_expired_notification_cannot_revive_on_later_wall_correction(tmp_path, ticks, monkeypatch):
     from datetime import datetime, timedelta, timezone
-    from quant_engine.research_memory import CUTOFF
+    from qfe_infra.research_memory import CUTOFF
 
     now = datetime.now(timezone.utc)
     rule = wake.Subscription(source="s", topic="test", steps_per_wake=1, max_wakes=2, max_age_seconds=60)

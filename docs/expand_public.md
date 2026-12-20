@@ -21,7 +21,7 @@
 
 ## 宏观窗口
 
-`vintages.parquet` 保存 [Observation](../src/quant_engine/datasets/macro.py) 的全部字段。
+`vintages.parquet` 保存 [Observation](../src/qfe_infra/datasets/macro.py) 的全部字段。
 按提供方可得时间选取时，ALFRED 的日期在纽约次日零点生效。
 使用 `vintage(..., local=True)` 另要求本地已收到该数据。两个口径不能混用。
 历史实际金额和价格指数可能换基期，比较水平前须核对相应版本的计量口径。
@@ -49,7 +49,7 @@
 ## 财报范围与限制
 
 复用 AAPL，另取 MSFT、AMZN、JPM 和 XOM 的 [Company Facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)。
-只核验 FY2020–2024，用发行人财历和原有 [USD 映射](../src/quant_engine/datasets/providers/sec.py)。
+只核验 FY2020–2024，用发行人财历和原有 [USD 映射](../src/qfe_infra/datasets/providers/sec.py)。
 `statements.csv` 可用 `read_statements` 读取，`filings.json` 保存来源标签、累计数和
 用于拆分的先前申报。申报日按纽约当日结束估算，无法还原实际接收时刻。
 

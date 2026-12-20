@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from quant_engine import Backtest, BacktestConfig
-from quant_engine.datasets import DatabaseConfig, DailyBar
-from quant_engine.datasets.__main__ import demo_bars
-from quant_engine.datasets.export import export_snapshot
-from quant_engine.datasets.models import identifier, validate_bars
+from qfe_infra import Backtest, BacktestConfig
+from qfe_infra.datasets import DatabaseConfig, DailyBar
+from qfe_infra.datasets.__main__ import demo_bars
+from qfe_infra.datasets.export import export_snapshot
+from qfe_infra.datasets.models import identifier, validate_bars
 
 
 def test_config_uses_explicit_environment(monkeypatch):
@@ -78,7 +78,7 @@ def test_snapshot_roundtrip_and_no_overwrite(tmp_path):
 
 
 def test_cli_hides_driver_error(monkeypatch, capsys):
-    from quant_engine.datasets.__main__ import main
+    from qfe_infra.datasets.__main__ import main
     monkeypatch.setenv("QUANT_DB_PASSWORD", "test-secret")
     monkeypatch.setattr("sys.argv", ["datasets", "check"])
     def fail(self):

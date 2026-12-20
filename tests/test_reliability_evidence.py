@@ -3,10 +3,10 @@ import json
 
 import pytest
 
-from quant_engine.evidence_memory import EvidenceMemory, Grant, reliability_source
-from quant_engine.experiments import FactorTrial, Registry, reliability
-from quant_engine.experiments.reliability import ReliabilityPlan, declare, freeze
-from quant_engine.research.demo import demo
+from qfe_infra.evidence_memory import EvidenceMemory, Grant, reliability_source
+from qfe_infra.experiments import FactorTrial, Registry, reliability
+from qfe_infra.experiments.reliability import ReliabilityPlan, declare, freeze
+from qfe_infra.research.demo import demo
 
 
 def test_no_backdating_or_mismatched_citations(tmp_path, monkeypatch):

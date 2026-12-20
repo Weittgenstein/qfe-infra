@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from quant_engine import Backtest
-from quant_engine.strategies import PeriodicTargetStrategy
+from qfe_infra import Backtest
+from qfe_infra.strategies import PeriodicTargetStrategy
 
 
 DAYS = ["2024-12-27", "2024-12-30", "2024-12-31", "2025-01-02",

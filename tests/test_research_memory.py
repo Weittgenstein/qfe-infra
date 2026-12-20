@@ -6,8 +6,8 @@ import pytest
 from pydantic import ValidationError
 
 from examples.agent_memory import compare, fixture
-from quant_engine.qah import Budget, Observation, Scripted, run_mission
-from quant_engine.research_memory import CUTOFF, ContextLimit, Evidence, ResearchMemory
+from qfe_infra.qah import Budget, Observation, Scripted, run_mission
+from qfe_infra.research_memory import CUTOFF, ContextLimit, Evidence, ResearchMemory
 
 
 def test_context_ablation(tmp_path):

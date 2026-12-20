@@ -7,11 +7,11 @@ import sys
 from mcp import Client, StdioServerParameters
 import pytest
 
-from quant_engine.qah import Scripted, create_mission, mission_status
+from qfe_infra.qah import Scripted, create_mission, mission_status
 
 
-def args(root, *commands):
-    return ["-m", "quant_engine.missions", "--root", str(root), *commands]
+def args(root, *commands, package="qfe_infra"):
+    return ["-m", f"{package}.missions", "--root", str(root), *commands]
 
 
 def cli(root, *commands, code=0):
@@ -32,8 +32,9 @@ def test_disconnect_between_cli_commands(tmp_path):
     assert cli(tmp_path, "status", "../secret", code=1) == {"error": "mission_unavailable"}
 
 
-def client(root, mid, *flags):
-    return Client(StdioServerParameters(command=sys.executable, args=args(root, "stdio", mid, *flags)),
+def client(root, mid, *flags, package="qfe_infra"):
+    commands = args(root, "stdio", mid, *flags, package=package)
+    return Client(StdioServerParameters(command=sys.executable, args=commands),
                   read_timeout_seconds=20)
 
 
@@ -56,6 +57,7 @@ def test_bound_stdio_reconnect_and_cancel(tmp_path):
 
     async def exercise():
         async with client(tmp_path, mid, "--read-only") as session:
+            assert (session.server_info.name, session.server_info.version) == ("qfe_missions", "qah.v1")
             assert [x.name for x in (await session.list_tools()).tools] == ["qah_status"]
             assert await call(session, "status") == pending
             assert await call(session, "resume", error=True) == {"error": "denied"}
@@ -64,7 +66,8 @@ def test_bound_stdio_reconnect_and_cancel(tmp_path):
             assert await call(session, "resume", budget=1000, error=True) == {"error": "denied"}
             report = await call(session, "resume")
             assert report["status"] == "completed" and report["attempts"] == 12
-        async with client(tmp_path, mid, "--read-only") as session:
+        async with client(tmp_path, mid, "--read-only", package="quant_engine") as session:
+            assert (session.server_info.name, session.server_info.version) == ("quant_missions", "qah.v1")
             assert await call(session, "status") == report
         async with client(tmp_path, other) as session:
             assert (await call(session, "cancel", other))["cancel_requested"]

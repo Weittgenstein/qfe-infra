@@ -1,4 +1,4 @@
-"""Offline data CLI, separate from python -m quant_engine."""
+"""Offline data CLI, separate from python -m qfe_infra."""
 
 import argparse
 from dataclasses import replace

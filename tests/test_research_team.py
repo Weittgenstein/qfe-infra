@@ -2,11 +2,11 @@ import json
 
 import pytest
 
-from quant_engine import research_team as rt
-from quant_engine.experiments.archive import digest
-from quant_engine.experiments.registry import ExperimentBusy
-from quant_engine.mission_store import MissionStore
-from quant_engine.qah import Decision
+from qfe_infra import research_team as rt
+from qfe_infra.experiments.archive import digest
+from qfe_infra.experiments.registry import ExperimentBusy
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.qah import Decision
 
 
 @pytest.fixture

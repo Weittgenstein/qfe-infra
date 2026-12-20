@@ -148,7 +148,7 @@ martingales node by node.
 scheduler sees a midpoint and a depth forecast by instrument. It processes
 sales before purchases, then symbols alphabetically. The forecast profile
 defaults to 2:5:3 across three windows. Each window receives two fresh
-[price-time venues](../src/quant_engine/microstructure/venue.py) with a 3:2
+[price-time venues](../src/qfe_infra/microstructure/venue.py) with a 3:2
 volume split. Each venue has two price levels with a 2:1 split. Venue one
 charges a one-cent half spread, venue two adds one cent, and the outer level
 costs another two cents per unit. This models temporary book walking with

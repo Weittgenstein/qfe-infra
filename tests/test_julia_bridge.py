@@ -9,8 +9,8 @@ pytest.importorskip("linearmodels")
 pytest.importorskip("arch")
 
 from examples.julia_demand import panel
-from quant_engine.economics import julia_bridge as bridge
-from quant_engine.economics.demand import estimate_demand
+from qfe_infra.economics import julia_bridge as bridge
+from qfe_infra.economics.demand import estimate_demand
 
 
 ARGS = dict(as_of="2023-01-01T00:00Z", identification="Independent simulated supply moves price only")

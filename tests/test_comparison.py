@@ -5,8 +5,8 @@ from dataclasses import replace
 import pandas as pd
 import pytest
 
-from quant_engine.comparison import run_comparison, save_comparison
-from quant_engine.universe import UniverseChange
+from qfe_infra.comparison import run_comparison, save_comparison
+from qfe_infra.universe import UniverseChange
 
 
 @pytest.fixture

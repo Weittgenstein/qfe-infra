@@ -9,10 +9,10 @@ import pytest
 from pydantic import ValidationError
 
 from examples.evidence_memory import compare
-from quant_engine.evidence_memory import (ContextLimit, EvidenceMemory, Grant, Record, grade,
+from qfe_infra.evidence_memory import (ContextLimit, EvidenceMemory, Grant, Record, grade,
                                            reference, research_sources)
-from quant_engine.mission_store import MissionStore
-from quant_engine.research_memory import CUTOFF
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.research_memory import CUTOFF
 
 
 LATER = CUTOFF + timedelta(days=1)

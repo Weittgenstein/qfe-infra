@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.economics.crowding import calibration, reference
-from quant_engine.microstructure.population import COHORTS, DT, STEPS, deviations, population_study, simulate
+from qfe_infra.economics.crowding import calibration, reference
+from qfe_infra.microstructure.population import COHORTS, DT, STEPS, deviations, population_study, simulate
 
 
 @pytest.mark.parametrize("adaptive", [False, True])

@@ -4,13 +4,13 @@ import pytest
 
 pytest.importorskip("sklearn")
 
-from quant_engine.factors import FactorEngine
-from quant_engine.ml import FeatureSpec
-from quant_engine.ml.models import ModelSpec
-from quant_engine.ml.rolling import walk_forward
-from quant_engine.risk.optimizer import Limits
-from quant_engine.risk.replay import replay_optimized
-from quant_engine.universe import MarketPanel
+from qfe_infra.factors import FactorEngine
+from qfe_infra.ml import FeatureSpec
+from qfe_infra.ml.models import ModelSpec
+from qfe_infra.ml.rolling import walk_forward
+from qfe_infra.risk.optimizer import Limits
+from qfe_infra.risk.replay import replay_optimized
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture
@@ -58,8 +58,8 @@ def test_reject_unverified_inputs(inputs):
 
 def test_matched_study_and_report(inputs, tmp_path):
     import re
-    from quant_engine.risk.study import compare_risk
-    from quant_engine.risk.report import save_risk_study
+    from qfe_infra.risk.study import compare_risk
+    from qfe_infra.risk.report import save_risk_study
     study = compare_risk(*inputs, k=2, weights={"REV_1": 1}, window=20, minimum=15,
                          limits=Limits(budget=.8, max_weight=.5))
     assert study.daily.shape == (15, 6)
@@ -77,8 +77,8 @@ def test_matched_study_and_report(inputs, tmp_path):
 
 
 def test_realized_attribution_includes_dividends_and_costs(make_config):
-    from quant_engine.comparison import run_comparison
-    from quant_engine.risk.study import realized_attribution
+    from qfe_infra.comparison import run_comparison
+    from qfe_infra.risk.study import realized_attribution
 
     cfg = make_config(opens=[100, 100, 50, 51], alignment="union", slippage_bps=5)
     path = cfg.csv_dir / "AAPL.csv"
@@ -96,8 +96,8 @@ def test_realized_attribution_includes_dividends_and_costs(make_config):
 
 
 def test_ramp_reserves_room_for_exits_and_drift():
-    from quant_engine.risk.replay import _reachable_budget
-    from quant_engine.risk.optimizer import optimize
+    from qfe_infra.risk.replay import _reachable_budget
+    from qfe_infra.risk.optimizer import optimize
     current = pd.Series({"A": .21, "B": .13, "C": .12, "D": .02, "exit": .05})
     names = current.index[:-1]
     sectors = pd.Series(list("TTFF"), index=names)

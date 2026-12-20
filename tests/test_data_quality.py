@@ -1,6 +1,6 @@
 from datetime import date
 
-from quant_engine.datasets.quality import session_report
+from qfe_infra.datasets.quality import session_report
 
 
 def test_shared_gap_and_unexpected_day_do_not_cancel():

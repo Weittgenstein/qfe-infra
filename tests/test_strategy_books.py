@@ -5,8 +5,8 @@ import subprocess
 import sys
 
 import pytest
-from quant_engine.accounts.equity import Policy
-from quant_engine.accounts.sleeves import (Allocation, CAPITAL, FEES, NAMES, allocate, journal,
+from qfe_infra.accounts.equity import Policy
+from qfe_infra.accounts.sleeves import (Allocation, CAPITAL, FEES, NAMES, allocate, journal,
                                            metrics, plan, reconcile, replay, split, synthetic)
 
 

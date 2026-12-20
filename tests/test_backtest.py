@@ -4,11 +4,11 @@ import json
 import pandas as pd
 import pytest
 
-from quant_engine import Backtest
-from quant_engine.event import SignalEvent
-from quant_engine.optimisation import grid_search
-from quant_engine.strategies import MovingAverageCrossStrategy
-from quant_engine.strategy import Strategy
+from qfe_infra import Backtest
+from qfe_infra.event import SignalEvent
+from qfe_infra.optimisation import grid_search
+from qfe_infra.strategies import MovingAverageCrossStrategy
+from qfe_infra.strategy import Strategy
 
 
 class NoTrade(Strategy):

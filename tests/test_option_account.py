@@ -4,8 +4,8 @@ from decimal import Decimal as D
 import pytest
 
 from examples.option_account import check, covered
-from quant_engine.accounts.equity import Policy
-from quant_engine.accounts.options import Delivery, reconcile_option, replay_option
+from qfe_infra.accounts.equity import Policy
+from qfe_infra.accounts.options import Delivery, reconcile_option, replay_option
 
 
 def test_covered_call_from_order_to_delivery():

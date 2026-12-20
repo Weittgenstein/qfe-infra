@@ -7,7 +7,7 @@ from hashlib import sha256
 import pytest
 
 from examples.verify_aapl import Backtest, reconcile
-from quant_engine.datasets.calendar import expected_sessions
+from qfe_infra.datasets.calendar import expected_sessions
 
 
 def sample(tmp_path, dividend_day=7, *, entry="200.25", final="54.50"):

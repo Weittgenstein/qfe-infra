@@ -11,7 +11,7 @@ import pytest
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
-from quant_engine.economics.study import UNITS, _metrics, archived_gdp
+from qfe_infra.economics.study import UNITS, _metrics, archived_gdp
 
 
 def test_archive_identity_coverage_and_integrity(tmp_path):

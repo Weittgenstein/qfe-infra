@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from quant_engine.control import Market, Preferences, merton
+from qfe_infra.control import Market, Preferences, merton
 
 
 SINGLE = Market(.02, [.10], [[.04]])

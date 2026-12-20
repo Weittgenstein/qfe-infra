@@ -7,9 +7,9 @@ import pytest
 
 from examples.account_parity import check as parity
 from examples.paired_orders import check, scenario
-from quant_engine.accounts.audit import reconcile_equities
-from quant_engine.accounts.equity import Amend, Cancel, Session, replay_equities
-from quant_engine.universe import MarketPanel
+from qfe_infra.accounts.audit import reconcile_equities
+from qfe_infra.accounts.equity import Amend, Cancel, Session, replay_equities
+from qfe_infra.universe import MarketPanel
 
 
 def test_failed_pair_keeps_executed_exposure_and_releases_cash():

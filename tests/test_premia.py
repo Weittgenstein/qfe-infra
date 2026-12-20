@@ -7,8 +7,8 @@ import pytest
 
 pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
-from quant_engine.joint.premia import realized_variance, term_premium, variance_premium
-from quant_engine.joint.study import CUTOFF, premia_study, rate_inputs, variance_inputs
+from qfe_infra.joint.premia import realized_variance, term_premium, variance_premium
+from qfe_infra.joint.study import CUTOFF, premia_study, rate_inputs, variance_inputs
 
 
 def test_strip_convergence_and_matched_log_contract():

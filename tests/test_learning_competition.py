@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.economics.crowding import calibration
-from quant_engine.learning import competition as c
+from qfe_infra.economics.crowding import calibration
+from qfe_infra.learning import competition as c
 
 
 @pytest.mark.parametrize("action,rule", [(0, "fixed"), (1, "adaptive")])

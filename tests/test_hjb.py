@@ -3,7 +3,7 @@ from math import exp
 import numpy as np
 import pytest
 
-from quant_engine.control import Market, Preferences, merton, solve_hjb
+from qfe_infra.control import Market, Preferences, merton, solve_hjb
 
 
 MARKET = Market(.02, [.10, .07], [[.04, .01], [.01, .09]])

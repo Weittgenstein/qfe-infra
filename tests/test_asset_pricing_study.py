@@ -12,10 +12,10 @@ pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
 from examples.asset_pricing import demo
-from quant_engine.asset_pricing import linear_sdf
-from quant_engine.asset_pricing.study import run_study, save_study
-from quant_engine.datasets.calendar import expected_sessions
-from quant_engine.datasets.export import export_snapshot
+from qfe_infra.asset_pricing import linear_sdf
+from qfe_infra.asset_pricing.study import run_study, save_study
+from qfe_infra.datasets.calendar import expected_sessions
+from qfe_infra.datasets.export import export_snapshot
 
 
 def test_study_preserves_holdout_and_truncates_at_as_of(tmp_path):

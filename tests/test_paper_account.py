@@ -8,9 +8,9 @@ import sys
 
 import pytest
 
-from quant_engine.paper import account
-from quant_engine.paper.account import Account, Conflict, Tick, USD
-from quant_engine.paper.market import Action, units
+from qfe_infra.paper import account
+from qfe_infra.paper.account import Account, Conflict, Tick, USD
+from qfe_infra.paper.market import Action, units
 
 START = datetime(2024, 1, 2, 14, 30, tzinfo=timezone.utc)
 
@@ -238,7 +238,7 @@ def test_wall_mode_warms_without_mandate_and_cannot_rewind(tmp_path, monkeypatch
 
 def test_persistent_cli_separate_processes(tmp_path):
     def cli(*flags, rc=0):
-        proc = subprocess.run([sys.executable, "-m", "quant_engine.paper.manage", "--root", tmp_path,
+        proc = subprocess.run([sys.executable, "-m", "qfe_infra.paper.manage", "--root", tmp_path,
                                "--account", "test", *flags], timeout=30, capture_output=True, text=True)
         assert proc.returncode == rc, proc.stderr
         return json.loads(proc.stdout)

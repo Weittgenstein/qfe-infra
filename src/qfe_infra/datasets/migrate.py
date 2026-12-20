@@ -8,7 +8,7 @@ LOCK_ID = 170913001
 
 def migrate(config):
     resources = sorted(
-        (p for p in files("quant_engine.datasets").joinpath("migrations").iterdir()
+        (p for p in files("qfe_infra.datasets").joinpath("migrations").iterdir()
          if p.name.endswith(".sql")), key=lambda p: p.name
     )
     # Git may check SQL out with CRLF on Windows and LF on Linux.

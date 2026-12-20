@@ -4,13 +4,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.experiments import FactorTrial, Registry, SearchSpace
-from quant_engine.experiments.discovery import DiscoveryPlan, validate
-from quant_engine.ml import FeatureSpec
-from quant_engine.ml.models import ModelSpec, fit_model
-from quant_engine.research import forward_returns
-from quant_engine.research.demo import demo
-from quant_engine.universe import MarketPanel
+from qfe_infra.experiments import FactorTrial, Registry, SearchSpace
+from qfe_infra.experiments.discovery import DiscoveryPlan, validate
+from qfe_infra.ml import FeatureSpec
+from qfe_infra.ml.models import ModelSpec, fit_model
+from qfe_infra.research import forward_returns
+from qfe_infra.research.demo import demo
+from qfe_infra.universe import MarketPanel
 
 
 @pytest.fixture
@@ -95,8 +95,8 @@ def test_no_survivor_retains_baseline_and_protocol_is_required(setup):
 def test_frozen_selection_replays_without_searching_again(setup, tmp_path, monkeypatch):
     import json
 
-    from quant_engine.experiments.holdout import freeze, open_holdout
-    from quant_engine.ml.archive import load_forecast
+    from qfe_infra.experiments.holdout import freeze, open_holdout
+    from qfe_infra.ml.archive import load_forecast
 
     panel, db, plan, search, args = setup
     key = plan.declare(db, panel, search, **args)
@@ -138,7 +138,7 @@ def test_frozen_selection_replays_without_searching_again(setup, tmp_path, monke
 
 
 def test_holdout_rejects_changed_source_and_tampering(setup, tmp_path):
-    from quant_engine.experiments.holdout import freeze, open_holdout
+    from qfe_infra.experiments.holdout import freeze, open_holdout
 
     panel, db, plan, search, args = setup
     key = plan.declare(db, panel, search, **args)
@@ -154,7 +154,7 @@ def test_holdout_rejects_changed_source_and_tampering(setup, tmp_path):
 
 
 def test_snapshot_second_resolution_matches_microsecond_archive(setup, tmp_path):
-    from quant_engine.experiments.holdout import _bind_panel
+    from qfe_infra.experiments.holdout import _bind_panel
 
     panel, db, plan, search, args = setup
     source = MarketPanel.from_csv(tmp_path, panel.symbols, sessions=panel.sessions.as_unit("s"))

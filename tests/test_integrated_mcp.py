@@ -11,8 +11,12 @@ import pytest
 from qfe_infra.integrated_research import benchmark, run_tools
 
 
-@pytest.mark.parametrize("mode", ["auto", "legacy"])
-def test_read_only_mcp_has_no_route_to_scoring_or_orders(tmp_path, mode):
+@pytest.mark.parametrize("mode,package,identity", [
+    ("auto", "qfe_infra", "qfe_research"),
+    ("legacy", "qfe_infra", "qfe_research"),
+    ("auto", "quant_engine", "integrated_research"),
+])
+def test_read_only_mcp_has_no_route_to_scoring_or_orders(tmp_path, mode, package, identity):
     try:
         left, right = socket.socketpair()
         with left, right:
@@ -25,8 +29,9 @@ def test_read_only_mcp_has_no_route_to_scoring_or_orders(tmp_path, mode):
         inputs = tmp_path / "packet.json"
         inputs.write_text(json.dumps(asdict(benchmark())))
         server = StdioServerParameters(command=sys.executable, args=[
-            "-m", "qfe_infra.lab.integrated", "--brief", str(inputs), "--max-calls", str(len(expected) + 3)])
+            "-m", f"{package}.lab.integrated", "--brief", str(inputs), "--max-calls", str(len(expected) + 3)])
         async with Client(server, mode=mode, read_timeout_seconds=15) as client:
+            assert (client.server_info.name, client.server_info.version) == (identity, "integrated.v1")
             tools = (await client.list_tools()).tools
             assert [t.name for t in tools] == ["research_" + name for name in expected]
             for i, tool in enumerate(tools, 1):

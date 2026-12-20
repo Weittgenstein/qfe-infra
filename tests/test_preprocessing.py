@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.factors import preprocess
+from qfe_infra.factors import preprocess
 
 
 def sample():

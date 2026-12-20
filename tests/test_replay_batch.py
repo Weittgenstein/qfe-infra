@@ -19,7 +19,7 @@ def library(request):
 
 
 def test_compatible_import_and_default_backend(make_config):
-    from quant_engine.replay import ReplayBatch as Legacy
+    from qfe_infra.replay import ReplayBatch as Legacy
 
     assert Legacy is ReplayBatch
     result = ReplayBatch(make_config()).run(np.zeros((1, 3, 1), dtype=np.int64))

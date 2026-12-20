@@ -7,10 +7,10 @@ from time import monotonic
 import pytest
 
 pytest.importorskip("pydantic")
-from quant_engine.paper import transport
-from quant_engine.paper.broker import PaperBroker
-from quant_engine.paper.contract import Conflict, Disconnected, Frame, Order
-from quant_engine.paper.transport import ProcessBroker
+from qfe_infra.paper import transport
+from qfe_infra.paper.broker import PaperBroker
+from qfe_infra.paper.contract import Conflict, Disconnected, Frame, Order
+from qfe_infra.paper.transport import ProcessBroker
 
 pytestmark = pytest.mark.skipif(os.name != "posix", reason="POSIX pipe selectors and signals")
 

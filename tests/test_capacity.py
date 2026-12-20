@@ -6,8 +6,8 @@ import json
 import pandas as pd
 import pytest
 
-from quant_engine._reports import save_tables
-from quant_engine.accounts import capacity as c
+from qfe_infra._reports import save_tables
+from qfe_infra.accounts import capacity as c
 
 
 @pytest.fixture(scope="module")

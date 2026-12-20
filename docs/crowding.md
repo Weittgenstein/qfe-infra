@@ -36,14 +36,14 @@ J(v | m) = Σ h [η vₜ² + φ qₜ₊₁² − α mₜ qₜ₊₁] + A qᴺ²
 
 ## 两种求解方法与连续极限
 
-[Julia](../src/quant_engine/economics/julia/crowding.jl) 从零净速度预期开始迭代。
+[Julia](../src/qfe_infra/economics/julia/crowding.jl) 从零净速度预期开始迭代。
 设下一期延续成本为 a q²+b q 加常数。从终点 a=A、b=0 倒推，令
 u=a+hφ，w=b−hαmₜ，D=η+h u，当前最优速度为 −(u q+w/2)/D，
 本期二次项和一次项分别为 ηu/D、ηw/D。前推每组库存分布后，
 用各组最优速度加权更新 m。预期与实际净速度的最大绝对差不超过 1e−12
 才收敛，最多 100 轮。本校准的两种冲击设置分别需要 2 和 13 轮。
 
-[Python](../src/quant_engine/economics/crowding.py) 将所有速度作为独立变量。
+[Python](../src/qfe_infra/economics/crowding.py) 将所有速度作为独立变量。
 L 为下三角元素均为 h 的矩阵，W 为对角阵，所有对角元取 φ，末项另加 A/h。
 设 H=ηI+LᵀWL，B=αLᵀ/2，c=LᵀW1。对初始持仓 x，最优响应满足
 H v=B m−c x。先解 (H−B)m=−c E[x]，再求个体响应。H 正定，

@@ -14,7 +14,7 @@
 
 ## 连续时间控制
 
-[模拟器与拟合](../src/quant_engine/learning/continuous.py) 使用 [17C](control.md#17c)
+[模拟器与拟合](../src/qfe_infra/learning/continuous.py) 使用 [17C](control.md#17c)
 两年单资产问题。年短率 .02，漂移 .08，波动率 .2，γ=2，ρ=.04，遗赠乘数 .04。
 单位初始财富，无费用，最优连续仓位 .75。每步把风险比例 π 和消费财富比 m
 保持恒定，按 log W 的精确增量模拟。效用以步初流量 mW 乘
@@ -39,7 +39,7 @@
 
 ## 神经对冲
 
-[训练与交易](../src/quant_engine/learning/hedge.py) 参照
+[训练与交易](../src/qfe_infra/learning/hedge.py) 参照
 [Deep Hedging](https://arxiv.org/abs/1802.03042)，复用 [18B](joint.md) 的 P 路径和
 Q 期限结构。初始 10 万美元，卖出一份 100 股、执行价 100、八天后到期的欧式看涨。
 按收盘决定下一开盘的持股目标，范围 0–100 股。股票单边 2 bp，建仓和实际指派
@@ -64,7 +64,7 @@ Q 期限结构。初始 10 万美元，卖出一份 100 股、执行价 100、�
 
 ## 递归福利
 
-[两期控制树](../src/quant_engine/learning/welfare.py) 结合 [17B](control.md#17b)
+[两期控制树](../src/qfe_infra/learning/welfare.py) 结合 [17B](control.md#17b)
 的效用、17F 交易费和 17G 不可交易劳动收入。初始现金 100，安全总回报 1。
 每年风险总回报 .8 或 1.3，期末工资 4 或 16，低低至高高的概率依次为
 .3125、.1875、.1875、.3125，跨年独立。最后支付 25 的负债。每年先定消费和

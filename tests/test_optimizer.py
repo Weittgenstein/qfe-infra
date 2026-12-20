@@ -4,8 +4,8 @@ import pytest
 
 pytest.importorskip("scipy")
 
-from quant_engine.risk import attribute
-from quant_engine.risk.optimizer import Limits, optimize
+from qfe_infra.risk import attribute
+from qfe_infra.risk.optimizer import Limits, optimize
 
 
 @pytest.fixture

@@ -45,7 +45,8 @@ def test_domain_selection_and_skip_guard(tmp_path, monkeypatch):
     selected = {path for path in args if path.startswith("tests/")}
     assert {"tests/test_core_workflow.py", "tests/test_backtest.py", "tests/test_accounting.py",
             "tests/test_macro.py", "tests/test_econometrics_regression.py",
-            "tests/test_asset_pricing.py", "tests/test_risk.py", "tests/test_qah.py"} <= selected
+            "tests/test_asset_pricing.py", "tests/test_risk.py", "tests/test_qah.py",
+            "tests/test_qfe_infra.py", "tests/test_lab_profiles.py", "tests/test_lab_mcp.py"} <= selected
     assert all((ROOT / path).is_file() for path in selected)
     monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
     monkeypatch.setenv("PATH", str(Path(sys.executable).parent), prepend=os.pathsep)

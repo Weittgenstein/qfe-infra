@@ -37,7 +37,7 @@ report = verify_frozen(db, key, expected_sha256=folder.name)
 
 ## 时间边界和记录
 
-- [登记入口](../src/quant_engine/experiments/reliability.py)先固定 2 至 512 个不同名字的因子、
+- [登记入口](../src/qfe_infra/experiments/reliability.py)先固定 2 至 512 个不同名字的因子、
   共同期限 h、完整试验数、验证日程摘要和两个零假设。每个假设下重新做全族筛选。
   接受附加的 JSON 预注册文件。固定族之外的人工试错和跨登记搜索不在校正范围内。
 - 受信任的数据加载器会读取本地源文件。研究库仅归档截至验证末日的字段值，

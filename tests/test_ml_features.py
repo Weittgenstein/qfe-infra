@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.factors import Factor, FactorEngine
-from quant_engine.ml import FeatureSpec
-from quant_engine.universe import MarketPanel, UniverseChange
+from qfe_infra.factors import Factor, FactorEngine
+from qfe_infra.ml import FeatureSpec
+from qfe_infra.universe import MarketPanel, UniverseChange
 
 
 def test_prediction_uses_close_eligibility_and_no_future_session(make_config):

@@ -12,9 +12,9 @@ import pytest
 pytest.importorskip("statsmodels")
 from scipy.stats import multivariate_normal, norm
 
-from quant_engine.economics.estimation import Grid, Posterior, fit_prefixes
-from quant_engine.economics.julia_bridge import DEPOT
-from quant_engine.economics.measurement import System
+from qfe_infra.economics.estimation import Grid, Posterior, fit_prefixes
+from qfe_infra.economics.julia_bridge import DEPOT
+from qfe_infra.economics.measurement import System
 
 
 GRID = Grid(.8, .001, .04, .6, .01, 16, 32)

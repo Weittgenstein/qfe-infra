@@ -1,6 +1,6 @@
 # Phase 19 · 逐笔数据的序列检查
 
-[Python 接口](../src/quant_engine/ticks.py)按本地接收顺序检查单个会话内的消息头。
+[Python 接口](../src/qfe_infra/ticks.py)按本地接收顺序检查单个会话内的消息头。
 Phase 20A 负责将通过检查的行情内容映射到交易、报价、价位和订单。
 日线回测、逐条检查及默认批处理均无需构建原生库。
 
@@ -46,7 +46,12 @@ assert scan(rows).tolist() == [1, 3, 1, 2]
 
 ## 可选 C++20 批处理
 
-`NativeScanner("outputs/ticks-release/libquant_ticks.so").scan(rows)` 通过标准库
+The S7 build produces `libqfe_ticks.so` and the compatibility library
+`libquant_ticks.so` from the same scanner. Both export `qfe_ticks_scan_v1`
+and `quant_ticks_scan_v1`. The Python loader prefers the new symbol and
+accepts an older library with only the original v1 symbol.
+
+`NativeScanner("outputs/ticks-release/libqfe_ticks.so").scan(rows)` 通过标准库
 `ctypes` 一次调用[版本化 C 接口](../native/ticks.h)。显式传入可信本地构建的路径。
 调用者持有一维、连续的输入数组，调用期间不得并发修改或撤销映射。
 NumPy 为输出分配每行一个字节，C++ 按字节复制未对齐的标量，函数返回时释放频道状态，
@@ -58,7 +63,7 @@ NumPy 为输出分配每行一个字节，C++ 按字节复制未对齐的标量�
 cmake -S native -B outputs/ticks-release -DCMAKE_BUILD_TYPE=Release
 cmake --build outputs/ticks-release
 ctest --test-dir outputs/ticks-release --output-on-failure
-.venv/bin/python examples/tick_benchmark.py --native outputs/ticks-release/libquant_ticks.so
+.venv/bin/python examples/tick_benchmark.py --native outputs/ticks-release/libqfe_ticks.so
 .venv/bin/python -m pytest -q tests/test_ticks.py
 
 cmake -S native -B outputs/ticks-check -DCMAKE_BUILD_TYPE=Debug -DTICK_SANITIZERS=ON

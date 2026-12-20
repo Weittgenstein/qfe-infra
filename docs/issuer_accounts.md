@@ -26,7 +26,7 @@ require_balanced(quarter, opening)
 print(quarter.filing_id, quarter.net_income, quarter.capex)  # Q1 15.0 10.0
 ```
 
-[Account](../src/quant_engine/corporate/accounting.py) extends the
+[Account](../src/qfe_infra/corporate/accounting.py) extends the
 [USD quarterly statement](fundamentals.md) with optional closing balances
 and quarterly flows. Capital expenditure is a positive use of funds. Changes
 in cash, net investing and financing flows and adjustments are signed.
@@ -55,7 +55,7 @@ view. Run with one cutoff if the recipient may only see that vintage.
 .venv/bin/python -m examples.issuer_accounts --sec-root market_data
 ```
 
-[The adapter](../src/quant_engine/corporate/filings.py) checks each archive
+[The adapter](../src/qfe_infra/corporate/filings.py) checks each archive
 digest, request and issuer CIK. `collect()` returns disclosures with source
 records. `history()` returns just the account versions. The example writes
 `filings.json` and its digest alongside the summary. The detailed file
@@ -115,7 +115,7 @@ intra-day release time.
 
 ## Quarterly earnings and operating capital
 
-[Financial analysis](../src/quant_engine/corporate/analysis.py) uses the
+[Financial analysis](../src/qfe_infra/corporate/analysis.py) uses the
 visible version of each quarter and its immediate predecessor. An amendment
 to the opening balance changes the ratio only once the amendment is known.
 The ratio timestamp reflects the later input. A gap leaves averages missing.

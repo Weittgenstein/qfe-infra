@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 from scipy.optimize import minimize
 
-from quant_engine.economics import exchange
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra.economics import exchange
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 @pytest.fixture(scope="module")

@@ -8,10 +8,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine._reports import save_tables
-from quant_engine.accounts import sleeves, strategy_operation as op
-from quant_engine.datasets.calendar import expected_sessions
-from quant_engine.datasets.models import DailyBar
+from qfe_infra._reports import save_tables
+from qfe_infra.accounts import sleeves, strategy_operation as op
+from qfe_infra.datasets.calendar import expected_sessions
+from qfe_infra.datasets.models import DailyBar
 
 
 def test_constrained_parity_and_independent_grid():

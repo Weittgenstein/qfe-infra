@@ -6,7 +6,7 @@ pytest.importorskip("arch")
 pytest.importorskip("linearmodels")
 
 from statsmodels.tsa.api import VAR
-from quant_engine.econometrics import (
+from qfe_infra.econometrics import (
     autoregression, block_mean_interval, cointegration, diebold_mariano,
     rolling_variance, time_diagnostics, volatility,
 )

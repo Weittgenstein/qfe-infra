@@ -6,11 +6,13 @@ from pathlib import Path
 import subprocess
 import sys
 from time import monotonic
+import tomllib
 from uuid import uuid4
 
 from qfe_infra.experiments import Registry
 from qfe_infra.experiments.archive import digest
 from qfe_infra.lab import Caller, LabTools, Mission, Receipt, VERSION
+from qfe_infra.lab.profiles import CONFIGS
 
 
 HYPOTHESIS = "短期反转与中长期动量对未来收益排序的解释力不同"
@@ -21,6 +23,20 @@ REASON = "Insufficient train Rank IC dates: 0 < 5"
 def require(condition, check):
     if not condition:
         raise RuntimeError(f"Lab evaluation failed at {check}")
+
+
+def workspace_profile(workspace):
+    """Read either generation of trusted Lab workspace, with one server and one skill."""
+    client = workspace.parent.name
+    text = (workspace / CONFIGS[client]).read_text(encoding="utf-8")
+    servers = tomllib.loads(text)["mcp_servers"] if client == "codex" else json.loads(text)["mcpServers"]
+    names = {"qfe_lab", "quant_lab"}.intersection(servers)
+    require(len(names) == 1, "Lab server identity")
+    name, = names
+    skill, = (path for path in workspace.glob(".*/skills/*/SKILL.md")
+              if path.parent.name in {"qfe-lab", "quant-lab"})
+    require(skill.parent.name == name.replace("_", "-"), "matching skill")
+    return name, servers[name], skill
 
 
 def invoke(module, root, *args, payload=None, code=0):

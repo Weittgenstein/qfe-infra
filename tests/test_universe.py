@@ -3,8 +3,8 @@ import json
 import pandas as pd
 import pytest
 
-from quant_engine.datasets.export import export_snapshot
-from quant_engine.universe import MarketPanel, UniverseChange
+from qfe_infra.datasets.export import export_snapshot
+from qfe_infra.universe import MarketPanel, UniverseChange
 
 DAYS = ["2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05", "2024-01-08"]
 

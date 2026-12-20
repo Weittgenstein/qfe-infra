@@ -8,8 +8,8 @@ import pytest
 
 pytest.importorskip("pydantic")
 
-from quant_engine.paper.feed import MAX_LINE_BYTES
-from quant_engine.paper.market import Action, CENT, Tick, USD, dollars, read_ticks, ticks, units
+from qfe_infra.paper.feed import MAX_LINE_BYTES
+from qfe_infra.paper.market import Action, CENT, Tick, USD, dollars, read_ticks, ticks, units
 
 
 def test_signed_usd_never_rounds_even_with_a_small_decimal_context():

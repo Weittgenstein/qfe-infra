@@ -54,7 +54,7 @@ SciPy 在给定均衡价格下分别重做两户效用最大化。L 从 −.9 �
 
 查看 `outputs/equilibrium` 下的求解诊断、状态分支、家庭组合、已实现样本、
 两个核、逐期 Euler 乘积与 HAC 误差。时间索引是收益实现期的标签。
-[compare_kernels](../src/quant_engine/asset_pricing/kernels.py) 复用 Phase 12 的两步 GMM，
+[compare_kernels](../src/qfe_infra/asset_pricing/kernels.py) 复用 Phase 12 的两步 GMM，
 训练时完全排除留出资产，冻结因子均值和斜率。比较超额收益矩时两个核的训练均值
 均归一到 1，不用测试均值。每个产品为已实现核乘同期超额收益，只用于事后评分。
 

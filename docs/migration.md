@@ -18,7 +18,7 @@ See the [README](../README.md) for installation and source-provenance status.
 
 | Reference behavior | Current implementation and rationale |
 | --- | --- |
-| Core files duplicated across chapters | One shared implementation in `src/quant_engine/` |
+| Core files duplicated across chapters | One shared implementation in `src/qfe_infra/` |
 | `from event import ...` | Package-relative imports; install before running examples |
 | Python 2 `__metaclass__` declarations | Python 3 abstract base classes and corrected signatures |
 | `Backtest(csv_dir, ...)` | `Backtest(config, strategy=..., strat_params_dict=...)` |

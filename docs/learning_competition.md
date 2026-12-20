@@ -4,7 +4,7 @@
 .venv/bin/python examples/learning_competition.py
 ```
 
-[实验代码](../src/quant_engine/learning/competition.py) 复用 [20C](interactive.md) 的
+[实验代码](../src/qfe_infra/learning/competition.py) 复用 [20C](interactive.md) 的
 两个独立市场。输出位于 `outputs/learning-competition/<运行编号>`，保存参数、训练目标、
 冻结策略、逐路径评价和单边偏离表。前一个市场按 tick 和手计量，后一个按美元和股计量。
 全部使用合成路径，两个市场各自比较。

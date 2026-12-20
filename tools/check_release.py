@@ -25,12 +25,18 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_FILES = ("LICENSE", "NOTICE.md")
+LEGACY_FILES = ("src/quant_engine/__init__.py", "src/quant_engine/__main__.py", "src/quant_engine/_aliases.py")
+PACKAGE_FILES = (*LEGACY_FILES, "src/qfe_infra/__init__.py", "src/qfe_infra/__main__.py",
+                 "src/qfe_infra/_version.py", "src/qfe_infra/DEMO.csv",
+                 "src/qfe_infra/lab/skills/qfe-lab/SKILL.md", "src/qfe_infra/lab/skills/quant-lab/SKILL.md",
+                 "src/qfe_infra/datasets/migrations/001_initial.sql", "src/qfe_infra/economics/julia/batch.jl",
+                 "src/qfe_infra/economics/julia/Project.toml", "src/qfe_infra/economics/julia/Manifest.toml")
 FLAGSHIP = tuple("examples/monetary_policy_to_execution/" + name for name in (
     "README.md", "builders.py", "experiments.py", "generate.py", "providers.py",
     "research.py", "run.py", "schema.py", "subscriptions.py", "verify.py",
 ))
 RELEASE_FILES = (*FLAGSHIP, *LICENSE_FILES, "CITATION.cff", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md",
-                 "src/quant_engine/_version.py", "tools/check_dco.py", "tools/smoke_release.py",
+                 *PACKAGE_FILES, "tools/check_dco.py", "tools/smoke_release.py",
                  "tools/check_testpypi.py", ".github/workflows/verify.yml", ".github/workflows/testpypi.yml",
                  "tools/check_pypi.py", "tools/check_publication.py", ".github/workflows/publish.yml",
                  "GOVERNANCE.md", "CODE_OF_CONDUCT.md", ".github/workflows/core.yml", ".github/main-rules.json",
@@ -49,8 +55,9 @@ SOURCE = re.compile(
     r"|examples/policy_to_portfolio/(?:README\.md|requirements\.txt|run\.py|verify\.py)"
     r"|" + "|".join(map(re.escape, FLAGSHIP)) +
     r"|native/(?:CMakeLists\.txt|check_(?:ticks|replay)\.cpp|(?:ticks|replay)\.(?:cpp|h))"
-    r"|src/(?:quant_engine|qfe_infra)/(?:\w+/)*\w+\.py|src/qfe_infra/DEMO\.csv"
-    r"|src/quant_engine/(?:datasets/migrations/\w+\.sql|lab/skills/quant-lab/SKILL\.md"
+    r"|" + "|".join(map(re.escape, LEGACY_FILES)) +
+    r"|src/qfe_infra/(?:\w+/)*\w+\.py|src/qfe_infra/DEMO\.csv"
+    r"|src/qfe_infra/(?:datasets/migrations/\w+\.sql|lab/skills/(?:qfe|quant)-lab/SKILL\.md"
     r"|economics/julia/(?:\w+\.jl|(?:Project|Manifest)\.toml))"
 )
 
@@ -94,7 +101,7 @@ def check_project(files, expected_version=None):
     if expected_version is not None and label != expected_version:
         raise ValueError(f"Expected version {expected_version}, found {label}")
     # Read the archived literal without importing a possibly different editable install.
-    tree = ast.parse(files["src/quant_engine/_version.py"])
+    tree = ast.parse(files["src/qfe_infra/_version.py"])
     versions = [ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
                 and any(isinstance(t, ast.Name) and t.id == "__version__" for t in node.targets)]
     if versions != [label]:
@@ -146,7 +153,9 @@ def check_wheel(path, reference, dist, metadata):
         payload[info + "licenses/" + name] = reference[name]
     record = info + "RECORD"
     compare(files, payload, {record, info + "WHEEL", info + "entry_points.txt", info + "top_level.txt"})
-    if b"qfe = qfe_infra.__main__:main" not in files[info + "entry_points.txt"]:
+    if sorted(files[info + "top_level.txt"].splitlines()) != [b"qfe_infra", b"quant_engine"]:
+        raise ValueError("Unexpected top-level packages")
+    if b"qfe = qfe_infra.__main__:main" not in files[info + "entry_points.txt"].splitlines():
         raise ValueError("Missing qfe command")
     expected = [(record, "", "")]
     for name, content in files.items():

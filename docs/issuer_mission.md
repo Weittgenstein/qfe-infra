@@ -26,7 +26,7 @@ from operating costs to equipment are 2, 4 and −3. The assumed quarterly
 costs of capital are 2%, 2.5% and 3%. Permanent adverse cost shocks are
 3, 6 and 2 dollars per quarter.
 
-The [host](../src/quant_engine/issuer_mission.py) exposes the same evidence
+The [host](../src/qfe_infra/issuer_mission.py) exposes the same evidence
 and operation menus to the script and the models. Each analyst must cite
 a filing, select a steady-state capital budget, choose a cash flow to
 discount and identify counterevidence. Menu order varies with the evidence
@@ -37,13 +37,13 @@ choice. The models do not write an open-ended research note.
 Each run permits four decisions, four attempts, four calls, 1,024 total
 tokens, 768 bytes per prompt and 60 seconds including interruptions.
 Local inference uses greedy single-letter decoding through the existing
-[QAH adapter](../src/quant_engine/qah.py). The script uses no inference
+[QAH adapter](../src/qfe_infra/qah.py). The script uses no inference
 tokens. The [task design](https://cs329z.stanford.edu/project.html)
 motivates matched baselines, explicit success criteria and failure analysis.
 
 ## A separate valuation check
 
-The [research tools](../src/quant_engine/corporate/research.py) use
+The [research tools](../src/qfe_infra/corporate/research.py) use
 [linked statements](issuer_forecast.md) and [discounted cash flow](corporate_valuation.md).
 Assume one composite unit per quarter, fixed sales and cash costs, no
 taxes, interest or working capital, and replacement capex equal to
@@ -71,7 +71,7 @@ Create a mission with the sole `issuer_research` grant. There is no
 holdout, order, shell, file path or arbitrary tool argument in the
 model interface. Treat installed Python adapters and the private host
 as trusted. A menu alone cannot isolate untrusted Python code.
-The [checkpoint protocol](../src/quant_engine/mission_store.py) records
+The [checkpoint protocol](../src/qfe_infra/mission_store.py) records
 an intent, receipt and applied choice. Confirmed work resumes without
 a second inference. An unknown inference cost terminates the run.
 This separation of requests and confirmed outcomes follows the

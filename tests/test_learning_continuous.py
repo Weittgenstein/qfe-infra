@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from quant_engine.learning import continuous as c
+from qfe_infra.learning import continuous as c
 
 
 def test_value_martingale_and_falsification():

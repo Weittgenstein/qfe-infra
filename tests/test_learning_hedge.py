@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.joint.revaluation import revalue
-from quant_engine.learning import hedge as h
+from qfe_infra.joint.revaluation import revalue
+from qfe_infra.learning import hedge as h
 
 
 def test_compare_every_mark_and_cashflow_to_phase18():

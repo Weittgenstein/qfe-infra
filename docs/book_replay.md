@@ -1,6 +1,6 @@
 # Phase 20A · 历史订单簿回放
 
-[订单簿](../src/quant_engine/microstructure/book.py)按接收顺序解释单一场所、频道和证券的
+[订单簿](../src/qfe_infra/microstructure/book.py)按接收顺序解释单一场所、频道和证券的
 规范化消息，输出不可变的本地视图。支持逐笔成交、L1 最优价量、L2 分价位深度（MBP）、
 L3 分订单队列（MBO）。历史回放只重建已记录的事件，不能推断插入假想订单后其他交易者的反馈。
 单场所回放用手工设计的合成消息验收。另有 [NYSE 成交与 NBBO 样本核验](taq_sample.md)，
@@ -43,7 +43,7 @@ assert list(features(messages, "L3"))[-1].signed_lots == 2
 
 ## 时钟、状态与校验
 
-复用 [Phase 19](../src/quant_engine/ticks.py) 的序列跟踪。交易所和接收时间为同一时基的
+复用 [Phase 19](../src/qfe_infra/ticks.py) 的序列跟踪。交易所和接收时间为同一时基的
 非负纳秒，要求接收时间不早于交易所时间。输入按接收时间非递减，同一时刻按输入顺序。
 `as_of` 包含指定接收时间，读取到首条超过上限的消息即停止。不同深度和不同标的单独回放。
 若原始频道按多证券共同编号，须先核对原始序列完整性，再为分流后的消息建立连续序号并保留缺口。
@@ -68,7 +68,7 @@ assert list(features(messages, "L3"))[-1].signed_lots == 2
 
 ## 订单流特征
 
-[features](../src/quant_engine/microstructure/flow.py) 在每条接收事件后返回一行观测。
+[features](../src/qfe_infra/microstructure/flow.py) 在每条接收事件后返回一行观测。
 缺口、等待、重复与校验行只保留状态。方向优先使用报告的主动方或 L3 执行对应的对手方
 （high）。未给方向时参考 [Lee 与 Ready](https://ideas.repec.org/a/bla/jfinan/v46y1991i2p733-46.html)
 的报价和逐笔规则，先比较成交价与**成交前**已见的双边中价（medium）。恰在中价或缺少报价时

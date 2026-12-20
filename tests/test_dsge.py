@@ -4,8 +4,8 @@ import shutil
 import numpy as np
 import pytest
 
-from quant_engine.economics import dsge
-from quant_engine.economics.julia_bridge import DEPOT
+from qfe_infra.economics import dsge
+from qfe_infra.economics.julia_bridge import DEPOT
 
 
 @pytest.fixture(scope="module")

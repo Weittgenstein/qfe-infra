@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import pytest
 
-from quant_engine.ticks import NativeScanner, SequenceTracker, Status, Tick, TICK_DTYPE, pack, scan
+from qfe_infra.ticks import NativeScanner, SequenceTracker, Status, Tick, TICK_DTYPE, pack, scan
 
 
 @pytest.fixture(scope="module")
@@ -18,7 +18,7 @@ def library(tmp_path_factory):
     for args in (["cmake", "-S", "native", "-B", build, "-DCMAKE_BUILD_TYPE=Release"],
                  ["cmake", "--build", build], ["ctest", "--test-dir", build, "--output-on-failure"]):
         subprocess.run(args, check=True)
-    return build/"libquant_ticks.so"
+    return build/"libqfe_ticks.so"
 
 
 def headers():
@@ -77,6 +77,23 @@ def test_invalid_time_does_not_commit_tracker_state():
         pack([(1, 0, 1, 1, 1, True)])
     with pytest.raises(TypeError):
         tracker.update(None)
+
+
+def test_native_scanner_prefers_qfe_and_accepts_legacy_v1(library, monkeypatch):
+    import ctypes
+    from types import SimpleNamespace
+
+    rows = pack(headers())
+    old_path = library.with_name("libquant_ticks.so")
+    for path in (library, old_path):
+        scanner = NativeScanner(path)
+        assert scanner._scan.__name__ == "qfe_ticks_scan_v1"
+        np.testing.assert_array_equal(scanner.scan(rows), scan(rows))
+
+    # Present only the original symbol, backed by the real compatibility library.
+    legacy = SimpleNamespace(quant_ticks_scan_v1=ctypes.CDLL(str(old_path)).quant_ticks_scan_v1)
+    monkeypatch.setattr(ctypes, "CDLL", lambda name: legacy)
+    np.testing.assert_array_equal(NativeScanner(old_path).scan(rows), scan(rows))
 
 
 def test_randomized_native_differential_and_mmap(library, tmp_path):

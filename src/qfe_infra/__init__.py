@@ -1,11 +1,8 @@
-"""QFE Infra public API. Keep a single implementation for old and new imports."""
+"""Bar replay, account configuration and reproducible backtest results."""
 
-import quant_engine as _engine
-from quant_engine import Backtest, BacktestConfig, BacktestResult, __version__
-
-from . import _aliases
+from ._version import __version__
+from .backtest import Backtest
+from .config import BacktestConfig
+from .result import BacktestResult
 
 __all__ = ["Backtest", "BacktestConfig", "BacktestResult"]
-
-# Expose the implementation tree to package discovery tools such as pkgutil.
-__path__ = [*__path__, *_engine.__path__]

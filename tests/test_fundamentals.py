@@ -4,7 +4,7 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from quant_engine.fundamentals import Statement, fingerprint, read_statements, write_statements
+from qfe_infra.fundamentals import Statement, fingerprint, read_statements, write_statements
 
 
 def statement(i=0, **changes):
@@ -49,14 +49,14 @@ def test_conflicting_quarters():
 
 
 def market(make_config, periods=12):
-    from quant_engine.universe import MarketPanel
+    from qfe_infra.universe import MarketPanel
     config = make_config(opens=range(100, 100 + periods), symbols=("B", "AAPL"),
                          dates=pd.bdate_range("2024-01-01", periods=periods))
     return MarketPanel.from_csv(config.csv_dir, config.symbol_list)
 
 
 def test_versions_delay_old_revision_and_history(make_config):
-    from quant_engine.fundamentals import attach_statements
+    from qfe_infra.fundamentals import attach_statements
     panel = market(make_config)
     days = panel.sessions
     rows = [statement(i) for i in range(-4, 1)]
@@ -78,7 +78,7 @@ def test_versions_delay_old_revision_and_history(make_config):
 
 
 def test_no_fallback_for_gaps_stale_and_missing_restatement(make_config):
-    from quant_engine.fundamentals import attach_statements
+    from qfe_infra.fundamentals import attach_statements
     panel = market(make_config)
     rows = [statement(), statement(-1), statement(-3), statement(-4)]
     rows.append(statement(filing_id="new", published_at="2024-01-08T13:00Z", assets=None))
@@ -94,7 +94,7 @@ def test_no_fallback_for_gaps_stale_and_missing_restatement(make_config):
 
 
 def test_delayed_older_version_cannot_undo_newer_release(make_config):
-    from quant_engine.fundamentals import attach_statements
+    from qfe_infra.fundamentals import attach_statements
     panel = market(make_config)
     rows = [statement(available_at="2024-01-10T12:00Z"),
             statement(filing_id="r", published_at="2024-01-06T12:00Z", assets=300)]
@@ -104,8 +104,8 @@ def test_delayed_older_version_cannot_undo_newer_release(make_config):
 
 
 def test_ratios_hand_calculated_and_factor_cache(make_config, tmp_path):
-    from quant_engine.fundamentals import attach_statements
-    from quant_engine.factors import FactorEngine, FactorStore
+    from qfe_infra.fundamentals import attach_statements
+    from qfe_infra.factors import FactorEngine, FactorStore
     panel = market(make_config)
     rows = [statement(i) for i in range(-4, 1)]
     engine = FactorEngine(attach_statements(panel, rows).panel)
@@ -128,8 +128,8 @@ def test_ratios_hand_calculated_and_factor_cache(make_config, tmp_path):
 
 
 def test_invalid_denominators_and_original_eligibility(make_config):
-    from quant_engine.fundamentals import attach_statements
-    from quant_engine.factors import FactorEngine
+    from qfe_infra.fundamentals import attach_statements
+    from qfe_infra.factors import FactorEngine
     panel = market(make_config)
     rows = [statement(i) for i in range(-3, 1)] + [statement(-4, equity=-1, net_income=0)]
     engine = FactorEngine(attach_statements(panel, rows).panel)
@@ -140,14 +140,14 @@ def test_invalid_denominators_and_original_eligibility(make_config):
 
 def test_financial_forecast_and_fixed_account_share_versions(make_config):
     pytest.importorskip("sklearn")
-    from quant_engine.factors import FactorEngine
-    from quant_engine.fundamentals import attach_statements
-    from quant_engine.ml import FeatureSpec
-    from quant_engine.ml.archive import audit_forecast
-    from quant_engine.ml.comparison import compare_models
-    from quant_engine.ml.models import ModelSpec
-    from quant_engine.ml.rolling import walk_forward
-    from quant_engine.universe import MarketPanel
+    from qfe_infra.factors import FactorEngine
+    from qfe_infra.fundamentals import attach_statements
+    from qfe_infra.ml import FeatureSpec
+    from qfe_infra.ml.archive import audit_forecast
+    from qfe_infra.ml.comparison import compare_models
+    from qfe_infra.ml.models import ModelSpec
+    from qfe_infra.ml.rolling import walk_forward
+    from qfe_infra.universe import MarketPanel
 
     config = make_config(opens=range(100, 160), symbols=("B", "AAPL"), alignment="union")
     panel = MarketPanel.from_csv(config.csv_dir, config.symbol_list)

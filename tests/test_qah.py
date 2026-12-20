@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from quant_engine.lab import service
-from quant_engine.qah import (Budget, Decision, LocalModel, Scripted, create_mission,
+from qfe_infra.lab import service
+from qfe_infra.qah import (Budget, Decision, LocalModel, Scripted, create_mission,
                               mission_status, resume_mission, run_mission)
 
 

@@ -1,7 +1,7 @@
 # Phase 22 · 本地模拟经纪商进程与断线演练
 
-[ProcessBroker](../src/quant_engine/paper/transport.py) 在单独的 Python 进程中运行
-[PaperBroker](../src/quant_engine/paper/broker.py)，复用相同的[账户和消息契约](../src/quant_engine/paper/contract.py)。
+[ProcessBroker](../src/qfe_infra/paper/transport.py) 在单独的 Python 进程中运行
+[PaperBroker](../src/qfe_infra/paper/broker.py)，复用相同的[账户和消息契约](../src/qfe_infra/paper/contract.py)。
 适用于 Linux 或 WSL 下的本地演练。数据只写入宿主指定的专用 SQLite 文件。
 依赖项目的 `.[tools]` 可选包。使用受信任的解释器、项目安装目录和账户目录，
 一个账户由一个宿主控制。进程分离能演练连接中断，双方仍拥有同一操作系统用户的权限。

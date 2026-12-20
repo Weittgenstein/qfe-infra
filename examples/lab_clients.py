@@ -7,13 +7,12 @@ from pathlib import Path
 import shutil
 import subprocess
 from time import monotonic
-import tomllib
 from uuid import uuid4
 
 from anyio.from_thread import start_blocking_portal
 from mcp import Client, StdioServerParameters
 
-from examples.lab_tools import baseline, grade, require
+from examples.lab_tools import baseline, grade, require, workspace_profile
 from qfe_infra.lab import Receipt
 from qfe_infra.lab.profiles import CONFIGS, prepare
 
@@ -23,28 +22,25 @@ TOOLS = ["lab_declare", "lab_replay", "lab_run", "lab_show"]
 
 @asynccontextmanager
 async def sdk(workspace):
-    client = workspace.parent.name
-    text = (workspace / CONFIGS[client]).read_text()
-    if client == "codex":
-        server = tomllib.loads(text)["mcp_servers"]["quant_lab"]
-    else:
-        server = json.loads(text)["mcpServers"]["quant_lab"]
+    identity, server, skill = workspace_profile(workspace)
     params = StdioServerParameters(command=server["command"], args=server["args"], cwd=workspace)
     async with Client(params, read_timeout_seconds=45) as session:
+        require(session.server_info and session.server_info.name == identity, "MCP server identity")
         tools = sorted(t.name for t in (await session.list_tools()).tools)
 
         async def call(name, args):
             result = await session.call_tool(name, args)
             return result.is_error, result.structured_content, result.content[0].text
 
-        yield call, dict(version=version("mcp"), protocol=session.protocol_version, tools=tools)
+        yield call, dict(version=version("mcp"), protocol=session.protocol_version, tools=tools,
+                         server=identity, skill=skill.parent.name)
 
 
 def verify(workspace, key, reference, connect):
     launcher = workspace / "lab"
     catalog = json.loads(subprocess.check_output([launcher, "--describe"], timeout=15))
     require(sorted("lab_" + o["name"] for o in catalog["operations"]) == TOOLS, "CLI discovery")
-    skill, = workspace.glob(".*/*/quant-lab/SKILL.md")
+    _, _, skill = workspace_profile(workspace)
     plan = json.loads(skill.read_text().split("```json\n")[1].split("\n```")[0])
     sessions = []
     client = workspace.parent.name

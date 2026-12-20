@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.performance import create_drawdowns, create_sharpe_ratio
+from qfe_infra.performance import create_drawdowns, create_sharpe_ratio
 
 
 def test_relative_drawdown_including_first_decline_and_recovery():

@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.factors import Factor, FactorEngine
-from quant_engine.universe import MarketPanel
+from qfe_infra.factors import Factor, FactorEngine
+from qfe_infra.universe import MarketPanel
 
 NAMES = ["MOM_20", "MOM_60", "REV_5", "VOL_20", "ILLIQ_20"]
 
@@ -67,7 +67,7 @@ def test_prefix_detects_forward_shift_and_rejects_last_date(make_config):
 
 def test_momentum_rank_excludes_ineligible_before_ranking(make_config):
     from examples.run_factors import momentum_rank
-    from quant_engine.universe import UniverseChange
+    from qfe_infra.universe import UniverseChange
 
     symbols = ("AAA", "BBB", "CCC")
     config = make_config(symbols=symbols, opens=list(range(100, 125)))

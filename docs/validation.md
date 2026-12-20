@@ -6,6 +6,88 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## S7 project identity and compatibility
+
+**December 21, 2026, Linux x86-64 under WSL.** These local checks cover
+the development checkout after [0.2.0](#public-release-020). The code and
+tests came from Git tree `fa0ff184d966dad40471c3b424ee2c251cf17ffd` before
+this documentation update. The checkout and the published wheel both report version `0.2.0`.
+Use the [migration guide](publishing.md#moving-from-020-to-the-s7-checkout)
+to distinguish them.
+
+### Upgrade from the published wheel
+
+In a disposable Python 3.12.3 environment we installed the cached PyPI
+wheel after matching its [published checksum](#public-release-020). We
+created the fixtures below, replaced the wheel by local file path and
+started a fresh interpreter. All inputs were synthetic. The checks used
+the same dependencies on both sides of the upgrade.
+
+| Check | Result |
+| --- | --- |
+| Python identities | The earlier `BacktestConfig` pickle loaded as the current class. In a separate comparison with the tagged source, all 15 public submodules exposed on initial import remained accessible. In both import orders, each of 276 implementation submodules resolved to one object under the two names. |
+| [Forecast archive](../src/qfe_infra/ml/archive.py) | A ridge model used `REV_5` and `MOM_20` on two symbols over 60 sessions. Training and validation ended on sessions 30 and 45. With a one-session horizon and refits every five sessions, the three archived folds passed the audit. All 30 forecasts matched a fresh fit exactly. |
+| [Client workspaces](llm_agents.md#client-identifiers) | The MCP SDK read an existing four-trial plan through each of three unchanged 0.2.0 profiles. Each server still identified itself as `quant_lab`, exposed only `lab_show` and started zero trials. |
+
+The [registry](../src/qfe_infra/experiments/registry.py) also ran a separate
+three-trial comparison with the tagged 0.2.0 source. Both revisions used
+seed 81, six symbols, 120 sessions, a two-session embargo and 12 basis
+points per round trip. The input checksum and three outcome hashes agreed,
+including the expected long-momentum failure. Each revision replayed all
+three outcomes. Replaying the old declaration under the new source failed
+the source digest check before another attempt could be recorded.
+Compatibility with historical imports does not waive replay checks or
+make an untrusted archive safe to load.
+
+### Interfaces and local environment
+
+- [Current profiles](../tests/test_lab_profiles.py) generate one `qfe-lab`
+  skill and one `qfe_lab` server. The legacy option reproduced the contents
+  and file modes of all 18 files from three 0.2.0 clients in both permission
+  modes. The SDK checked the Lab, mission and integrated research service
+  names and access rules. With networking disabled, `agy mcp list` 1.6.1
+  listed each name in a separate disposable global configuration. Neither
+  workspace-only configuration appeared in that listing. The
+  [authenticated check](#antigravity-cli) used the earlier names. S7 made
+  no remote model requests.
+- [Native tick scanning](ticks.md) produced the same results and first
+  invalid row for both Python loaders against the original library and
+  both new library names. A C++ caller built against the old header loaded
+  the new compatibility library. Release and sanitizer builds each passed
+  both CTest cases with GCC 13.3 and CMake 3.28.3. Other platforms remain
+  untested.
+- After moving the checkout, both the canonical path and a local compatibility
+  symlink reproduced `qfe demo`. Fresh launchers used the physical directory
+  and retained the virtual environment interpreter. Archived configurations
+  and research outputs were left intact. The [provider tests](../tests/test_tiingo.py)
+  and [survey checks](../tests/test_public_surveys.py) used simulated HTTP
+  responses only.
+
+### Regression and packaging
+
+- `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q`
+  passed all **2,830 tests in 665.59 seconds with zero skips** on Python
+  3.12.3. This included 17 PostgreSQL 16.16 tests in a disposable
+  `quant_test_*` database on a private Unix socket with TCP disabled.
+  The cluster stopped after the run. A preliminary run was interrupted
+  during compatibility fixes. Only the complete rerun is counted.
+- The [core workflow](../.github/workflows/core.yml) passed 515 tests and
+  its zero-skip check locally with NumPy 2.5.5 and pandas 3.1.2. It emitted
+  131 warnings, including pandas deprecations in statsmodels.
+- Python 3.11.18, 3.12.3 and 3.13.15 each passed 195 distribution tests,
+  [archive verification](../tools/check_release.py), SHA-256 checks and
+  strict Twine checks. In each environment the direct wheel matched the
+  wheel rebuilt from the source distribution byte for byte.
+- We installed the same Python 3.12 build into three fresh environments
+  outside the repository. Each passed `pip check` and the
+  [wheel smoke test](../tools/smoke_release.py) with one fill and final
+  equity of USD 100,798.70. Both input formats for the
+  [16-quarter study](../examples/monetary_policy_to_execution/README.md)
+  produced identical reports within each environment. The independent
+  verifier counted 107 fills and USD 96,401.46 in final equity. The
+  [six-account study](../examples/policy_to_portfolio/README.md) also
+  reconciled on Python 3.12. No artifacts were published.
+
 ## Antigravity CLI
 
 ### Authenticated session and read-only query
@@ -35,7 +117,7 @@ and experiment ID, at most once per session.
 
 Before the second prompt, an offline SDK check confirmed that the relay
 blocked a different tool, a changed request ID, a changed experiment ID and
-a duplicate call. In the second native session, the [Lab journal](../src/quant_engine/lab/service.py)
+a duplicate call. In the second native session, the [Lab journal](../src/qfe_infra/lab/service.py)
 recorded one `show` event from `agy` with status `ok`, zero attempts and the
 same result hash as the original declaration. The model returned
 `pending = [1, 2, 3, 4]`, `complete = false` and `attempts = 0`, matching the
@@ -51,7 +133,7 @@ native client. The first cancellation occurred before Lab authorization.
 **December 21, 2026 (local time), source revision `8360a43`.** On Linux
 x86-64 under WSL, `agy --version` reported 1.6.1. The native checks used
 bubblewrap 0.9.0 with networking isolated, disposable home directories and
-no user credentials. The [profile generator](../src/quant_engine/lab/profiles.py)
+no user credentials. The [profile generator](../src/qfe_infra/lab/profiles.py)
 created a read-only synthetic workspace with `--read-only`.
 
 | Check | Observation |
@@ -546,7 +628,7 @@ or investment performance claim.
 
 **Historical compatibility.** Run each wheel in a separate interpreter with
 the same dependencies. Recheck results with the [independent account
-audit](../src/quant_engine/comparison/audit.py). The S6 wheel at `1fe9f75`
+audit](../src/qfe_infra/comparison/audit.py). The S6 wheel at `1fe9f75`
 and the replacements at `ac3b0de` and `7de56a2` gave identical digests over the nine N1
 result tables on the following local [2015–24 snapshots](history_pilot.md#daily).
 Use sorted symbols, USD 100,000 and 50 bps slippage. The periodic target
@@ -714,7 +796,7 @@ and missing files returned code 2 in both daily module CLIs.
   trials, including two expected failures. A fresh declaration under S5
   matched the input digest and all six outcome hashes.
 - A trusted synthetic Ridge archive created with the original wheel passed
-  [forecast verification](../src/quant_engine/ml/archive.py) under S5.
+  [forecast verification](../src/qfe_infra/ml/archive.py) under S5.
   All 30 predictions across three folds matched with scikit-learn 1.10.0
   and Joblib 1.6.0.
 - The [mission checks](llm_agents.md#llm5) covered permissions, failed

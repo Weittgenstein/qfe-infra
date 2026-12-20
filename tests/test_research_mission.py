@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from quant_engine.lab import synthetic_tools
-from quant_engine.qah import Budget, Scripted, resume_mission
-from quant_engine.research_mission import (ResearchPolicy, ResearchTask, audit, run_research,
+from qfe_infra.lab import synthetic_tools
+from qfe_infra.qah import Budget, Scripted, resume_mission
+from qfe_infra.research_mission import (ResearchPolicy, ResearchTask, audit, run_research,
                                            start_research, verdict)
 
 

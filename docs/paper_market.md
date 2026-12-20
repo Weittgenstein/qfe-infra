@@ -1,6 +1,6 @@
 # Phase 23A · 美元精度和模拟行情输入
 
-[新版行情模块](../src/quant_engine/paper/market.py)用 `Tick` 交付原始报价与公司行动。
+[新版行情模块](../src/qfe_infra/paper/market.py)用 `Tick` 交付原始报价与公司行动。
 [Phase 22](paper_feed.md) 的 `Frame` 和 `Delivery` 仍使用整数美分。两种输入分开读取，
 不能把旧的 `prices` 整数原样拷入新协议。Python 消息与 JSONL 需要项目的 `.[tools]`，
 历史快照另需 `.[research]` 中的交易日历。
@@ -11,7 +11,7 @@
 `units(value)` 接受有符号的整数美元、十进制字符串或 `Decimal`，拒绝二进制浮点数、
 布尔值、非有限值及无法精确表示的尾数。十进制字符串可用科学记数法，
 展开前限制非零金额最高位指数为 −12 到 4095。价格和每股现金额另受项目
-[日线数据](../src/quant_engine/datasets/models.py)范围约束，美元值须小于 10²⁰。
+[日线数据](../src/qfe_infra/datasets/models.py)范围约束，美元值须小于 10²⁰。
 `dollars(atoms)` 把整数金额精确构造成小数点后 12 位的 `Decimal`。
 两方向转换都不依赖全局小数精度和舍入方式。
 

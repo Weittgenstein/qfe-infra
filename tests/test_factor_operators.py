@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quant_engine.factors import operators as op
+from qfe_infra.factors import operators as op
 
 
 def frame(values):

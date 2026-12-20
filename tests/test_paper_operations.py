@@ -6,13 +6,13 @@ import sys
 
 import pytest
 
-from quant_engine.accounts import sleeves
-from quant_engine.experiments.registry import ExperimentBusy
-from quant_engine.mission_store import MissionStore
-from quant_engine.paper import operations as op
-from quant_engine.paper.broker import PaperBroker
-from quant_engine.paper.contract import Disconnected, Order
-from quant_engine.paper.feed import Delivery, read_stream, synthetic_stream
+from qfe_infra.accounts import sleeves
+from qfe_infra.experiments.registry import ExperimentBusy
+from qfe_infra.mission_store import MissionStore
+from qfe_infra.paper import operations as op
+from qfe_infra.paper.broker import PaperBroker
+from qfe_infra.paper.contract import Disconnected, Order
+from qfe_infra.paper.feed import Delivery, read_stream, synthetic_stream
 
 
 FEED = tuple(synthetic_stream())
@@ -183,7 +183,7 @@ def test_foreign_order_quarantines_account(tmp_path):
 
 def test_cli_restart_with_independent_broker(tmp_path):
     def cli(*args, rc=0):
-        p = subprocess.run([sys.executable, "-m", "quant_engine.paper", "--root", tmp_path, *args],
+        p = subprocess.run([sys.executable, "-m", "qfe_infra.paper", "--root", tmp_path, *args],
                            capture_output=True, text=True, timeout=25)
         assert p.returncode == rc, p.stderr
         return json.loads(p.stdout)
