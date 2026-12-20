@@ -260,3 +260,12 @@ class Account:
         self._positions[symbol] *= integer(split, 1)
         self.cash += credit
         self._record("distribution", stamp, symbol=symbol, dividend=dividend, split=split, credit=credit)
+
+    def cashflow(self, at, *, income=0, liability=0):
+        """Host-posted external cash flows in cents, outside any live order batch."""
+        stamp = self._check(at)
+        net = integer(income)-integer(liability)
+        if self._decision is not None or self.free + net < 0:
+            raise ValueError("Insufficient free cash or unresolved execution")
+        self.cash += net
+        self._record("cashflow", stamp, income=income, liability=liability)

@@ -82,6 +82,9 @@ def audit(book):
             holdings[k] = holdings.get(k, 0) + n
             if not holdings[k]:
                 del holdings[k]
+        elif kind == "cashflow":
+            _require(decision is None and min(event["income"], event["liability"]) >= 0)
+            cash += event["income"] - event["liability"]
         elif kind == "distribution":
             _require(decision is None and k in holdings and k not in expiry)
             _require(event["credit"] == holdings[k]*event["dividend"] >= 0 and event["split"] >= 1)

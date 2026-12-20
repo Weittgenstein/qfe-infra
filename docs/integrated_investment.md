@@ -5,6 +5,13 @@ cents, whole shares or contracts and explicitly zoned timestamps. It has no
 broker connection. These rules apply to this account. Existing daily and paper
 account conventions remain separate.
 
+Run `.venv/bin/python -m examples.investment_system` from a checkout.
+The [standalone script](../examples/investment_system.py) exports only
+synthetic data to a new `outputs/investment/<run>/synthetic.json` file.
+Use `.venv/bin/python -m pytest -q tests/test_investment_*.py` to repeat the
+checks. The account, hedge, execution and control studies run on the base
+dependencies. Fitting an option surface requires the pricing extra.
+
 ## Phase 38 · From research to an account
 
 An `Intent` carries absolute targets in lots. Omitted positions stay in the
@@ -82,6 +89,51 @@ The same stock decline with a flat index leaves 68,899 cents. The artificial
 100-cent premium is a quoted input, separate from the Q benchmark. The
 curve test recovers 4% and 20% on a synthetic chain with a held-out strike
 to absolute tolerance 1e−10 and checks the rounded put by call parity.
+
+The example implements the selected hedge through the two venues below.
+In the joint decline the six fills produce 118,769 cents in NAV. Relative
+to the 118,899-cent scenario at quoted marks the gap is 130 cents of actual
+spread and depth costs. Both calculations include 101 cents in commissions.
+
+## Phase 40 · Does another decision date help?
+
+`control_study()` tests seven policies on the same 64 paths. Three steps each
+carry two public shocks. The index moves up or down 120 cents. The stock
+adds independent noise of ±80 cents to the index change. Each starts at
+1,000 cents. Under Q the four branches are equiprobable, so both processes
+are martingales at zero interest. The eight-unit index put is marked from
+its 1,000-cent strike by binomial expectation. This finite market uses its
+own Q law. The Black–Scholes mark above applies to a different experiment.
+
+Under P the index rises with probability .58 initially, .36 after a decline
+and .72 after an increase. `HedgeTree` starts with 12,000 cents, adds 150 at
+the first arrival and pays a 400-cent terminal liability. Unpaid liabilities
+are ring-fenced in cash. Choose zero, four or eight shares and zero or one put.
+Commissions are four cents per lot. Dates are synthetic. A decision trades at
+the unchanged following open with full liquidity, then shocks arrive. No put
+trade occurs at a zero premium. A dedicated host operation, `cashflow`,
+posts income and obligations outside trade batches.
+
+The first three rules target the nearest half-invested stock position at
+inception, at every decision, or when the stock weight leaves [35%, 65%].
+The next three optimize short horizons or sampled continuations. Myopic
+choice maximizes one-step expected utility. Model predictive control solves
+two steps ahead and implements the first action. Tabular fitted Q uses 64
+training draws per public node with seed 4001, common across actions.
+The exact Bellman solve uses P and the full remaining horizon. Both methods
+require a simulator with known states and feasible actions. Each policy
+receives the public prefix and the actual cash and positions on each replay.
+
+Terminal CRRA utility uses risk aversion four. Losses are relative to holding
+cash plus external flows. Expected shortfall uses the worst 10% probability
+mass. Downside RMSE uses squared deficits below the same cash benchmark.
+Full control yields 12,055.87 cents of certainty equivalent. Myopic and
+two-step control both lose 1.13 cents relative to that benchmark. Sampled Q
+loses 109.39 cents at this seed. One synthetic calibration cannot establish
+a general ranking. The [checks](../tests/test_investment_control.py) compare
+the value with the independently booked terminal utility to 1e−12, enumerate
+all 7,776 candidate action assignments in a two-step problem and verify Q
+martingales node by node.
 
 ## Phase 41 · What does liquidity change?
 

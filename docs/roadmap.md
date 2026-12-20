@@ -57,7 +57,7 @@ apply to the official example as well as private projects.
 | CE20 | Dynamic operating and investment decisions | Verify policies with an independent small economy and isolate financing effects. |
 | CE21 | Macro transmission and claims | Reconcile channel contributions to prices under explicit cash flow and discount assumptions. |
 | [39](integrated_investment.md) | Portfolio protection | Fund shares and index puts jointly. Check premiums, basis risk and final settlement. |
-| 40 | Dynamic decisions | Compare feasible policies with an exact finite benchmark after costs. |
+| [40](integrated_investment.md) | Dynamic decisions | Compare feasible policies with an exact finite benchmark after costs. |
 | [41](integrated_investment.md) and Flagship V2 | Liquidity and execution feedback | Hold parent orders fixed before allowing feedback. Rebuild positions under partial execution. |
 | LLM21–22 | Integrated missions and evaluation | Challenge investment proposals, deny unauthorized actions and compare matched tasks including recovery and costs. |
 | 42 and Flagship V3 | Independent validation and transfer | Compare economic and decision alternatives, change industry, replay outside the checkout and publish the evidence and limits. |
