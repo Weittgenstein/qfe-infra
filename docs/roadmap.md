@@ -153,10 +153,12 @@ See [the checks and their scope](validation.md#community-and-external-use).
 
 ### LLM2 — Outstanding native client verification
 
-These checks remain deferred with A2. Verify
-discovery, execution, recovery, replay and denial with the missing clients
-in [isolated workspaces](llm_agents.md#外部客户端). SDK profiles alone
-cannot close this item. Live deployment requires a separate decision.
+[Antigravity CLI 1.6.1](validation.md#antigravity-cli) completed ACP
+initialization. The isolated session required authentication. The remaining
+checks are deferred with A2. Verify skill and tool discovery, execution,
+recovery, replay and denial in [isolated workspaces](llm_agents.md#外部客户端).
+SDK profiles alone cannot close this item. Live deployment requires a
+separate decision.
 
 ## Execution sequence
 
@@ -390,7 +392,7 @@ are independent of the self-developed Quant Agent Harness (QAH).
 | Step | Inputs | Deliverable and acceptance check |
 | --- | --- | --- |
 | LLM1 · Lab tools | 13 | [Implemented](llm_agents.md#本地研究工具). Typed operations, permissions, budgets, recovery and audit. Match six synthetic trials, including two expected failures. Reject holdout access. |
-| LLM2 · External harnesses | LLM1 | [CLI, MCP and skills implemented](llm_agents.md#外部客户端). Discovery, execution, recovery, replay and denial verified via three SDK profiles and Codex App Server. Actual Claude Code and Antigravity clients unavailable. |
+| LLM2 · External harnesses | LLM1 | [CLI, MCP and skills implemented](llm_agents.md#外部客户端). Discovery, execution, recovery, replay and denial verified via three SDK profiles and Codex App Server. [Antigravity CLI checks](validation.md#antigravity-cli) are partial. Native Claude Code verification remains open. |
 | LLM3 · Independent runtime | LLM1 | [Implemented](llm_agents.md#llm3). Scripted and local GGUF loops matched the CLI baseline. Tested permissions, budgets, retries and evidence checks. |
 | LLM4 · Context and memory | LLM3 | [Implemented](llm_agents.md#llm4). Compared four bounded evidence views and tested revisions, isolation and retention of counterevidence and task limits. |
 | LLM5 · Durable missions | LLM3–4 | [Implemented](llm_agents.md#llm5). Recovered committed effects across worker loss and checked cancellation, expiry, concurrent resume and CLI/MCP reconnection. |

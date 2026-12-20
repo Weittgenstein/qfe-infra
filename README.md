@@ -267,11 +267,12 @@ and examine which quotes were visible when the order was sent.
 
 ## Using AI agents
 
-- **Bring a client.** Let Codex, Claude Code or Antigravity use the CLI or
-  Python with the permissions you grant. [Generated workspaces](docs/llm_agents.md#外部客户端)
-  also expose a bounded synthetic experiment through MCP and a shared skill.
-  The three SDK profiles have been tested. Native tool checks cover Codex
-  App Server without inference. Native Claude Code and Antigravity checks remain open.
+- **Bring a client.** Use Codex or Antigravity CLI (`agy`) with the permissions
+  you grant. [Generated workspaces](docs/llm_agents.md#外部客户端) include a
+  shared skill and expose a synthetic experiment through the CLI and MCP.
+  Both profiles passed the MCP SDK checks. Codex App Server also ran the
+  tools without model inference. [Native Antigravity checks](docs/validation.md#antigravity-cli)
+  cover initialization and configuration only.
 - **Run a local mission.** The [Quant Agent Harness](docs/llm_agents.md#在自己的项目中试用)
   handles task state, budgets, permissions, recovery and evidence. Start with
   a script or supply a compatible local GGUF model. The current worker has

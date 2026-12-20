@@ -233,6 +233,11 @@ SDK 默认协商 2026-07-28。另有 2025-11-25 兼容测试。若环境禁止�
 重放与六项原始试验逐一一致，包含两项符合预期的样本不足和一次越权留出请求被拒。
 模型调用为零。交互式 Bash 同样未找到 `claude`、`agy`，本次没有新增原生客户端覆盖。
 
+**December 21 follow-up.** [Antigravity CLI 1.6.1](validation.md#antigravity-cli)
+completed ACP initialization in an isolated environment. Creating a session
+required authentication. The global configuration appeared in `agy mcp list`.
+Workspace discovery and native tool calls remain open.
+
 在 Linux 的可编辑安装、标准 Git 检出和可用的 bubblewrap 环境中，追加 `--with-codex`
 可运行[真实 App Server 适配检查](../examples/lab_codex.py)。它使用临时 HOME，
 隔离网络，只读挂载工作区、源码、虚拟环境及版本元数据，允许写入合成实验状态。

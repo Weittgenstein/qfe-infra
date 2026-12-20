@@ -6,6 +6,34 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## Antigravity CLI
+
+**December 21, 2026 (local time), source revision `8360a43`.** On Linux
+x86-64 under WSL, `agy --version` reported 1.6.1. The native checks used
+bubblewrap 0.9.0 with networking isolated, disposable home directories and
+no user credentials. The [profile generator](../src/quant_engine/lab/profiles.py)
+created a read-only synthetic workspace with `--read-only`.
+
+| Check | Observation |
+| --- | --- |
+| `agy mcp list` in an empty workspace | No servers listed. |
+| Same command with only the generated `.agents/mcp_config.json` | No servers listed. |
+| Same command in an empty workspace with a copy of that file at `~/.gemini/config/mcp_config.json` in a temporary home | Listed `quant_lab` as an enabled stdio server with the expected read-only command. |
+| `agy acp` in the generated workspace | `initialize` negotiated protocol version 1. `session/new` returned `-32000 Authentication required` before any prompt. |
+
+The [MCP guide](https://antigravity.google/docs/mcp/?tab=cli) distinguishes
+global settings from workspace configuration. The listing alone cannot
+establish whether a session loads the workspace server. The global copy
+was a control for this check. Keep project settings local to the workspace.
+
+The [MCP SDK tests](../tests/test_lab_mcp.py) exercised the generated
+Antigravity profile separately. SDK 2.3.0 reproduced all six synthetic
+outcomes, including two expected insufficient-history failures, after a
+reconnection. It also denied a holdout request. Native skill and tool
+discovery, execution, recovery, replay and denial remain unverified.
+The [ACP setup guide](https://antigravity.google/docs/cli/acp/) describes
+authentication for a subsequent session. No model calls were made.
+
 ## Integrated economic research
 
 **Development checkout after 0.2.0, December 20, 2026 (local time).**
