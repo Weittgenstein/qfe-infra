@@ -166,7 +166,7 @@ def study(trades, quotes, pairs=None):
     return report, by_symbol, audit
 
 
-def from_archive(folder):
+def from_archive(folder, *, include_volume=False):
     """Verify local sample files before evaluating them. No network access."""
     root = Path(folder)
     metadata = (root / "summary.json").read_bytes()
@@ -184,4 +184,9 @@ def from_archive(folder):
             or list(by_symbol.index) != info["paired_groups"]):
         raise ValueError("Inconsistent TAQ coverage")
     report["source_summary_sha256"] = sha256(metadata).hexdigest()
+    if include_volume:
+        trades = inputs["trades"]
+        if not np.array_equal(trades.row, audit.trade_row):
+            raise ValueError("Trade volume misaligned with the audit")
+        audit["shares"] = pd.to_numeric(trades.Trade_Volume).to_numpy()
     return report, by_symbol, audit
