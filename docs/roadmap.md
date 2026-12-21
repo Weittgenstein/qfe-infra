@@ -36,7 +36,10 @@ project transfer](replication.md). No further development milestone is
 scheduled. Review the [remaining limits](#research-grade-models-empirical-foundations-and-professional-applications)
 before choosing a new research question.
 
-The next release version remains open. The
+The [0.3.0 source](../CHANGELOG.md#030) brings together the third through
+fifth research cycles and S7. [Local checks](validation.md#local-preparation-of-030)
+cover installation and upgrades. [Publication](publishing.md#distribution-version)
+requires separate maintainer decisions. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
 A2 remain deferred. Neither is scheduled as the next step.
 
@@ -81,7 +84,7 @@ apply to the official example as well as private projects. The three
 flagship stages share one [standalone project](../examples/monetary_policy_to_execution/README.md).
 V1 uses a stock portfolio, V2 adds protection and alternative execution
 schedules, and V3 evaluates transfer and independent analyst review.
-These stages describe study configurations within the development checkout.
+These stages describe configurations of the same study.
 
 | Milestone | Deliverable | Acceptance |
 | --- | --- | --- |
@@ -741,7 +744,8 @@ These additions shipped in the [first QFE Infra release](validation.md#public-re
 
 ### Implemented after 0.2.0
 
-These studies require the matching development checkout and its dependencies.
+The [0.3.0 source](../CHANGELOG.md#030) includes these studies. Use the
+matching source distribution and the dependencies listed in each guide.
 
 - Phases 29–30 [issuer accounts](issuer_accounts.md) and Phase 31 [quarterly cash flows](issuer_forecast.md).
 - Phases 32–33 [corporate valuation and financial policy](corporate_valuation.md) with separate claim ledgers.

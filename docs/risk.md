@@ -71,7 +71,7 @@ from cash, cap exposure at the smaller of the budget and the sum of
 permitted turnover and the weight that can be retained after required
 exits, single-name limits and sector limits.
 
-In [the development checkout](integrated_investment.md), an empty forecast
+In [0.3.0](integrated_investment.md), an empty forecast
 cross-section records `ABSTAIN` and leaves holdings intact. Turnover is
 zero and volatility is unavailable if the account is invested. Earlier
 versions targeted cash on these dates. On dates with forecasts, ineligible

@@ -3,6 +3,59 @@
 The historical `v0.1.0` tag belongs to the original backtester. Record the
 full Git commit ID when working from a checkout between releases.
 
+## 0.3.0
+
+How does a rate change reach a firm's cash flows, and when should an
+investor trade on that information? QFE Infra 0.3.0 connects household
+decisions, product markets and company valuation to a portfolio that
+must pay for its trades.
+
+### From Monetary Policy to Market Execution
+
+Run `examples/monetary_policy_to_execution/` from the source distribution.
+Follow three fictional homebuilders through a policy announcement. Rebuild
+what the analyst knew at each close, compare forecasts with realized cash
+flows and reconcile orders, fees and settled positions. The stock study
+runs offline with the base installation. Its synthetic results depend on
+the simulated economy and the investor's assumptions.
+
+### Research tools
+
+- Reconstruct quarterly accounts from dated filings, forecast investment
+  and financing needs, and value separate claims on the firm. Compare
+  competing explanations of demand, margins and household spending.
+- Check identification, estimation uncertainty and sensitivity to model
+  assumptions. Rebuild seven dated US references locally with your own
+  copies of the inputs. The package includes the builders and checks.
+  Data archives and fitted US estimates stay on your host.
+- Compare asset prices, forecast errors and investment outcomes separately.
+  Test funding constraints, hedges and execution costs. The optional
+  `specialists` extra adds QuantLib, PyBLP, CVXPY and Clarabel.
+- Use the QFE Agent Harness or external clients to inspect model evidence
+  and review a proposed calibration. Research, holdout evaluation and paper
+  orders require separate permissions. Native client coverage remains partial.
+
+### Upgrading from 0.2.0
+
+Use Python 3.11 or later. Install the checked wheel by path or, once
+published, run `python -m pip install --upgrade "qfe-infra==0.3.0"`.
+Run `python -m pip check` and `qfe demo`. The ten-bar demo ends with
+USD 100,798.70 in equity after one trade and USD 1.30 in fees.
+
+Use `qfe_infra` for new imports. Implementations now live under this name.
+Legacy `quant_engine` imports and module commands remain available, as do
+legacy MCP client profiles and the original tick scanner v1 ABI. Preserve
+the original environment and inputs for exact historical reproductions.
+
+Review the following changes before comparing results across versions.
+
+- An empty forecast set in risk replay records `ABSTAIN` and preserves
+  holdings. Volatility is unavailable for an invested account on that date.
+- European option Monte Carlo estimates can omit the normal confidence
+  interval when too few simulated paths pay off.
+- The quarterly filing workflow accounts for amendments to the prior
+  quarter published on the same day before differencing cumulative amounts.
+
 ## 0.2.0
 
 QFE Infra connects economic models, financial research and simulated trading.

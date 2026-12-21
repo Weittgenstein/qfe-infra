@@ -36,7 +36,7 @@ checkout follow an issuer from [dated financial statements](docs/issuer_accounts
 through [cash flow forecasts](docs/issuer_forecast.md) to [valuation and financing](docs/corporate_valuation.md).
 Explore how [competition](docs/product_market.md) affects margins and when
 [household state prices](docs/production_pricing.md) agree with a constant
-discount rate. These studies were added after the 0.2.0 release.
+discount rate.
 
 ## Quickstart
 
@@ -45,7 +45,9 @@ provides the CLI, Python API, NumPy and pandas. The demo runs offline
 on a CPU without Git, credentials, a database, Julia or an LLM.
 
 Install the latest release from [PyPI](https://pypi.org/project/qfe-infra/).
-For development builds, [install a specific GitHub revision](docs/getting_started.md#install-a-specific-revision).
+The [0.3.0 source](CHANGELOG.md#030) adds the flagship, issuer studies and
+dated US reference builders. For these examples, use the matching source
+distribution or [install this checkout](docs/getting_started.md#install-from-a-checkout).
 
 ```bash
 python3 -m venv .venv
@@ -137,8 +139,7 @@ Orders compete for liquidity at two venues on the next trading day.
 | How much of the target can be filled? | Reconstruct [executions and custody](examples/monetary_policy_to_execution/verify.py) before using the account for another decision. |
 | Can an AI agent challenge the valuation? | Give a [second analyst](docs/integrated_agents.md) the dated evidence. Grant paper trading and outcome scoring separately. |
 
-Run from the root of a **source checkout** in an active environment. The
-flagship and issuer studies use APIs added after the PyPI 0.2.0 release.
+Run from the root of the **0.3.0 source tree** in an active environment.
 The default study runs offline with the base dependencies.
 
 ```bash
@@ -245,6 +246,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install ".[research,ml,risk]"
 python -m pip check
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python examples/compare_models.py --demo-statements --risk \
     --max-sector .35 --max-volatility .20 --output-dir outputs/risk
 ```
@@ -252,6 +254,8 @@ python examples/compare_models.py --demo-statements --risk \
 The example generates 30 stocks over 600 weekdays with synthetic sector labels
 and quarterly revisions. It selects a model on validation data, refits every
 20 sessions and produces forecasts for 118 out-of-sample sessions.
+Record the numerical libraries and thread counts alongside the results.
+Small changes in optimized weights can [change individual trades](docs/validation.md#six-account-reproducibility).
 
 Compare forecast Top-K, fixed-factor Top-K and eligible equal weight with
 minimum variance, risk parity and mean–variance. The three optimized accounts

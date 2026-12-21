@@ -7,9 +7,9 @@ forecast revisions, implementation costs and settled positions.
 
 ## Run a stock portfolio
 
-Use a fresh directory and install the development checkout. This example
-uses APIs added after 0.2.0. The default study needs NumPy and pandas.
-The following commands start at the source root with an active environment.
+Start at the root of the 0.3.0 source distribution or matching checkout
+with a fresh virtual environment active. The default study needs only
+the base package with NumPy and pandas.
 
 ```bash
 python -m pip install .

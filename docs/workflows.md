@@ -34,7 +34,7 @@ historical studies.
 ## Integrated research
 
 The [flagship project](../examples/monetary_policy_to_execution/README.md)
-runs in a checkout after 0.2.0 or in its own directory with the matching
+runs in the 0.3.0 source tree or in its own directory with the matching
 wheel installed. Only the final row below requires the tools extra.
 The other commands use base Python dependencies.
 
@@ -55,8 +55,8 @@ Solving a fresh structural model uses the [Julia environment](economics.md#ce1).
 
 ## Issuer research
 
-The [corporate finance guide](corporate_finance.md) covers the source checkout
-after 0.2.0. Use the base installation for synthetic accounts, valuation
+The [corporate finance guide](corporate_finance.md) covers the 0.3.0
+source tree. Use the base installation for synthetic accounts, valuation
 and financial policy. Add `.[econometrics,ml]` for forecasts, the
 [Julia environment](economics.md#ce1) for structural studies and `.[tools]`
 for scripted agent evaluation. Local inference uses `.[qah]`.

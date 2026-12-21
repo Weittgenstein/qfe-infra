@@ -19,6 +19,8 @@ from tempfile import TemporaryDirectory
 import tomllib
 import zipfile
 
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 from packaging.version import Version
 import yaml
 
@@ -100,6 +102,13 @@ def check_project(files, expected_version=None):
         raise ValueError("Use a canonical public version in pyproject.toml")
     if expected_version is not None and label != expected_version:
         raise ValueError(f"Expected version {expected_version}, found {label}")
+    # Installing the standalone study's extras must keep the wheel under test.
+    lines = files["examples/policy_to_portfolio/requirements.txt"].decode().splitlines()
+    requirements = (Requirement(line) for line in lines if line.strip() and not line.lstrip().startswith("#"))
+    study = [req for req in requirements if canonicalize_name(req.name) == project["name"]]
+    if (len(study) != 1 or study[0].url or study[0].marker
+            or not study[0].specifier.contains(parsed, prereleases=True)):
+        raise ValueError(f"policy_to_portfolio must accept the local qfe-infra {label} wheel")
     # Read the archived literal without importing a possibly different editable install.
     tree = ast.parse(files["src/qfe_infra/_version.py"])
     versions = [ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)

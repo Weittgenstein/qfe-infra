@@ -17,7 +17,9 @@ If this environment already has `personal-quant-engine`, follow the
 distributions share files.
 
 For [From Monetary Policy to Market Execution](../examples/monetary_policy_to_execution/README.md),
-install a checkout after 0.2.0 or a local wheel from that revision.
+install the [0.3.0 source tree](#install-from-a-checkout) or a
+[matching wheel](#install-a-wheel-in-a-separate-project). The 0.2.0
+release predates this study. Copy the scripts from the source distribution.
 The stock portfolio, index puts and independent audit run offline without
 extras. Start from the two release archives before adding a structural
 solution or a separately authorized analyst.
@@ -25,20 +27,22 @@ solution or a separately authorized analyst.
 ## Install from PyPI
 
 The [quickstart](../README.md#quickstart) installs the latest compatible
-release. To reproduce a study with [version 0.2.0](https://pypi.org/project/qfe-infra/0.2.0/),
-pin the version in a fresh environment.
+release. Check the installed version before choosing an example.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "qfe-infra==0.2.0"
+python -m pip install qfe-infra
 python -m pip check
+python -c "from importlib.metadata import version; print(version('qfe-infra'))"
 qfe demo --output-dir runs
 ```
 
-Use the [matching source archive](https://github.com/Weittgenstein/qfe-infra/releases/tag/v0.2.0)
-for the examples and [verify the files](validation.md#public-release-020)
-when reproducing a specific build. The earlier
+Pin `qfe-infra==0.3.0` once that version is available on PyPI. For a
+historical [0.2.0 study](https://pypi.org/project/qfe-infra/0.2.0/), use
+`python -m pip install "qfe-infra==0.2.0"` in a fresh environment,
+take the examples from the [matching source archive](https://github.com/Weittgenstein/qfe-infra/releases/tag/v0.2.0)
+and [verify the files](validation.md#public-release-020). The earlier
 [`0.2.0rc1` build on TestPyPI](validation.md#testpypi-candidate) predates
 the standalone policy study. Keep the two indexes separate.
 
@@ -188,17 +192,16 @@ and verify its two fills. For private inputs, choose [data paths and permissions
 ## Add dependencies as needed
 
 For [replication and model transfer](replication.md), work from the
-development checkout. Install `.[econometrics]` for the Python controls.
+0.3.0 source tree. Install `.[econometrics]` for the Python controls.
 The optional `specialists` extra adds QuantLib for dated claims, PyBLP
 for demand estimation and CVXPY with Clarabel for constrained funding.
 Each backend loads only on request. Julia has a separate
-[environment](economics.md#ce1). The published 0.2.0 wheel predates
-these studies.
+[environment](economics.md#ce1).
 
 Use the [resource table](configuration.md#choose-resources-by-task) and the
 individual study guide to select extras. For the [six-account study](../README.md#six-account-study),
-run `python -m pip install "qfe-infra[research,ml,risk]==0.2.0"` for
-the published release or `python -m pip install -e ".[research,ml,risk]"`
+run `python -m pip install "qfe-infra[research,ml,risk]"` for the
+latest release or `python -m pip install -e ".[research,ml,risk]"`
 from a checkout. The scripts are in the source tree.
 To install the same extras for your own scripts from a directory with
 one wheel, run the following in the active environment.
