@@ -139,20 +139,27 @@ def _normalize(meta, payload, symbol, year, start, ends, available, local):
         raise ValueError("Choose one availability clock")
     ingested = instant(meta["ingested_at"])
     versions, prior, seen = [], {}, set()
-    for (filed, accession, q, form), group in sorted(_group(payload, year, start, ends).items()):
+    # Treat each filing day as a single publication batch. Resolve the
+    # preceding fiscal quarter first, including a same-day amendment.
+    # Accession strings convey identity only, never intraday precedence.
+    groups = _group(payload, year, start, ends)
+    for key in sorted(groups, key=lambda k: (k[0], k[2])):
+        filed, accession, q, form = key
+        group = groups[key]
         if accession in seen:
             raise ValueError("Inconsistent filing identity")
         seen.add(accession)
         published = instant(filed_day(filed))
+        if q in prior and prior[q][0] == published:
+            raise ValueError("Ambiguous same-day versions of a fiscal quarter")
         received = ingested if local else published if available is None else instant(available[accession])
         known = max(published, received)
         source = dict(cik=cik, accession=accession, form=form, filed=filed, unit="USD", taxonomy="us-gaap",
                       start=str(start), ends=list(map(str, ends)), archive=meta["sha256"],
                       ingested_at=ingested.isoformat(), available_at=received.isoformat())
-        # Freeze prior inputs at publication. Never backfill from a later amendment.
+        # Freeze the preceding YTD input at publication. Wait for both
+        # receipts below. Never backfill from a later publication batch.
         previous = prior.get(q - 1)
-        if previous is not None and previous[0] >= published:
-            previous = None
         amounts, trace = {}, {}
         for field in {**BALANCES, **FLOWS, **COMPONENTS}:
             old = previous[3].get(field, []) if previous else []

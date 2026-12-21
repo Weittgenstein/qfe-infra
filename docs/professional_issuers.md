@@ -28,9 +28,17 @@ the 53rd week to the first quarter. Omit `extra` for a 52-week year.
 
 `disclosures(sources, clock="receipts")` enforces a publication floor at
 the start of the next New York day after filing and waits for each receipt.
-Deriving a discrete quarter from year-to-date amounts additionally requires
-the previous comparable input to be known. Use `clock="local"` to wait for
-the whole archive or `clock="filing_day"` for the historical approximation.
+Treat filings published on the same day as one batch. To derive a discrete
+flow from cumulative amounts, use the latest comparable version of the
+preceding fiscal quarter published through that day, including a same-day
+amendment. If the filing directly reports the discrete amount,
+check it against the difference when available and withhold conflicts.
+The resulting account becomes visible at the latest of the publication
+floor and the receipt times of all filings used. Later publications cannot
+rewrite the derivation. Two versions of the same fiscal quarter published
+on the same day are ambiguous and fail admission. Accession identifiers
+cannot establish their order. Use `clock="local"` to wait for the whole
+archive or `clock="filing_day"` for the historical approximation.
 The [SEC's API description](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
 explains the entity-wide, standardized concepts in this feed. Extensions,
 segments, real-time acceptance timestamps and historic vendor snapshots
@@ -39,8 +47,16 @@ exercise two issuers with different extra weeks and delayed receipts.
 
 The [example](../examples/professional_issuers.py) covers FY2010–25 and
 322 filing versions. It uses the filing-day assumption. Of 960 annual
-flow checks across AAPL, AMZN, JPM, MSFT and XOM, 447 matched exactly,
-512 lacked inputs and one failed. The archived AAPL FY2013 quarterly
+flow checks across AAPL, AMZN, JPM, MSFT and XOM, 451 matched exactly,
+508 lacked inputs and one failed. The only batch spanning two fiscal
+quarters contained JPM's FY2012 Q1 amendment and Q2 report. The Q2
+filing reported net income of USD 4,960 million, consistent with cumulative
+income of 9,884 million less amended Q1 income of 4,924 million. The
+original Q1 amount was 5,383 million. Matching the amendment also resolved
+four annual checks for operating, investing and financing cash flows and
+dividends.
+
+The archived AAPL FY2013 quarterly
 dividend amounts summed to USD 10,552 million. The
 [annual filing](https://www.sec.gov/Archives/edgar/data/320193/000119312513416534/d590790d10k.htm)
 reports USD 10,528 million. Its first two quarters show 2,486 and 2,490
@@ -76,8 +92,11 @@ These forecasts do not impose a joint balance-sheet identity. Use the
 when the study supplies an operating plan.
 
 The original [sales-based comparison](issuer_forecast.md#reference-runs)
-produced 54 one-quarter and 32 four-quarter matches over this wider
-sample, up from 25 and seven in FY2020–24. The new design also changes
+produced 60 one-quarter and 38 four-quarter matches over this wider
+five-issuer sample, up from 25 and seven in FY2020–24. Recovering JPM's
+Q2 cash flow added six matches at each horizon in that comparison.
+The four-company pooled study below excludes JPM, so its input digest
+and all paired scores were unchanged. The new design also changes
 the predictors, training population and scale. Its larger coverage
 cannot establish a gain relative to the old method.
 
