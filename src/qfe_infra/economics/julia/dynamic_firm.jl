@@ -82,6 +82,13 @@ function solve_grid(p, c, n)
         end
     end
     emit(1, 1, only(findall(==((k0,0.,0.)), states)), 1)
+    if hasproperty(p, :credit_schedule) && p.credit_schedule
+        # Low initial regime. Include hypothetical next states outside
+        # the initial firm's budget so the caller can identify that subset.
+        loans = [[k, face, reserve, proceeds[i,1,1], paid[i,1,2], paid[i,2,2]]
+                 for (i, (k, face, reserve)) in enumerate(states)]
+        return (; c.name, intervals=n, rows, loans)
+    end
     return (; c.name, intervals=n, rows)
 end
 

@@ -168,3 +168,38 @@ def production_pricing_study(*, strike=.65, **runtime):
         cases[case["name"]] = df.assign(year=p["year"], parent=p["parent"], probability=_probability(p),
                                          productivity=case["productivity"], endowment=case["endowment"])
     return meta, dict(equilibria=pd.concat(cases, names=["case"]))
+
+
+def replicate_claim(tree, *, stock=True):
+    """Test attainability of a CE17 payment stream on an audited scenario tree.
+
+    Use one-period bonds everywhere and optionally the ex-distribution stock.
+    The household SDF and the model's claim prices are excluded from the fit.
+    """
+    columns = ["parent", "payment", "bond"] + (["distribution", "stock"] if stock else [])
+    require(type(stock) is bool and isinstance(tree, pd.DataFrame) and len(tree) > 1
+            and tree.columns.is_unique and set(columns).issubset(tree)
+            and tree.index.equals(pd.RangeIndex(len(tree))), "Invalid replication tree")
+    data = array(tree[columns].to_numpy(), (len(tree), len(columns)))
+    parent, payment, bond = data[:, :3].T
+    require(parent[0] == -1 and np.all(parent[1:] >= 0) and np.all(parent < np.arange(len(tree)))
+            and np.array_equal(parent, np.floor(parent)), "Invalid node order")
+    replica = np.zeros(len(tree))
+    error = 0.
+    for node in reversed(range(len(tree))):
+        children = np.flatnonzero(parent == node)
+        if not children.size:
+            continue
+        require(bond[node] > 0, "Invalid bond quote")
+        target = (payment+replica)[children]
+        payoffs = np.ones((children.size, 1))
+        quotes = np.array([bond[node]])
+        if stock:
+            payoffs = np.column_stack([payoffs, data[children, 3]+data[children, 4]])
+            quotes = np.append(quotes, data[node, 4])
+        holdings = np.linalg.lstsq(payoffs, target, rcond=None)[0]
+        error = max(error, float(np.max(abs(payoffs @ holdings-target))))
+        if error > 1e-10:
+            return dict(spanned=False, failed_node=node, price=None, error=error)
+        replica[node] = quotes @ holdings
+    return dict(spanned=True, failed_node=None, price=float(replica[0]), error=error)
