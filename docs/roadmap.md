@@ -31,7 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**LLM23–25 and Phase 51 · Model review and replication.** Verify host restrictions and repeat the application from an installed user project.
+**Phase 51 · Replication and transfer.** Reconcile independent numerical checks and test model use in a separate installed project.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -53,7 +53,7 @@ unidentified quantities even when numerical checks pass.
 | CE22–25 · Households, structural estimation and US references | Check distributions, policy responses, shock recovery, fit dates, uncertainty and untargeted moments. | [CE22](heterogeneous.md), [CE23](structural_nk.md), [CE24](heterogeneous_policy.md) and [CE25](us_editions.md) implemented |
 | 46–47 and CE26 · Asset pricing, issuers and competition | Compare risk prices, forecasts, financing and consumer substitution against independent controls. | [46](professional_pricing_factors.md), [47](professional_issuers.md) and [CE26](professional_io.md) implemented |
 | 48–50 · Claims, portfolios and execution | Address rare payoffs and unused sectors. Compare dated prices, constrained policies and execution with observable inputs. | [48](professional_pricing.md), [49](professional_portfolios.md) and [50](professional_execution.md) implemented |
-| LLM23–25 · Model choice and review | Make model evidence discoverable, constrain calibration and score analyst errors separately from host enforcement. | Planned |
+| LLM23–25 · Model choice and review | Make model evidence discoverable, constrain calibration and score analyst errors separately from host enforcement. | [Tested on bounded tasks](model_missions.md) |
 | 51 · Replication and transfer | Reproduce representative results and use installed interfaces from an independent project. | Planned |
 
 ## Integrated Economic Research & Investment Decision Systems
