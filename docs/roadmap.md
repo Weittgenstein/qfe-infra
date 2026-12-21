@@ -31,9 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 44 · Advanced econometrics and inference.** Check identification,
-sampling uncertainty and parameter stability on known models before using
-these methods for empirical calibration.
+**Phase 45 · Empirical data and calibration.** Verify sampling errors, dated corrections and terminal events before building US references.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -50,11 +48,11 @@ unidentified quantities even when numerical checks pass.
 | Scope | Acceptance evidence | Status |
 | --- | --- | --- |
 | 43 · Model lifecycle | Recompute a changed equilibrium and a different GDP calendar. Verify resources, posterior covariance, vintage and restoration. | [Implemented](reference_models.md#changing-the-research-design) |
-| 44 · Econometrics | Nonlinear and simulated estimation, identification, dependent inference and stability | Planned |
+| 44 · Econometrics | Nonlinear and simulated estimation, identification, dependent inference and stability | [Verified on synthetic samples](professional_inference.md) |
 | 45 · Calibration inputs | Combine survey implicates and sampling error. Track revisions and terminal payouts. | Planned |
 | CE22–25 · Households, structural estimation and US references | Check distributions, policy responses, shock recovery, fit dates, uncertainty and untargeted moments. | Planned |
-| 46–47 and CE26 · Asset pricing, issuers and competition | Compare risk prices, forecasts, financing and consumer substitution against independent controls. | Planned |
-| 48–50 · Claims, portfolios and execution | Address rare payoffs and unused sectors. Compare dated prices, constrained policies and execution with observable inputs. | Planned |
+| 46–47 and CE26 · Asset pricing, issuers and competition | Compare risk prices, forecasts, financing and consumer substitution against independent controls. | [46](professional_pricing_factors.md) implemented |
+| 48–50 · Claims, portfolios and execution | Address rare payoffs and unused sectors. Compare dated prices, constrained policies and execution with observable inputs. | [48](professional_pricing.md) implemented |
 | LLM23–25 · Model choice and review | Make model evidence discoverable, constrain calibration and score analyst errors separately from host enforcement. | Planned |
 | 51 · Replication and transfer | Reproduce representative results and use installed interfaces from an independent project. | Planned |
 
