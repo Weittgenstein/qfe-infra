@@ -90,3 +90,17 @@ def test_unbalanced_adoption_and_unavailable_controls():
     assert fit.att.tolist() == [5., 5., 10.]
     assert fit.controls.tolist() == [4, 3, 2]
     assert cohort_effects(panel, adoption, as_of=1).att.tolist() == [5.]
+
+
+@pytest.mark.parametrize("mean, start, interior", [
+    (-.1, .5, False), (0., .5, False), (1., 0., True), (1., 2., True), (2.1, 0., False)])
+def test_constrained_location_and_active_start(mean, start, interior):
+    y = np.arange(-2., 3.)+mean
+    g = moments(lambda p: y[:, None]-p[0], [start], bounds=(0., 2.))
+    a = indirect(y, lambda p, n, rng: np.full(n, p[0]), lambda y: [y.mean()],
+                 [start], bounds=(0., 2.), covariance=[[.1]], draws=3)
+    for result in (g, a):
+        assert result.params[0] == pytest.approx(np.clip(mean, 0., 2.), abs=1e-6)
+        assert result.diagnostics["regular"] is interior
+        assert result.diagnostics["boundary"] is not interior
+        assert (result.covariance is not None) is interior

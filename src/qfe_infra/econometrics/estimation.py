@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import least_squares
+from scipy.optimize import Bounds, least_squares
 from scipy.special import logsumexp
 from scipy.stats import chi2
 from statsmodels.base.model import GenericLikelihoodModel
@@ -59,6 +59,22 @@ def _meat(values, lags, clusters):
     return sums.T @ sums / n
 
 
+def _fit(residuals, initial, bounds):
+    """Give TRF room to leave an active start and withhold inference at numerical boundaries."""
+    low, high = (bounds.lb, bounds.ub) if isinstance(bounds, Bounds) else bounds
+    low, high = (np.broadcast_to(np.asarray(side, dtype=float), initial.shape) for side in (low, high))
+    if not np.all((low < high) & (low <= initial) & (initial <= high)):
+        raise ValueError("Infeasible starting point or bounds")
+    slack = np.minimum(1e-5*np.maximum(1., abs(initial)), (high-low)/4)
+    start = np.clip(initial, low+slack, high-slack)
+    fit = least_squares(residuals, start, bounds=(low, high), jac="3-point",
+                        ftol=None, gtol=1e-13, xtol=1e-13)
+    if not fit.success or not np.isfinite(fit.optimality) or fit.optimality > 1e-7:
+        raise ValueError(f"Unreliable minimum (optimality {fit.optimality}): {fit.message}")
+    near = np.minimum(fit.x-low, high-fit.x) <= 1e-6*np.maximum(1., abs(fit.x))
+    return fit, bool(fit.active_mask.any() or near.any())
+
+
 def moments(contributions, start, *, bounds=(-np.inf, np.inf), weight=None,
             efficient=False, lags=0, clusters=None, weak_ratio=1e-6):
     """Nonlinear GMM. Each callback returns the same ordered n by m array at every call."""
@@ -75,22 +91,18 @@ def moments(contributions, start, *, bounds=(-np.inf, np.inf), weight=None,
 
     def solve(initial, weights):
         root = _positive(weights, m)
-        fit = least_squares(lambda t: root @ sample(t).mean(axis=0), initial, bounds=bounds,
-                            jac="3-point", ftol=1e-12, gtol=1e-12, xtol=1e-12)
-        if not fit.success:
-            raise ValueError(f"GMM optimizer failed: {fit.message}")
-        return fit, root
+        fit, bound = _fit(lambda t: root @ sample(t).mean(axis=0), initial, bounds)
+        return fit, root, bound
 
-    fit, root = solve(x, np.eye(m) if weight is None else weight)
+    fit, root, bound = solve(x, np.eye(m) if weight is None else weight)
     if efficient:
         meat = _meat(sample(fit.x), lags, clusters)
         _positive(meat, m)
-        fit, root = solve(fit.x, np.linalg.solve(meat, np.eye(m)))
+        fit, root, bound = solve(fit.x, np.linalg.solve(meat, np.eye(m)))
     # Jacobian of whitened moments. SVD avoids squaring the condition number.
     u, d, vt = np.linalg.svd(fit.jac, full_matrices=False)
     ratio = float(d[-1]/d[0]) if d[0] else 0.
-    bound = bool(fit.active_mask.any())
-    regular = ratio > weak_ratio and not bound and d[-1] > 1e-10
+    regular = bool(ratio > weak_ratio and not bound and d[-1] > 1e-10)
     meat = _meat(sample(fit.x), lags, clusters)
     cov = None
     if regular:
@@ -227,19 +239,17 @@ def indirect(observed, simulate, auxiliary, start, *, covariance, draws=100, see
         return stats
 
     whitening = np.linalg.inv(root.T)
-    result = least_squares(lambda t: whitening @ (target-estimates(t).mean(axis=0)), p,
-                           bounds=bounds, jac="3-point")
-    if not result.success:
-        raise ValueError("Indirect inference failed")
+    result, bound = _fit(lambda t: whitening @ (target-estimates(t).mean(axis=0)), p, bounds)
     jac = result.jac
     singular = np.linalg.svd(jac, compute_uv=False)
-    regular = bool(not result.active_mask.any() and singular[-1] > max(1e-10, 1e-6*singular[0]))
+    regular = bool(not bound and singular[-1] > max(1e-10, 1e-6*singular[0]))
     cov = None
     mc = np.atleast_2d(np.cov(estimates(result.x).T))/draws
     if regular:
         influence = np.linalg.pinv(jac) @ whitening
         cov = influence @ (np.asarray(covariance)+mc) @ influence.T
-    return Estimate(result.x, cov, dict(regular=regular, simulation_covariance=mc.tolist(),
+    return Estimate(result.x, cov, dict(regular=regular, boundary=bound, optimality=float(result.optimality),
+                                        simulation_covariance=mc.tolist(),
                                         distance=float(result.fun @ result.fun)))
 
 

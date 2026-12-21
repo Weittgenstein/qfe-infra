@@ -66,3 +66,15 @@ Interpretation requires parallel untreated changes, no anticipation,
 noninformative attrition and a correctly observed adoption calendar.
 The [existing panel and forecast estimators](econometrics.md) cover
 other covariance structures and paired loss tests.
+
+## Constrained estimation
+
+The GMM, simulated moment and indirect inference routines start just
+inside finite bounds and disable termination on a small relative change
+in loss. A small first step from a constraint can otherwise look like
+convergence. They reject scaled first-order optimality errors above
+1e−7. The covariance gate treats solutions within 1e−6 times the larger
+of one and the absolute parameter value of a bound as constrained.
+Rescale parameters and moments before fitting. This numerical convention
+cannot diagnose weak identification by itself. Try multiple starts and
+inspect profiles before interpreting a local solution.
