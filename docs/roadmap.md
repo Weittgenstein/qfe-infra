@@ -31,10 +31,10 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Planning.** The [fourth research cycle](validation.md#integrated-economic-research)
-and [S7 compatibility checks](validation.md#s7-project-identity-and-compatibility)
-are complete within the recorded scope. No further development milestone
-has been selected. Wait for a maintainer decision.
+**S9 · Scientific library and implementation review.** Use the
+[S8 findings](model_audit.md) to select independent comparisons, evaluate
+reuse and record dependency, compatibility and validation requirements.
+Keep adoption and model development separate from the review.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -126,6 +126,7 @@ of the replay interfaces and the scope of the replacement.
 | S5 | Fix [position limits across fills](backtesting.md#opening-position-limits). Check [mission permissions and recovery](llm_agents.md#llm5), configuration, public interfaces, external projects and [earlier results](publishing.md#replaying-earlier-results). | [Complete](validation.md#s5-engineering-reliability-and-compatibility) |
 | S6 | Check source provenance, licensing, clean installs, regression results and release artifacts | [Initial audit complete](validation.md#s6-source-and-distribution-checks) |
 | S7 | Consolidate public names, Python imports, agent profiles and native symbols. Verify existing clients, archives, a relocated checkout and clean installations. | [Verified locally](validation.md#s7-project-identity-and-compatibility) after 0.2.0 |
+| S8 | [Model and methodology audit](model_audit.md). Review the model index, supporting workflows, transfer limits and evidence needed for stronger claims. | [Reviewed](validation.md#s8-model-and-methodology-audit) at `be4ec63` |
 | Open-source preparation | Adopt Apache-2.0, DCO sign-off and software citation. Verify the [candidate](publishing.md#testpypi-rehearsal) and provide a [first evaluation](getting_started.md#evaluate-a-candidate). | [Verified locally](validation.md#open-source-candidate) at `0.2.0rc1`. |
 | Installation and release checks | Separate [installation, research and contribution paths](../README.md). Check version consistency, produce notes and checksums, and verify clean wheel installs on Python 3.11–3.13. | [Verified locally](validation.md#distribution-workflow). Push and pull request [verification](publishing.md#automated-verification) runs without publication. |
 | [TestPyPI rehearsal](publishing.md#testpypi-rehearsal) | Publish a reviewed candidate using GitHub OIDC, match both remote SHA-256 digests, and verify the installed API and CLI. | [Verified on TestPyPI](validation.md#testpypi-candidate) for `0.2.0rc1` at `daaabf6`. Production release remains separate. |

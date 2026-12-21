@@ -25,10 +25,10 @@ def test_standalone_strategy_tutorial(tmp_path):
     assert not list(tmp_path.iterdir())
 
 
-def test_model_index_connects_families_to_evidence():
+def linked_sections(index_file, directory, required_groups):
     docs = ROOT / "docs"
-    index = (docs / "models.md").read_text(encoding="utf-8")
-    pages = sorted((docs / "models").glob("*.md"))
+    index = (docs / index_file).read_text(encoding="utf-8")
+    pages = sorted((docs / directory).glob("*.md"))
     assert pages
     for page in pages:
         assert f"]({page.relative_to(docs)}" in index
@@ -40,6 +40,19 @@ def test_model_index_connects_families_to_evidence():
             paths = [(page.parent / link).resolve() for link in links if "://" not in link]
             for path in paths:
                 assert path.exists(), (title, path)
-            for group in ("src/qfe_infra", "examples", "tests", "docs"):
+            for group in required_groups:
                 assert any(p.is_relative_to(ROOT / group) for p in paths), (title, group)
-            assert re.search(r"^\*\*(Synthetic|Historical|Controlled)", section, re.M), title
+            yield title, section
+
+
+def test_model_index_connects_families_to_evidence():
+    groups = ("src/qfe_infra", "examples", "tests", "docs")
+    for title, section in linked_sections("models.md", "models", groups):
+        assert re.search(r"^\*\*(Synthetic|Historical|Controlled)", section, re.M), title
+
+
+def test_audit_entries_link_to_implementations_and_checks():
+    for title, section in linked_sections("model_audit.md", "audit", ("src/qfe_infra", "tests")):
+        action = re.findall(r"^\*\*(.+?)\*\*", section, re.M)
+        assert len(action) == 1, title
+        assert action[0] in {"Retain", "Validate", "Extend", "Reference only", "Integrate", "Defer"}, title

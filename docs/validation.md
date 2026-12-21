@@ -6,6 +6,28 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## S8 model and methodology audit
+
+**December 21, 2026.** The [review](model_audit.md) used the development
+implementation at `be4ec63` on Linux x86-64, Python 3.12.3, NumPy 2.5.3,
+pandas 3.0.6 and SciPy 1.18.1. The seven review pages matched all 80
+third-level headings in the corresponding model guides in order. The two
+[synthetic stress tests](model_audit.md#two-reproducible-stress-tests)
+reproduced the unused-category failure and measured interval coverage.
+The existing tests below passed despite both limitations.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python -m pytest -q tests/test_{reference_models,households,product_market,econometrics_panel,econometrics_causal,asset_pricing,issuer_forecast,corporate_valuation,integrated_expectations,integration_contracts,investment_control,investment_protection,investment_execution,optimizer,derivatives_study,bar_contract,macro,research_labels,ml_dataset,lab,qah,wake,integrated_mission,flagship}.py
+.venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_{optimizer,european,surface,curves,hjb,income,opportunity,premia,option_account,revaluation,strategy_books,target_execution,taq_spreads}.py
+.venv/bin/python -m pytest -q tests/test_{documentation,backtest,performance,datasets,data_quality,tiingo,real_data_study}.py
+```
+
+The runs passed 308, 177 and 93 tests respectively with no skips. The first
+two included the optimizer. The third included the new documentation check. The [earlier studies](research_evidence.md) supply the historical
+measurements and local model scores. This review did not repeat the full
+regression, database tests, historical experiments or native client calls.
+
 ## S7 project identity and compatibility
 
 **December 21, 2026, Linux x86-64 under WSL.** These local checks cover

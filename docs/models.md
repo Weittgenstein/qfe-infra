@@ -6,6 +6,8 @@ Start with a quantity you want to explain, price or choose. Each entry links
 the assumptions and parameter choices to the implementation, a worked example,
 a check and the limits of the evidence. For the same economy viewed through
 three different objectives, start with [pricing and investor welfare](research_evidence.md#pricing-and-investor-welfare).
+For limits on reuse and proposed independent checks for each question, see
+the [model and methodology audit](model_audit.md).
 
 ## Find a model
 
