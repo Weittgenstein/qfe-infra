@@ -32,7 +32,7 @@ PACKAGE_FILES = (*LEGACY_FILES, "src/qfe_infra/__init__.py", "src/qfe_infra/__ma
                  "src/qfe_infra/datasets/migrations/001_initial.sql", "src/qfe_infra/economics/julia/batch.jl",
                  "src/qfe_infra/economics/julia/Project.toml", "src/qfe_infra/economics/julia/Manifest.toml")
 FLAGSHIP = tuple("examples/monetary_policy_to_execution/" + name for name in (
-    "README.md", "builders.py", "experiments.py", "generate.py", "providers.py",
+    "README.md", "attribution.py", "builders.py", "experiments.py", "generate.py", "providers.py",
     "research.py", "run.py", "schema.py", "subscriptions.py", "verify.py",
 ))
 RELEASE_FILES = (*FLAGSHIP, *LICENSE_FILES, "CITATION.cff", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md",

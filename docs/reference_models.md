@@ -5,6 +5,12 @@ another researcher's investment rule. [Phase 35](roadmap.md) separates the
 model definition, its calibration, a verified solution and the state inferred
 at a particular date. CE18 exercises these distinctions on three models.
 
+The [US edition builder](us_editions.md) adds seven separately versioned
+data and model records. A [transfer exercise](replication.md) pairs a
+restored GDP filter with a new project clock, sample and decision rule.
+The [model catalog](model_missions.md) also covers methods outside the
+three Julia benchmarks.
+
 ## Run offline
 
 The [catalog](../src/qfe_infra/economics/reference.py) requires only the base
@@ -34,7 +40,7 @@ the study's inputs and any original data licenses with your research.
 | L0 | `catalog()` lists the installed equations, units and scope. | A different specification needs its own verification. |
 | L1 | `calibrate(name)` supplies reference parameters. `solve(name)` returns a checked numerical solution. | A revised policy rule or grid can invalidate the old solution. |
 | L2 | A dated, reproducible reference fit or survey calibration can be built locally. | New estimates create new snapshots with separate identifiers. |
-| L3 | A project can solve a custom HANK calibration or estimate the GDP model on its own data. | Users maintain their own data, fitted models, mandates and account state. |
+| L3 | A project can solve a custom household or macro calibration or estimate the GDP model on its own data. | Users maintain their own data, fitted models, mandates and account state. |
 
 ## Reuse a solution
 
@@ -70,6 +76,36 @@ chooses the newest eligible snapshot and rejects ambiguity. Make this
 selection on the host. Expose only the chosen version to the research
 program. An undated benchmark is an assumption for a controlled experiment.
 It confers no evidence of historical model availability.
+
+## Changing the research design
+
+Phase 43 adds `reference.specification(name)` for parameter definitions,
+units, defaults and source. For example, change `beta` to 0.961 on a copy of
+`reference.calibrate("aiyagari")`. Pass it to `reference.solve` with
+`available_at`, a `source` describing the assumption and an empty dictionary
+as `resources`. The dictionary receives elapsed times, transfer sizes and
+Julia allocation and memory measurements. Machine timings stay outside the
+snapshot identity. The changed equilibrium cleared at 9.8539774 goods on
+the 401-point EGM grid. The original discrete replication value only
+applies to the original calibration. CE2 keeps two symmetric labor states
+and normalized efficiency on its refinement grids. Changing technology,
+preferences or risk requires a new solve.
+
+The RBC solver accepts alternative production, discount, depreciation,
+drift and noise parameters with the original CE6 integration grid.
+`reference_gdp.estimate(..., window=("2024Q4", "2030Q4"))` selects an
+explicit quarterly research calendar including the last possible target.
+Omit it to retain the CE14 window. The window binds both refits and
+forward filtering. A custom study is L3 even if the provider is FRED.
+Only the pinned CE14 reference prefix with the original parameters and
+calendar is eligible for the historical L2 label. The card uses the
+provider clock, which can precede local receipt. The stored posterior
+covariance orders persistence before the innovation standard deviation.
+
+The loader also recognizes the complete source manifests at `a9feac3`
+and repeats the numerical checks. Other source changes require rebuilding
+or the original environment. See [lifecycle tests](../tests/test_model_lifecycle.py)
+for time, prefix and invalidation checks.
 
 ## Aiyagari and HANK
 

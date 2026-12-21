@@ -6,6 +6,105 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## Fifth cycle · Research models and project transfer
+
+**December 21, 2026.** These local results apply to the development tree
+based on `a9feac3` and the implementation at `78364b4`. The archived
+source and distribution still use 0.2.0 metadata. The published wheel
+from `4999b15` predates this work. See the [model index](models/transfer.md)
+for the checks and assumptions by research question.
+
+### Regression and independent installation
+
+The primary host ran Linux x86-64, Python 3.12.3, NumPy 2.5.3,
+pandas 3.0.6, SciPy 1.18.1, statsmodels 0.14.6, linearmodels 7.1,
+arch 8.0.0, scikit-learn 1.10.0 and Julia 1.13.0. A temporary
+dependency directory supplied QuantLib 1.44.1, CVXPY 1.10.0,
+Clarabel 0.11.1 and PyBLP 1.3.0. Both the base environment and
+the environment with those dependencies passed `pip check`.
+The full run used the [database safeguards](datasets.md#tests-and-current-limitations)
+and a disposable PostgreSQL 16.16 cluster with TCP disabled and its own
+private Unix socket. Recreate those settings and the Julia depot before
+running the commands.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+PYTHONPATH="$work/packages" .venv/bin/python -m pytest -q --junitxml="$work/results.xml"
+.venv/bin/python -m pytest -q tests/test_{release,verify_workflow,dco,testpypi,publication}.py
+```
+
+The complete rerun passed 3,028 tests in 773.65 seconds, including
+17 PostgreSQL tests, with no skips. After collection, the distribution
+allowlist gained the flagship attribution script. The new parameterized
+source check passed separately. Comparing both JUnit reports with fresh
+collection accounted for all 3,029 cases. For three in-memory 13F ZIP
+fixtures we compared member names and content digests because their IDs
+contain creation timestamps. Checksums of implementation, example and
+test sources were unchanged over the full rerun.
+
+An earlier run had 3,012 passes and one failure. An implementation
+edit during the run changed the package fingerprint between declaration
+and replay. The experiment registry refused the changed environment.
+All 18 experiment and CLI checks passed on repetition. The full rerun
+used a fresh cluster and stable implementation sources. Both temporary
+servers stopped. Counts from overlapping runs are separate.
+
+The [Core workflow](../.github/workflows/core.yml) test command and
+skip guard passed locally with 642 tests and no skips. The local
+[distribution checks](publishing.md#check-a-local-build) passed 196 tests
+on each of Python 3.11.18, 3.12.3 and 3.13.15. On each interpreter the
+direct wheel matched the rebuild from the sdist. Checksums, strict Twine
+checks and clean installation with cached dependencies passed. Both
+flagship feeds produced identical studies for 16 quarters after removing
+the generator. The independent verifier recovered 107 fills, USD 49.07
+of fees and USD 96,401.46 at the end. Python 3.12 also passed the six
+[policy accounts](../examples/policy_to_portfolio/README.md).
+
+Under Python 3.12 the installed distribution resolved all 300 implementation
+submodules to the same objects in both import orders. The top-level CLI
+entry points are intentionally separate and each reproduced the DEMO ledger.
+A separate checkout export of `a9feac3` generated Aiyagari, HANK and RBC
+benchmarks plus a GDP posterior using 22 first releases. The new wheel
+loaded all four with their original pins and reproduced the forecast at
+2020-02-03 05:00 UTC exactly. Compatibility with other source revisions
+remains subject to the [manifest checks](reference_models.md).
+
+### Evidence and limits
+
+* [Replication](replication.md) compares stationary distributions, impulse
+  responses, conditional Gaussian estimates, household paths, US factor
+  returns, demand, investment policy and derivative values. These are
+  partial numerical reproductions and method checks. No entire paper
+  was replicated.
+* [Seven US records](us_editions.md) were built with a common host clock
+  of 2026-12-21 05:44 UTC. The French files lack a receipt and use that
+  same inspection time. A clean installed Python 3.12 project rebuilt all
+  seven with identical digests. With the same as-of date, direct use of a
+  delayed JSON Lines feed and a fresh conversion from the archive produced
+  byte-identical L3 records, filters and results. The user clock was
+  05:50 UTC. The decision exercise uses simulated incomes and asset returns.
+* The [SCF covariance](calibration_inputs.md) combines five implicates
+  and 999 replicates. A second calculation keyed by first-implicate ID
+  reproduced mean net worth of USD 1,159,447.40 and its standard error of
+  USD 25,017.31. Only the missing public replicate-weight archive was
+  fetched for the build. The [untargeted household quantiles](heterogeneous_us.md)
+  show substantial discrepancies.
+* [Issuer data](professional_issuers.md) cover 322 filings for five
+  issuers. Correcting a same-day JPM amendment raised annual matches
+  from 447 to 451 out of 960 and added six observations at each horizon
+  of the five-issuer comparison. All four-issuer scores and the input
+  digest were unchanged. The AAPL dividend residual remains USD 24 million.
+* [Rare exercise](professional_pricing.md) and the [empty sector case](model_audit.md#two-reproducible-stress-tests)
+  address the two S8 stress failures. [Execution checks](professional_execution.md)
+  include an analytic three-bucket optimum and 2,000 synthetic schedules.
+  A partial TAQ day provides no direct observations of the parent orders.
+* The [flagship intervention](flagship_attribution.md) preserves the
+  original synthetic comparison. The [model missions](model_missions.md)
+  separately report scripted controls, two local GGUF runs and host vetoes.
+  SDK checks used local stdio. No external model inference, native-client
+  revalidation, new sealed evaluation, brokerage action or publication
+  was part of this run.
+
 ## S9 scientific library and implementation review
 
 **December 21, 2026.** The [library review](library_review.md) used the

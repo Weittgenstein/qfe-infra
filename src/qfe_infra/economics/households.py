@@ -149,7 +149,8 @@ def _verify(p, results):
         report[f"{name}_{method}"] = metrics
         if name == "quantecon":
             ref, law, gap = _reference(p, g, result["k"])
-            require(abs(result["k"]-7.4178) < .001 and np.max(abs(ref-saving)) < 1e-10
+            require((p != calibration() or abs(result["k"]-7.4178) < .001)
+                    and np.max(abs(ref-saving)) < 1e-10
                     and np.max(abs(law-mass)) < 1e-8 and abs(gap-metrics["capital_gap"]) < 1e-8,
                     "QuantEcon replication")
         elif method == "vfi":

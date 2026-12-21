@@ -100,7 +100,7 @@ def _verify(p, result):
         system = _system(p, row)
         F, P, b = system.transition, system.stationary, system.selection
         # CE4's independent stable-root solution pins down the first row of F.
-        params = dict(dsge.calibration(), rho_z=rho)
+        params = dict(dsge.calibration(), alpha=p["alpha"], beta=p["beta"], delta=p["delta"], rho_z=rho)
         k, output = dsge._linear(params, "rbc", rho**np.arange(3))[:, :2].T
         expected = [[k[2]/k[1]-rho, k[1], 0.], [0., rho, 0.], [p["alpha"], 1., 0.]]
         require(np.array_equal(system.design, [400*p["alpha"], 400., -400.])

@@ -43,6 +43,12 @@ jobs:
             tests/test_integrated_mission.py tests/test_integrated_mcp.py \
             tests/test_issuer_mission.py \
             tests/test_econometrics_regression.py tests/test_asset_pricing.py \
+            tests/test_professional_inference.py tests/test_calibration_inputs.py \
+            tests/test_heterogeneous.py tests/test_structural_nk.py tests/test_distributional.py \
+            tests/test_us_households.py tests/test_reference_transfer.py tests/test_research_replication.py \
+            tests/test_conditional_pricing.py tests/test_professional_issuers.py \
+            tests/test_professional_execution.py tests/test_model_catalog.py \
+            tests/test_model_mission.py tests/test_model_mission_review.py \
             tests/test_control.py tests/test_policy_to_portfolio.py \
             tests/test_risk.py tests/test_optimizer.py tests/test_risk_replay.py \
             tests/test_lab.py tests/test_lab_profiles.py tests/test_lab_mcp.py \

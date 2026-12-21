@@ -106,6 +106,38 @@ def test_late_amendment_preserves_quarterly_derivations_and_flags_annual_differe
     assert records[1].fields["operating_cash_flow"]["prior_accession"] == "id1"
 
 
+@pytest.mark.parametrize("amendment", ["A", "Z"])
+@pytest.mark.parametrize("delayed", ["amendment", "quarter"])
+def test_same_day_amendment_uses_fiscal_order_and_both_receipts(tmp_path, amendment, delayed):
+    # The original Q1 amount disagrees with the Q2 flow. The same-day
+    # revision reconciles it. Neither row order nor accession order is a clock.
+    day = "2021-07-10"
+    path = archive(tmp_path, {CFO: [fact(2, 30), fact(1, 10),
+                                    fact(1, 15, accn=amendment, form="10-Q/A", filed=day)],
+                              "NetIncomeLoss": [fact(1, 10), fact(2, 30), fact(2, 15, direct=True),
+                                                fact(1, 15, accn=amendment, form="10-Q/A", filed=day)]})
+    early, late = "2021-07-11T07:00Z", "2021-07-12T09:00Z"
+    receipts = {"id1": "2021-04-11T09:00Z", amendment: late if delayed == "amendment" else early,
+                "id2": late if delayed == "quarter" else early}
+    original, update, quarter = load(path, available=receipts)
+    assert quarter.account.operating_cash_flow == quarter.account.net_income == 15
+    assert quarter.fields["operating_cash_flow"]["prior_accession"] == amendment
+    assert quarter.fields["net_income"]["status"] == "checked"
+    assert quarter.account.known_at == pd.Timestamp(late)
+    rows = [d.account for d in (original, update, quarter)]
+    assert snapshot(rows, "2021-07-10T23:59Z") == [original.account]
+    assert snapshot(rows, early) == [original.account if delayed == "amendment" else update.account]
+    assert snapshot(rows, late) == [update.account, quarter.account]
+    assert load(path)[-1].account.known_at == pd.Timestamp("2021-07-11T04:00Z")
+    assert load(path, local=True)[-1].account.known_at == pd.Timestamp("2026-01-01T00:00Z")
+
+
+def test_same_day_versions_of_one_quarter_are_ambiguous(tmp_path):
+    path = archive(tmp_path, {CFO: [fact(1, 10), fact(1, 15, accn="second", form="10-Q/A")]})
+    with pytest.raises(ValueError, match="Ambiguous same-day"):
+        load(path)
+
+
 def test_consolidated_equity_and_declared_debt_scope(tmp_path):
     facts = {tag: [fact(1, value, instant=True)] for tag, value in {
         "Assets": 100, "Liabilities": 70, "StockholdersEquity": 25,
