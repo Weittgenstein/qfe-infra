@@ -6,6 +6,43 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## S9 scientific library and implementation review
+
+**December 21, 2026.** The [library review](library_review.md) used the
+same implementation and Python environment as [S8](#s8-model-and-methodology-audit).
+The two Python blocks in the [reproduction guide](library_comparisons.md)
+ran from separate temporary wheel directories on the same host. The CE15
+example used Julia 1.13.0 with JSON 1.12.2. All four comparisons used
+synthetic data. No empirical cutoff applies.
+
+| Independent calculation | Maximum absolute difference or decision | Acceptance criterion |
+| --- | --- | --- |
+| QuantEcon 0.13.1 policy iteration versus CE2 Python value iteration | Zero different choices in 800 states across four fixed capital values. Maximum probability difference 1.11e−15. | Identical policy at each node and stationary probabilities within 1e−10 |
+| QuantLib 1.44.1 forward formula versus European option prices | 2.84e−14 currency units per share over 144 inputs | Below 1e−10 per share |
+| SciPy SLSQP and CVXPY 1.10.0 with Clarabel 0.11.1 versus analytic weights | 3.48e−6 and 8.82e−8 respectively on four feasible problems. Both rejected the infeasible case. | Each weight within 1e−5 of its analytic value and rejection at a 49% sector cap |
+| PyBLP 1.3.0 versus CE15 sensitivity and simulated costs and profits | 4.75e−14 across the coefficient, unit costs and profits per potential purchase | Below 1e−8 for each component in its own units |
+
+The maxima are rounded to three significant figures. The optional PyBLP
+branch ran in a 122-test selection. A final run combined that selection
+with the S8 tests, removing duplicate files. All 677 tests in 50 files
+passed with no skips in 94.41 seconds. The counts overlap. Use Bash with
+`work` set as in the guide.
+
+```bash
+PYTHONPATH="$work/packages" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+    .venv/bin/python -m pytest -q \
+    tests/test_{reference_models,households,product_market,econometrics_panel,econometrics_causal,asset_pricing,issuer_forecast,corporate_valuation,integrated_expectations,integration_contracts}.py \
+    tests/test_{investment_control,investment_protection,investment_execution,optimizer,derivatives_study,bar_contract,macro,research_labels,ml_dataset,lab}.py \
+    tests/test_{qah,wake,integrated_mission,flagship,european,surface,curves,hjb,income,opportunity}.py \
+    tests/test_{premia,option_account,revaluation,strategy_books,target_execution,taq_spreads,documentation,backtest,performance,datasets}.py \
+    tests/test_{data_quality,tiingo,real_data_study,econometrics_time,econometrics_regression,advanced_models,pricing_moments,measurement,corporate_policy,demand}.py
+```
+
+Other candidates received a source or documentation review only. The
+comparisons establish neither speed nor compatibility on other platforms
+or Python versions. No remote model, market provider, account or holdout
+was accessed. The project environment and dependency declarations were unchanged.
+
 ## S8 model and methodology audit
 
 **December 21, 2026.** The [review](model_audit.md) used the development
@@ -24,7 +61,8 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 ```
 
 The runs passed 308, 177 and 93 tests respectively with no skips. The first
-two included the optimizer. The third included the new documentation check. The [earlier studies](research_evidence.md) supply the historical
+two included the optimizer. The third included the new documentation check.
+The [earlier studies](research_evidence.md) supply the historical
 measurements and local model scores. This review did not repeat the full
 regression, database tests, historical experiments or native client calls.
 

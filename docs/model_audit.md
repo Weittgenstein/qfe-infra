@@ -1,6 +1,6 @@
 # S8 · Model and methodology audit
 
-[Model index](models.md) · [Research evidence](research_evidence.md) · [Checks for this review](validation.md#s8-model-and-methodology-audit)
+[Model index](models.md) · [Research evidence](research_evidence.md) · [Checks for this review](validation.md#s8-model-and-methodology-audit) · [S9 library decisions](library_review.md)
 
 **Scope at `be4ec63`, December 21, 2026.** Can an independent researcher
 change the inputs, check the calculation and defend the resulting claim?
