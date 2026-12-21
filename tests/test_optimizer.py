@@ -64,6 +64,22 @@ def test_sector_and_risk_cap(cov):
         optimize(cov, limits=Limits(max_volatility=.03))
 
 
+def test_sector_universe_can_narrow_between_decisions():
+    names = list("ABC")
+    cov = pd.DataFrame(np.diag([.01, .02, .03]), index=names, columns=names)
+    labels = pd.Series(list("XXY"), index=names)
+    categorical = labels.astype(pd.CategoricalDtype(list("ZXY"), ordered=True))
+    for sectors in (labels, categorical):
+        with np.errstate(all="raise"):
+            w = optimize(cov, sectors=sectors, limits=Limits(max_sector=.70))
+        assert w.to_list() == pytest.approx([7/15, 7/30, .3], abs=1e-9)
+        with pytest.raises(ValueError, match="Infeasible sector"):
+            optimize(cov, sectors=sectors, limits=Limits(max_sector=.49))
+        with pytest.raises(ValueError, match="complete"):
+            optimize(cov, sectors=sectors.mask(labels == "Y"), limits=Limits(max_sector=.70))
+    assert list(categorical.cat.categories) == list("ZXY")
+
+
 @pytest.mark.parametrize("method", ["min_variance", "mean_variance", "risk_parity"])
 def test_combined_constraints(method):
     ids = list("ABCD")

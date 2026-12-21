@@ -73,6 +73,10 @@ def optimize(covariance, *, method="min_variance", limits=Limits(), expected=Non
         if (not isinstance(sectors, pd.Series) or not sectors.index.equals(names)
                 or sectors.isna().any() or sectors.eq("").any()):
             raise ValueError("Expected complete aligned sector labels")
+        # A filtered categorical panel can retain empty groups. Only observed
+        # sectors impose constraints or participate in the feasible start.
+        if isinstance(sectors.dtype, pd.CategoricalDtype):
+            sectors = sectors.cat.remove_unused_categories()
         groups = pd.get_dummies(sectors, dtype=float).to_numpy().T
         capacity = np.minimum(groups.sum(axis=1) * cap, limits.max_sector)
         if capacity.sum() < budget - 1e-12:
