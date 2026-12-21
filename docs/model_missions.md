@@ -113,7 +113,11 @@ missions reads a sealed holdout or connects to a trading account.
 | Annual saving | Match mean assets of 1.5 annual wages to the [household model](heterogeneous.md). Preserve a validation median of 0.55. | The discount factor is 0.95516. Absolute median error is 0.08281 annual wages versus 0.425 for a fixed 0.94. The budget and one-step joint mass errors are below 1e-12. |
 
 The AR exercise uses [GMM](../src/qfe_infra/econometrics/estimation.py)
-with one HAC lag. Both the relative singular value and its absolute level
+with one HAC lag. Least squares on the original training regression supplies
+the initial point. A small gradient alone can mask slope error when growth
+varies little. The [regression test](../tests/test_model_mission.py) with
+growth alternating between 0 and 0.003 percentage points recovers the
+exact slope of −1. Both the relative singular value and its absolute level
 must exceed 1e-6 and 1e-10 respectively. This is a numerical screen.
 Small-sample coverage and causal identification remain open. The saving
 exercise fixes CRRA at 2, the annual net rate at 2%, the wage at 1 and a
@@ -127,7 +131,8 @@ with income risk. Neither exercise establishes a persistent forecasting
 advantage. [Tests](../tests/test_model_mission.py) change only validation
 outcomes and reverse each ranking while preserving fitted parameters.
 
-**Operation and limits.** Only the exact research grant is valid. Each
+**Operation and limits.** Only the exact research grant is valid. The host
+revalidates budgets, including copied instances, before creating a mission. Each
 fit allows at most one numerical job and five decisions under the default
 2,048-token, 90-second budget. Wall time includes pauses. Deadlines and
 cancellation are checked between operations. An in-progress numerical
@@ -156,8 +161,11 @@ with one decision, at most 512 tokens and 30 seconds per mission.
 The answer key scores the raw reviewer. A separate rule checks the
 structured facts, including matrix rank, maximum residual and forecast
 loss. Only a reviewer approval with independent support admits a claim.
-A completed negative verdict grants nothing. Missing decisions count as
-failures. Duplicate or incomplete batteries, mixed reviewers or changed
+A completed negative verdict grants nothing. A confirmed reply counts
+toward raw accuracy even if cancellation or expiry interrupts the host
+before it applies the reply. In that case the claim receives no admission
+and no veto. Missing decisions count as failures.
+Duplicate or incomplete batteries, mixed reviewers or changed
 budgets fail scoring. The [tests](../tests/test_model_mission_review.py)
 also disable the host check to verify that its errors cannot change the
 raw score. These are predefined claims with exact checks. Open-ended

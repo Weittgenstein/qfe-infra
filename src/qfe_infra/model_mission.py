@@ -73,7 +73,10 @@ def _estimate(study):
     training = np.asarray(study.values[:study.train], float)
     x, y = training[:-1], training[1:]
     z = np.column_stack([np.ones_like(x), x])
-    fit = moments(lambda theta: z*(y-z@theta)[:, None], [0., 0.], lags=1)
+    # Small variation can make the moment gradient tiny far from the slope.
+    # Start at the least-squares solution of the original training regression.
+    initial = np.linalg.lstsq(z, y, rcond=None)[0]
+    fit = moments(lambda theta: z*(y-z@theta)[:, None], initial, lags=1)
     # Cross-check the finite-difference Jacobian against the analytic Gram matrix.
     eigenvalues = np.linalg.eigvalsh(z.T@z/len(x))
     ratio = float(eigenvalues[0]/eigenvalues[1])
@@ -235,6 +238,9 @@ class Analyst:
 def _create(root, kind, as_of, evidence, model, permissions, budget, expires_at):
     if tuple(permissions) != GRANT:
         raise PermissionError("Only the model research grant is allowed")
+    # Pydantic's model_copy(update=...) can contain unvalidated overrides.
+    if isinstance(budget, Budget):
+        budget = budget.model_dump(warnings=False)
     budget = Budget.model_validate(budget)
     if expires_at is not None and (type(expires_at) not in (int, float)
                                    or not isfinite(expires_at) or expires_at <= 0):

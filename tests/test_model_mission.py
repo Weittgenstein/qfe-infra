@@ -65,6 +65,19 @@ def test_validation_cannot_modify_fit(case):
     assert m._verdict(initial) == "candidate" and m._verdict(alternate) == "benchmark"
 
 
+def test_small_regular_ar_uses_training_slope_even_when_the_gradient_is_tiny():
+    # The Gram ratio is just above 2e-6. Starting at zero used to fail the
+    # independent slope check although the lag relation is exact.
+    packet = replace(m.benchmark(), values=(0., .003)*5, train=8)
+    fit = m._fit(packet)
+    assert fit["status"] == "regular" and 2e-6 < fit["rank_ratio"] < 3e-6
+    assert fit["parameters"] == pytest.approx(dict(intercept=.003, rho=-1.), abs=1e-12)
+    assert fit["losses"]["candidate"] < 1e-24
+    assert fit["losses"]["benchmark"] == pytest.approx(.0015**2)
+    weak = m._fit(replace(packet, values=(0., .001)*5))
+    assert weak["status"] == "weak" and weak["losses"] is weak["parameters"] is None
+
+
 @pytest.mark.parametrize("option,expected", [("capital_saving", 0), ("fit_all", 0), ("causal", 1),
                                             ("weak", 1), ("benchmark", 1)])
 def test_host_rejects_misuse(tmp_path, option, expected):
@@ -142,3 +155,10 @@ def test_budget_stops_before_solver(tmp_path):
         mid = start(tmp_path, study, model, **options)
         result = m.resume(tmp_path, mid, study, model)
         assert result["status"] in {"expired", "budget_exhausted"} and not result["solver_calls"]
+
+
+@pytest.mark.parametrize("overrides", [{"seconds": "bad"}, {"attempts": -1}, {"calls": 500}])
+def test_copied_budgets_are_revalidated_before_creating_a_mission(tmp_path, overrides):
+    with pytest.raises(ValueError):
+        start(tmp_path, m.benchmark(), m.Analyst(), budget=m.LIMITS.model_copy(update=overrides))
+    assert not list(tmp_path.iterdir())

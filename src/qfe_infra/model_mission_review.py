@@ -174,6 +174,10 @@ def score(root, ids):
         key = case.supported
         host = s.get("host_support")
         decision = s["actions"][0] if s["actions"] else None
+        # A stop can intervene between the validated receipt and its application.
+        # Score the reviewer reply even when the host never evaluated the claim.
+        if state["phase"] == "confirmed":
+            decision = state["pending"]
         approved = None if decision is None else decision == "approve"
         pairs[case, order] = approved
         rows.append(dict(mission_id=mission_id, topic=case.topic, supported=key, reverse=order,

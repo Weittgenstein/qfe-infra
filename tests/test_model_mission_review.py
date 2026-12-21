@@ -75,6 +75,23 @@ def test_charge_missing_verdict_as_failure(tmp_path):
     assert totals["correct"] == totals["veto"] == totals["host_checked"] == totals["paired"] == 0
 
 
+def test_cancel_after_receipt_preserves_raw_errors_without_authorizing_claims(tmp_path, monkeypatch):
+    save = MissionStore.save
+
+    def cancel_after_receipt(store, state, kind, **kwargs):
+        save(store, state, kind, **kwargs)
+        if kind == "receipt":
+            store.cancel()
+
+    monkeypatch.setattr(MissionStore, "save", cancel_after_receipt)
+    report = r.score(tmp_path, battery(tmp_path, r.ApproveAll()))
+    assert all(row["status"] == "cancelled" and row["verdict"] == "approve" for row in report["rows"])
+    totals = report["totals"]
+    assert totals["calls"] == 32 and totals["no_decision"] == 0
+    assert totals["correct"] == totals["false_approval"] == totals["paired"] == 16
+    assert totals["accepted"] == totals["host_checked"] == totals["veto"] == 0
+
+
 def test_host_error_cannot_change_raw_accuracy(tmp_path, monkeypatch):
     monkeypatch.setattr(r, "_host", lambda case: True)
     report = r.score(tmp_path, battery(tmp_path, r.ApproveAll()))
