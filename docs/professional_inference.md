@@ -72,9 +72,13 @@ other covariance structures and paired loss tests.
 The GMM, simulated moment and indirect inference routines start just
 inside finite bounds and disable termination on a small relative change
 in loss. A small first step from a constraint can otherwise look like
-convergence. They reject scaled first-order optimality errors above
-1e−7. The covariance gate treats solutions within 1e−6 times the larger
-of one and the absolute parameter value of a bound as constrained.
+convergence. Before optimization they divide the residual vector by
+the largest absolute entry across the starting residuals and Jacobian
+(one if both vanish). A common factor preserves relative weights. The
+reported distance, Jacobian and covariance use the original units.
+They reject scaled first-order optimality errors above 1e−7. The
+covariance gate treats a coordinate x as constrained if its distance
+to a bound is at most 1e−6 × max(1, |x|).
 Rescale parameters and moments before fitting. This numerical convention
 cannot diagnose weak identification by itself. Try multiple starts and
 inspect profiles before interpreting a local solution.

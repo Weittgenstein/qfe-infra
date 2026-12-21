@@ -104,3 +104,15 @@ def test_constrained_location_and_active_start(mean, start, interior):
         assert result.diagnostics["regular"] is interior
         assert result.diagnostics["boundary"] is not interior
         assert (result.covariance is not None) is interior
+
+
+@pytest.mark.parametrize("scale", [1e-6, .01, 1., 1e6])
+def test_common_scale_preserves_solution_and_reports_original_criterion(scale):
+    y = np.arange(-2., 3.)[:, None]
+    def estimate(mean):
+        return moments(lambda p: scale*(mean+y-p[0]), [.5], bounds=(0., 2.))
+    assert estimate(0.).covariance is None
+    interior = estimate(.01)
+    assert interior.params[0] == pytest.approx(.01, abs=1e-9)
+    assert interior.covariance[0, 0] == pytest.approx(.4)
+    assert estimate(-.25).diagnostics["criterion"]/scale**2 == pytest.approx(5*.25**2)

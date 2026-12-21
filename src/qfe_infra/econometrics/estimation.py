@@ -67,11 +67,18 @@ def _fit(residuals, initial, bounds):
         raise ValueError("Infeasible starting point or bounds")
     slack = np.minimum(1e-5*np.maximum(1., abs(initial)), (high-low)/4)
     start = np.clip(initial, low+slack, high-slack)
-    fit = least_squares(residuals, start, bounds=(low, high), jac="3-point",
+    # A change of common units must not make the gradient arbitrarily small.
+    # A single factor preserves relative moment weights, including in two-step GMM.
+    probe = least_squares(residuals, start, bounds=(low, high), jac="3-point", max_nfev=1)
+    scale = max(abs(probe.fun).max(), abs(probe.jac).max()) or 1.
+    fit = least_squares(lambda p: residuals(p)/scale, start, bounds=(low, high), jac="3-point",
                         ftol=None, gtol=1e-13, xtol=1e-13)
     if not fit.success or not np.isfinite(fit.optimality) or fit.optimality > 1e-7:
         raise ValueError(f"Unreliable minimum (optimality {fit.optimality}): {fit.message}")
     near = np.minimum(fit.x-low, high-fit.x) <= 1e-6*np.maximum(1., abs(fit.x))
+    # The sandwich, simulation distance and J statistic use original units.
+    fit.fun *= scale
+    fit.jac *= scale
     return fit, bool(fit.active_mask.any() or near.any())
 
 
