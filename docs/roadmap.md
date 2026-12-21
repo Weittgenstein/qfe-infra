@@ -31,7 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**CE23 and CE25 · Structural estimates and US references.** Verify observable systems and dated model builds against independent calculations.
+**LLM23–25 and Phase 51 · Model review and replication.** Verify host restrictions and repeat the application from an installed user project.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -50,9 +50,9 @@ unidentified quantities even when numerical checks pass.
 | 43 · Model lifecycle | Recompute a changed equilibrium and a different GDP calendar. Verify resources, posterior covariance, vintage and restoration. | [Implemented](reference_models.md#changing-the-research-design) |
 | 44 · Econometrics | Nonlinear and simulated estimation, identification, dependent inference and stability | [Verified on synthetic samples](professional_inference.md) |
 | 45 · Calibration inputs | Combine survey implicates and sampling error. Track revisions and terminal payouts. | [Implemented](calibration_inputs.md) |
-| CE22–25 · Households, structural estimation and US references | Check distributions, policy responses, shock recovery, fit dates, uncertainty and untargeted moments. | [CE22](heterogeneous.md) and [CE24](heterogeneous_policy.md) implemented |
-| 46–47 and CE26 · Asset pricing, issuers and competition | Compare risk prices, forecasts, financing and consumer substitution against independent controls. | [46](professional_pricing_factors.md) implemented |
-| 48–50 · Claims, portfolios and execution | Address rare payoffs and unused sectors. Compare dated prices, constrained policies and execution with observable inputs. | [48](professional_pricing.md) implemented |
+| CE22–25 · Households, structural estimation and US references | Check distributions, policy responses, shock recovery, fit dates, uncertainty and untargeted moments. | [CE22](heterogeneous.md), [CE23](structural_nk.md), [CE24](heterogeneous_policy.md) and [CE25](us_editions.md) implemented |
+| 46–47 and CE26 · Asset pricing, issuers and competition | Compare risk prices, forecasts, financing and consumer substitution against independent controls. | [46](professional_pricing_factors.md) and [47](professional_issuers.md) implemented |
+| 48–50 · Claims, portfolios and execution | Address rare payoffs and unused sectors. Compare dated prices, constrained policies and execution with observable inputs. | [48](professional_pricing.md), [49](professional_portfolios.md) and [50](professional_execution.md) implemented |
 | LLM23–25 · Model choice and review | Make model evidence discoverable, constrain calibration and score analyst errors separately from host enforcement. | Planned |
 | 51 · Replication and transfer | Reproduce representative results and use installed interfaces from an independent project. | Planned |
 
