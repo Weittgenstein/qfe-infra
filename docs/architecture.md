@@ -294,6 +294,8 @@ The [corporate finance library assessment](corporate_finance.md#library-choices)
 applies these criteria to filing validation, forecasts, valuation and industrial
 organization. Keep specialist dependencies optional. Record which library
 produced an estimate and which independent calculation checked it.
+The [S9 review](library_review.md) records decisions across model families
+and [four numerical comparisons](library_comparisons.md) on synthetic inputs.
 
 ### Python and Julia process boundary
 
