@@ -32,6 +32,7 @@ advanced = [
 ]
 risk = ["scipy>=1.10"]
 pricing = ["scipy>=1.10"]
+specialists = ["QuantLib>=1.44,<2", "cvxpy>=1.10,<2", "clarabel>=0.11,<1", "pyblp>=1.3,<2"]
 research = ["pyarrow>=16", "exchange-calendars>=4.11,<5"]
 tools = ["pyarrow>=16", "pydantic>=2.11,<3"]
 qah = ["pyarrow>=16", "pydantic>=2.11,<3", "llama-cpp-python>=0.3.16,<0.4"]

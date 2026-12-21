@@ -445,11 +445,12 @@ the checkout and verify the bundled demo against its ledger. Check the
 
 For regression testing in the checkout, install the test dependencies and
 the scientific stack. The `advanced` extra includes the estimators, optimization
-and research libraries. Use the [CPU installation instructions](workflows.md#learning-and-stochastic-control)
+and research libraries. Include `specialists` to exercise the optional
+pricing, demand and funding backends. Use the [CPU installation instructions](workflows.md#learning-and-stochastic-control)
 if needed.
 
 ```bash
-python -m pip install -e ".[advanced,database,test]"
+python -m pip install -e ".[advanced,database,specialists,test]"
 python -m pip check
 python -m pytest -q
 ```

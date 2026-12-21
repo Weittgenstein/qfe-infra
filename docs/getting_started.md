@@ -187,6 +187,14 @@ and verify its two fills. For private inputs, choose [data paths and permissions
 
 ## Add dependencies as needed
 
+For [replication and model transfer](replication.md), work from the
+development checkout. Install `.[econometrics]` for the Python controls.
+The optional `specialists` extra adds QuantLib for dated claims, PyBLP
+for demand estimation and CVXPY with Clarabel for constrained funding.
+Each backend loads only on request. Julia has a separate
+[environment](economics.md#ce1). The published 0.2.0 wheel predates
+these studies.
+
 Use the [resource table](configuration.md#choose-resources-by-task) and the
 individual study guide to select extras. For the [six-account study](../README.md#six-account-study),
 run `python -m pip install "qfe-infra[research,ml,risk]==0.2.0"` for

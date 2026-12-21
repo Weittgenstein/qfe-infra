@@ -3,6 +3,7 @@ recursive-include docs *.md
 include examples/*.py
 include examples/policy_to_portfolio/README.md examples/policy_to_portfolio/requirements.txt
 include examples/policy_to_portfolio/run.py examples/policy_to_portfolio/verify.py
+include examples/monetary_policy_to_execution/attribution.py
 include examples/monetary_policy_to_execution/builders.py
 include examples/monetary_policy_to_execution/experiments.py
 include examples/monetary_policy_to_execution/generate.py
