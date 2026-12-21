@@ -29,7 +29,7 @@ class Rules:
     def __post_init__(self):
         _finite(self.rate, self.debt, self.spending, self.pension, self.payout,
                 self.price_discount, self.slope, self.phi_pi, self.phi_y)
-        if (self.rate < 0 or self.debt <= 0 or not 0 <= self.spending < 1 or self.pension < 0
+        if (self.rate <= -self.payout or self.debt <= 0 or not 0 <= self.spending < 1 or self.pension < 0
                 or not 0 < self.payout <= 1 or not 0 < self.price_discount <= 1
                 or self.slope <= 0 or self.phi_pi <= 1 or self.phi_y < 0):
             raise ValueError("Invalid monetary, price or fiscal parameters")
@@ -104,7 +104,7 @@ def hank_steady(income, rules=Rules(), *, preferences=Savings(ceiling=48, points
     def gap(beta):
         return grid @ solve_beta(beta)[2].sum(axis=1)-rules.debt
 
-    lo, hi = (.55, .9999/gross) if beta_bracket is None else beta_bracket
+    lo, hi = (.55, min(.9999, .9999/gross)) if beta_bracket is None else beta_bracket
     _finite(lo, hi)
     if not 0 < lo < hi < 1/gross:
         raise ValueError("Invalid discount factor bracket")

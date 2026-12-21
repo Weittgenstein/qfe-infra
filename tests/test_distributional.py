@@ -98,3 +98,12 @@ def test_single_asset_limit_and_invalid_paths():
         sequence_jacobian(ss, 3).response([.01])
     with pytest.raises(ValueError):
         Rules(phi_pi=.8)
+
+
+def test_negative_net_rates_keep_gross_returns_and_fund_payout_positive():
+    with pytest.raises(ValueError):
+        Rules(rate=-.04, payout=.04)
+    ss = hank_steady(rouwenhorst(3, .97, .8, transitory_sd=0.), Rules(rate=-.0025))
+    assert ss.preferences.beta < 1
+    assert abs(ss.diagnostics["clearing"]["resources"]) < 1e-8
+    assert np.all(nonlinear(ss, [.001, .0005]).gross_real > 0)
