@@ -31,7 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 45 · Empirical data and calibration.** Verify sampling errors, dated corrections and terminal events before building US references.
+**CE23 and CE25 · Structural estimates and US references.** Verify observable systems and dated model builds against independent calculations.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -49,8 +49,8 @@ unidentified quantities even when numerical checks pass.
 | --- | --- | --- |
 | 43 · Model lifecycle | Recompute a changed equilibrium and a different GDP calendar. Verify resources, posterior covariance, vintage and restoration. | [Implemented](reference_models.md#changing-the-research-design) |
 | 44 · Econometrics | Nonlinear and simulated estimation, identification, dependent inference and stability | [Verified on synthetic samples](professional_inference.md) |
-| 45 · Calibration inputs | Combine survey implicates and sampling error. Track revisions and terminal payouts. | Planned |
-| CE22–25 · Households, structural estimation and US references | Check distributions, policy responses, shock recovery, fit dates, uncertainty and untargeted moments. | Planned |
+| 45 · Calibration inputs | Combine survey implicates and sampling error. Track revisions and terminal payouts. | [Implemented](calibration_inputs.md) |
+| CE22–25 · Households, structural estimation and US references | Check distributions, policy responses, shock recovery, fit dates, uncertainty and untargeted moments. | [CE22](heterogeneous.md) and [CE24](heterogeneous_policy.md) implemented |
 | 46–47 and CE26 · Asset pricing, issuers and competition | Compare risk prices, forecasts, financing and consumer substitution against independent controls. | [46](professional_pricing_factors.md) implemented |
 | 48–50 · Claims, portfolios and execution | Address rare payoffs and unused sectors. Compare dated prices, constrained policies and execution with observable inputs. | [48](professional_pricing.md) implemented |
 | LLM23–25 · Model choice and review | Make model evidence discoverable, constrain calibration and score analyst errors separately from host enforcement. | Planned |

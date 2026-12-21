@@ -60,3 +60,53 @@ def chronological_split(sessions, *, train_end, validation_end, horizon, embargo
             raise ValueError(f"Insufficient {label} sessions for horizon and embargo")
         split.iloc[start:last] = label
     return split
+
+
+def terminal_returns(panel, events, horizons=(1, 5, 20), *, as_of):
+    """Cash exits per share held immediately before the effective open.
+
+    Each event is (symbol, effective_session, known_session, amount_or_None).
+    Proceeds then earn zero until the intended exit. Unknown payouts remain missing.
+    """
+    result = forward_returns(panel, horizons, as_of=as_of)
+    reasons = pd.DataFrame(np.where(result.isna(), "unscored", "open"),
+                           index=result.index, columns=result.columns)
+    cutoff = session_label(as_of)
+    opens, trade, eligible, cash, split = (
+        panel.history(key, as_of=cutoff) for key in ("open", "tradable", "eligible", "div_cash", "split_factor"))
+    visible = {}
+    for symbol, effective, known, amount in events:
+        stamp = session_label(known)
+        if stamp > cutoff or session_label(effective) > cutoff:
+            continue
+        date = session_label(effective)
+        if symbol not in opens or date not in opens.index or (amount is not None and (
+                type(amount) not in (int, float) or not np.isfinite(amount) or amount < 0)):
+            raise ValueError("Invalid terminal event")
+        if symbol in visible:
+            raise ValueError("Provide one visible settlement per asset")
+        visible[symbol] = date, amount
+    for symbol, (date, amount) in visible.items():
+        end = opens.index.get_loc(date)
+        # A cash termination is absorbing, even if stale quotes continue to arrive.
+        for i in range(max(0, end-max(result.columns)-1), len(opens)-1):
+            key = (opens.index[i], symbol)
+            if i+1 >= end:
+                result.loc[key, :] = np.nan
+                reasons.loc[key, :] = "terminated"
+                continue
+            if not (eligible[symbol].iat[i] and trade[symbol].iat[i+1]):
+                continue
+            shares, dividends = 1., 0.
+            for j in range(i+2, end):
+                dividends += shares*cash[symbol].iat[j]
+                shares *= split[symbol].iat[j]
+            for h in result.columns:
+                if end <= i+1+h < len(opens):
+                    if amount is None or not np.isfinite(dividends+shares):
+                        result.at[key, h] = np.nan
+                        reasons.at[key, h] = "unknown payout" if amount is None else "missing action history"
+                    else:
+                        result.at[key, h] = (dividends+shares*amount)/opens[symbol].iat[i+1]-1
+                        reasons.at[key, h] = "cash exit"
+    return result, reasons
