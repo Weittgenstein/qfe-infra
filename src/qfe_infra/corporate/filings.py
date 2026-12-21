@@ -175,7 +175,7 @@ def _normalize(meta, payload, symbol, year, start, ends, available, local):
     return versions
 
 
-def collect(root="market_data"):
+def archive_paths(root="market_data"):
     """Read five exact local request matches. Never acquire data or select by year-end completeness."""
     paths = {}
     for folder in ("105", "economic", "expansion/macro_sec"):
@@ -189,6 +189,12 @@ def collect(root="market_data"):
     missing = sorted(ISSUERS.keys() - paths.keys())
     if missing:
         raise ValueError(f"Missing SEC archives for {missing}")
+    return paths
+
+
+def collect(root="market_data"):
+    """Read the five predeclared FY2020–24 histories."""
+    paths = archive_paths(root)
     records = []
     for symbol in ISSUERS:
         meta, payload = read_archive(paths[symbol], "sec")
