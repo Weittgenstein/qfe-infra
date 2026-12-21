@@ -31,14 +31,32 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Planning.** The [S8 model audit](model_audit.md) and
-[S9 library review](library_review.md) are complete. The first proposed
-follow-up is to address the [allocation and interval findings](model_audit.md#two-reproducible-stress-tests).
-Wait for a maintainer decision before starting implementation.
+**Phase 44 · Advanced econometrics and inference.** Check identification,
+sampling uncertainty and parameter stability on known models before using
+these methods for empirical calibration.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
 A2 remain deferred. Neither is scheduled as the next step.
+
+## Research-grade models, empirical foundations and professional applications
+
+The fifth cycle builds on the [model audit](model_audit.md) and
+[library comparisons](library_review.md). Keep small verified controls.
+Use the US for selected dated L2 references. An L3 study supplies its own
+population, estimates, decision rule and account. Report mismatches and
+unidentified quantities even when numerical checks pass.
+
+| Scope | Acceptance evidence | Status |
+| --- | --- | --- |
+| 43 · Model lifecycle | Recompute a changed equilibrium and a different GDP calendar. Verify resources, posterior covariance, vintage and restoration. | [Implemented](reference_models.md#changing-the-research-design) |
+| 44 · Econometrics | Nonlinear and simulated estimation, identification, dependent inference and stability | Planned |
+| 45 · Calibration inputs | Combine survey implicates and sampling error. Track revisions and terminal payouts. | Planned |
+| CE22–25 · Households, structural estimation and US references | Check distributions, policy responses, shock recovery, fit dates, uncertainty and untargeted moments. | Planned |
+| 46–47 and CE26 · Asset pricing, issuers and competition | Compare risk prices, forecasts, financing and consumer substitution against independent controls. | Planned |
+| 48–50 · Claims, portfolios and execution | Address rare payoffs and unused sectors. Compare dated prices, constrained policies and execution with observable inputs. | Planned |
+| LLM23–25 · Model choice and review | Make model evidence discoverable, constrain calibration and score analyst errors separately from host enforcement. | Planned |
+| 51 · Replication and transfer | Reproduce representative results and use installed interfaces from an independent project. | Planned |
 
 ## Integrated Economic Research & Investment Decision Systems
 
@@ -169,7 +187,7 @@ A2. Live deployment requires a separate decision.
 
 Rows 1–15 record the first two cycles, including the deferred LLM2 checks.
 Rows 16–19 cover the [third cycle](#corporate-finance-fundamental-analysis--industrial-organization).
-Rows 20–29 cover the fourth cycle. Read each row from left to right.
+Rows 20–29 cover the fourth cycle and rows 30–34 the fifth. Read each row from left to right.
 Only the prerequisites in the track descriptions are technical
 dependencies. A user-directed task can take priority. After a verified increment,
 record the evidence, update the status and put the first remaining acceptance
@@ -206,6 +224,11 @@ item under **Next milestone**. Keep one such item across all three tracks.
 | 27 | 41 → Flagship V2 | Measure execution effects and feed fills back to the investor. |
 | 28 | LLM21 → LLM22 | Separate research from authorized paper decisions. |
 | 29 | 42 → Flagship V3 | Verify transfer, agent tasks and cross-model evidence. |
+| 30 | S8 → S9 → 43 → 44 → 45 | Identify failure modes and establish portable estimation and data contracts. |
+| 31 | CE22 → CE23 → CE25A → CE24 → CE25B | Validate household and macro models before interpreting distributional responses. |
+| 32 | LLM23 → 46 → 47 → CE26 | Connect model evidence with financial applications. |
+| 33 | LLM24 → 48 → 49 → 50 | Check calibration and trace the effects of uncertainty through trading. |
+| 34 | LLM25 → 51 | Review claims and replicate results outside the checkout. |
 
 Ranges include all intermediate steps. For Phase 19, document the benchmark
 decision even if no native kernel is justified. For external integrations, record

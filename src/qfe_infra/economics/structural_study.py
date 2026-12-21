@@ -23,15 +23,15 @@ LAST = pd.Period(SPEC["last_quarter"], freq="Q")
 TRAIN = 12
 
 
-def _releases(rows, cutoff):
+def _releases(rows, cutoff, *, first=FIRST, last=LAST):
     """Lock the same first numeric vintages as Phase 14. Disallow backfills and skipped origins."""
-    start, end = FIRST.start_time.date(), LAST.end_time.date()
+    start, end = first.start_time.date(), last.end_time.date()
     visible = [r for r in rows if r.known <= cutoff and start <= r.period <= end]
     require(all(r.unit == UNITS[TARGET] for r in visible), "Expected GDP growth in percent q/q SAAR")
     labels = {}
     for stamp in _timeline(visible, (), TARGET, cutoff):
-        _lock_targets(labels, vintage(visible, stamp), TARGET, FIRST, LAST)
-    calendar = pd.period_range(FIRST, periods=len(labels), freq="Q")
+        _lock_targets(labels, vintage(visible, stamp), TARGET, first, last)
+    calendar = pd.period_range(first, periods=len(labels), freq="Q")
     require(len(labels) >= TRAIN and set(labels) == set(calendar), "Need continuous initial GDP releases")
     records, keys = [], []
     for q in calendar:

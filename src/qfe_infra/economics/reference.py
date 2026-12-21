@@ -12,6 +12,15 @@ from .julia_bridge import _encode
 from .structural import array, benchmark, require
 
 
+# The signed S8/S9 tree. Its artifacts can be checked by the same equations.
+# Never infer compatibility from a version number or a partial source match.
+_PREVIOUS = {
+    "hank": "c6fd5ba2bd2d9070d1444b3c922119735512d9a73f40319b39e3caa2a79884f1",
+    "aiyagari": "ae4ac5c5166e4a21c72dc3de76712d7df3005d5b0d0faa37d65ee5f6b44020ac",
+    "rbc": "db4e4dd0b56783311570355b684a47238399160bcd11f4fb051110a11296dd84",
+}
+
+
 def catalog():
     """List installed specifications without starting Julia or importing estimators."""
     return {
@@ -74,7 +83,8 @@ class Snapshot:
         expected = catalog().get(self.card.get("name"))
         require(expected and (name is None or name == expected["name"])
                 and all(self.card.get(k) == v for k, v in expected.items()), "Incompatible model card")
-        require(self.card["sources"] == _sources(expected["name"]), "Incompatible model revision")
+        require(self.card["sources"] == _sources(expected["name"])
+                or _digest(self.card["sources"]) == _PREVIOUS[expected["name"]], "Incompatible model revision")
         if parameters is not None:
             require(_encode(self.parameters) == _encode(parameters), "Stale solution for requested calibration")
         if self.card["method"] == "benchmark":
@@ -151,7 +161,52 @@ def _derivatives(p, steady, assets, price):
         for i, row in enumerate(steady)])
 
 
-def _benchmark(name, parameters, card, **runtime):
+def specification(name):
+    """Parameter meaning, domain and provenance of the default. Grids are solver inputs."""
+    source = {"hank": "CE5", "rbc": "CE4 and CE6", "aiyagari": "CE2"}[name]
+    fields = {
+        "alpha": ("capital elasticity", "(0,1)"), "beta": ("discount factor", "(0,1) per type"),
+        "delta": ("depreciation", "(0,1)"), "drift": ("annualized log growth, percent", "finite"),
+        "noise_sd": ("measurement standard deviation, annualized log percent", "positive"),
+        "transition": ("labor transition probabilities", "positive stochastic 2 by 2"),
+        "rhos": ("persistence support", "CE6 fixed grid"),
+        "bracket": ("capital per effective worker", "positive increasing pair"),
+        "phi_pi": ("policy response to inflation", "finite"), "phi_y": ("output response", "finite"),
+        "gross": ("gross bond return", "positive"), "young": ("working endowment", "positive"),
+        "old": ("retirement endowment", "positive"), "persistence": ("policy shock persistence", "[0,1)"),
+        "shock": ("monetary impulse", "positive"), "dividend": ("dividend share", "(0,1)"),
+        "spending": ("government share", "[0,1)"), "income_risk": ("income risk", "(0,1)"),
+        "equity_risk": ("equity risk", "(0,1)"), "assets": ("asset menu", "one or two assets"),
+        "periods": ("horizon", "integer >= 2"), "difference": ("finite difference step", "positive"),
+    }
+    return {k: dict(default=v, source=source, meaning=label, domain=domain)
+            for k, v in calibrate(name).items()
+            for label, domain in [fields.get(k, ("numerical control", "fixed"))]}
+
+
+def _validate(name, p):
+    if name == "hank":
+        return _hank_parameters(p)
+    base = calibrate(name)
+    require(isinstance(p, dict) and p.keys() == base.keys(), "Invalid parameter set")
+    for k in ("alpha", "beta", "delta"):
+        require(type(p[k]) in (int, float) and 0 < p[k] < 1, "Invalid structural parameter")
+    mutable = {"alpha", "beta", "delta"}
+    if name == "rbc":
+        mutable.update(("noise_sd", "drift"))
+        require(type(p["noise_sd"]) in (int, float) and p["noise_sd"] > 0
+                and type(p["drift"]) in (int, float), "Invalid measurement parameters")
+    else:
+        mutable.update(("bracket", "transition"))
+        lo, hi = array(p["bracket"], (2,))
+        t = array(p["transition"], (2, 2))
+        require(0 < lo < hi and (t > 0).all() and max(abs(t.sum(1)-1)) < 1e-12
+                and abs(t[0, 1]-t[1, 0]) < 1e-12, "Invalid bracket or unnormalized labor transition")
+    for k in base.keys()-mutable:
+        require(_encode(p[k]) == _encode(base[k]), "Incompatible grid or numerical control")
+
+
+def _benchmark(name, parameters, card, *, resources=None, **runtime):
     if name == "hank":
         _hank_parameters(parameters)
         task = ("hank", "model periods, gross returns, log monetary shocks", parameters, _hank_verify)
@@ -162,21 +217,29 @@ def _benchmark(name, parameters, card, **runtime):
         from . import measurement
         task = ("measurement", measurement.UNITS, parameters, measurement._verify)
     report, result = benchmark(*task, **runtime)
+    if resources is not None:
+        resources.update({key: report[key] for key in (
+            "preparation_seconds", "subprocess_seconds", "validation_seconds", "first_seconds",
+            "repeat_seconds", "repeat_bytes", "peak_rss_bytes", "request_bytes", "response_bytes")})
     metadata = dict(catalog()[name], **card, sources=_sources(name),
                     runtime={k: report[k] for k in ("python", "numpy", "julia", "json_version")})
     return _snapshot(metadata, parameters, result, report["diagnostics"])
 
 
-def solve(name, parameters=None, *, available_at=None, **runtime):
-    """Solve a benchmark, or a dated user-defined HANK calibration, and check the equilibrium."""
+def solve(name, parameters=None, *, available_at=None, source=None, resources=None, **runtime):
+    """Solve a benchmark, or a dated user calibration, and check the equilibrium."""
     reference = calibrate(name)
     parameters = reference if parameters is None else json.loads(_encode(parameters))
     custom = _encode(parameters) != _encode(reference)
-    require(not custom or (name == "hank" and available_at is not None),
-            "Only HANK accepts alternative parameters here. Specify available_at.")
+    require(not custom or available_at is not None, "Specify available_at for a custom calibration")
+    require(source is None or (custom and isinstance(source, str) and source.strip()), "Invalid source")
+    _validate(name, parameters)
     card = dict(method="custom calibration" if custom else "benchmark", level=3 if custom else 1,
                 available_at=None if available_at is None else instant(available_at).isoformat())
-    return _benchmark(name, parameters, card, **runtime)
+    if custom:
+        card.update(parameter_source=source or "user supplied", changed=sorted(
+            k for k in reference if _encode(reference[k]) != _encode(parameters[k])))
+    return _benchmark(name, parameters, card, resources=resources, **runtime)
 
 
 def load(path, *, as_of, name=None, parameters=None, digest=None):
@@ -195,9 +258,13 @@ def load(path, *, as_of, name=None, parameters=None, digest=None):
                     require(np.allclose(original[metric], fresh[metric], atol=1e-10, rtol=0),
                             "Inconsistent household diagnostics")
         else:
-            require(_encode(p) == _encode(calibrate(name)), "Incompatible benchmark parameters")
+            _validate(name, p)
             if name == "aiyagari":
-                households._verify(p, rows)
+                checks = households._verify(p, rows)
+                for key, metrics in checks.items():
+                    if isinstance(metrics, dict):
+                        for k, value in metrics.items():
+                            require(abs(model.diagnostics[key][k]-value) < 1e-8, "Stale household diagnostics")
             else:
                 from .reference_gdp import verify
                 verify(model)
