@@ -19,6 +19,16 @@ USD 103, a USD 1.30 commission and a final price of USD 111 leave
 USD 100,798.70 in equity. The base installation needs no database, API
 credentials, native compiler or language model.
 
+## From Monetary Policy to Market Execution
+
+Which companies lose orders when borrowing costs rise? Would a better
+model of their customers lead to a better investment decision?
+The [flagship study](https://github.com/Weittgenstein/qfe-infra/tree/main/examples/monetary_policy_to_execution)
+follows three fictional homebuilders from a rate announcement to the
+next day's trades. Use only records available at each close, compare
+cash flow forecasts and independently reconstruct the investor's account.
+The stock portfolio runs offline with the base package.
+
 ## From a policy change to a portfolio
 
 How does a rate increase affect household spending? Can information
@@ -36,6 +46,10 @@ synthetic inputs and independently checks six account ledgers.
 - [Explore the models](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/models.md)
   and [review the evidence](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/research_evidence.md)
   for pricing, forecasting, risk and policy experiments.
+- [Rebuild dated US references](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/us_editions.md)
+  from local archives. Supply your own data, check the calibration and
+  [transfer a model](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/replication.md)
+  to a separate research project.
 - [Use agent tools](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/llm_agents.md)
   with separate permissions for research, holdout evaluation and paper orders.
 

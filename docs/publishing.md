@@ -30,8 +30,8 @@ qfe demo
 
 ### Moving from 0.2.0 to the S7 checkout
 
-The installed distribution is still named `qfe-infra`. The version on PyPI
-predates this change. Record the commit or wheel hash for development builds.
+The installed distribution is still named `qfe-infra`. The 0.3.0 source
+includes the S7 changes. Record the commit and wheel hash for local builds.
 
 - **Python and archives.** [Implementation modules](../src/qfe_infra/) now
   live under their public names. New objects record `qfe_infra.*` as their
@@ -167,14 +167,13 @@ native libraries or a Julia depot would require a separate inventory.
 
 ## Distribution version
 
-The published distribution is `0.2.0`, tagged `v0.2.0`. Development
-checkouts retain that metadata until a new version is chosen. Use the
-commit and artifact digest to identify a local build. The
-[issuer studies](corporate_finance.md) and the
-[integrated research project](../examples/monetary_policy_to_execution/README.md)
-require a checkout after 0.2.0.
-The [TestPyPI candidate](#testpypi-rehearsal)
-has its own metadata and predates the standalone policy experiment.
+The [0.3.0 source](../CHANGELOG.md#030) includes the
+[issuer studies](corporate_finance.md), [flagship project](../examples/monetary_policy_to_execution/README.md)
+and [model transfer workflows](replication.md). Local preparation and
+publication are separate steps. Check the [release record](validation.md)
+for verified downloads. The [0.2.0 release](validation.md#public-release-020)
+predates these studies. The earlier [TestPyPI candidate](#testpypi-rehearsal)
+also predates the standalone policy experiment.
 To evaluate a specific build, install the [checked wheel](getting_started.md#evaluate-a-candidate)
 and obtain matching examples, tests and optional native sources from the
 source distribution. Both files must match the same build record.
@@ -199,8 +198,10 @@ URLs for links there and keep checkout-relative navigation in the
    [CHANGELOG.md](../CHANGELOG.md). Reserve level two for versions in
    descending order. Use level three for changes, migration guidance,
    known limitations and verification. Keep earlier entries intact.
-3. Commit the intended snapshot and run the checks below. The builder
-   checks all four version references in the archived commit. Record
+3. Check that the [standalone study](../examples/policy_to_portfolio/requirements.txt)
+   accepts the new version so installing its extras keeps the checked wheel.
+   Commit the intended snapshot and run the checks below. The builder
+   checks the version references and study requirement in the archived commit. Record
    the commit and digests even when the version has stayed the same.
    For a new candidate or final version, update the references and
    rebuild from that commit. Renaming earlier files leaves stale metadata.
@@ -227,7 +228,7 @@ python -m pip install -e ".[release]" "pytest>=8"
 python -m pytest -q tests/test_release.py tests/test_verify_workflow.py tests/test_dco.py tests/test_testpypi.py tests/test_publication.py
 
 work=$(mktemp -d)
-python tools/check_release.py "$work/dist" --expect-version 0.2.0
+python tools/check_release.py "$work/dist" --expect-version 0.3.0
 (cd "$work/dist" && sha256sum -c SHA256SUMS)
 python -m twine check --strict "$work"/dist/*.whl "$work"/dist/*.tar.gz
 python -m venv "$work/installed"

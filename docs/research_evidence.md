@@ -30,7 +30,7 @@ why the choice of outcome matters.
 
 ### Reproduce the comparison
 
-Run from the development checkout with the econometrics extra for intervals.
+Run from the 0.3.0 source tree with the econometrics extra for intervals.
 Omit `--intervals` for the base installation. Each invocation of the
 generator needs a new directory.
 

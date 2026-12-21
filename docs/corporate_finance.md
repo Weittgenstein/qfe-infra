@@ -18,8 +18,8 @@ product competition and the prices of investor claims.
 
 ## What you can run from a checkout
 
-The studies below were added after 0.2.0. Start with the
-[workflow commands](workflows.md#issuer-research) and record the Git
+The 0.3.0 source includes the studies below. Start with the
+[workflow commands](workflows.md#issuer-research) and record the source
 revision. The [model index](models/issuers.md) links each example to its
 implementation and tests.
 
@@ -84,7 +84,7 @@ There are no taxes or interest payments. Value the resulting level stream
 at an assumed 2% per quarter. Treat cash as excess and debt as callable at
 par. The first payment comes one model quarter after the valuation date.
 
-This example uses the base installation from the development checkout.
+This example uses the base installation from the same source tree.
 
 ```python
 from math import isclose

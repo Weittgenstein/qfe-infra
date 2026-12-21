@@ -74,6 +74,17 @@ def test_version_and_expected_build_must_agree(release_files):
             check_project({**release_files, "pyproject.toml": changed})
 
 
+def test_policy_study_must_accept_the_checked_wheel(release_files):
+    path = "examples/policy_to_portfolio/requirements.txt"
+    label = check_project(release_files)["version"]
+    accepted = f"# Policy study\nother\nqfe_infra[econometrics,ml]=={label}\n".encode()
+    assert check_project({**release_files, path: accepted})["version"] == label
+    for requirement in (f"qfe-infra[econometrics,ml]<{label}", "other", "qfe-infra @ file:///other.whl",
+                        "qfe-infra; python_version < '3.12'", "qfe-infra\nqfe-infra<0.1"):
+        with pytest.raises(ValueError, match="policy_to_portfolio"):
+            check_project({**release_files, path: requirement.encode()})
+
+
 def test_release_notes_pin_source_and_exclude_prior_versions(release_files):
     project = {**check_project(release_files), "version": "1.2.0"}
     commit = "b" * 40
