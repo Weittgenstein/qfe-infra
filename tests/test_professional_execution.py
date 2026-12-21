@@ -74,6 +74,48 @@ def test_execution_closed_form_and_participation():
         schedule(**dict(p, quantity=201.), risk=.1)
 
 
+def test_execution_saturates_first_bucket_with_large_inventory_penalty():
+    # Cost less constant spread is 5 sum(x^2) + 45 ((1-x1)^2 + x3^2).
+    # The cap binds on x1 and equal marginal costs give x2 = 10 x3.
+    params = dict(quantity=100., volumes=[500.]*3, halfspreads=[1.]*3, slope_bp=25.,
+                  risk=.05, participation=.1)
+    for last in (30., 1e6):
+        plan = schedule(**params, volatility_bp=[30., 30., last])
+        np.testing.assert_allclose(plan.shares, [50., 500./11, 50./11], atol=1e-6, rtol=0)
+        assert plan.timing_variance_bp2 == pytest.approx(900.*(.25+1/22**2))
+        assert abs(plan.optimality_gap) < 1e-6
+
+
+@pytest.mark.parametrize("n,upper", [(2, 30.), (13, 90.), (26, 180.)])
+def test_execution_inventory_quadratic_and_feasible_exchange(n, upper):
+    rng = np.random.default_rng(50)
+    for _ in range(10):
+        volume = rng.uniform(1000./n, 10000./n, n)
+        spread = rng.uniform(.2, 4., n)
+        vol = rng.uniform(1., upper, n)
+        risk, slope = rng.uniform(0., .1), rng.uniform(5., 60.)
+        result = schedule(quantity=100., volumes=volume, halfspreads=spread, slope_bp=slope,
+                          volatility_bp=vol, risk=risk, participation=.1)
+        x = result.shares/100.
+        cap = .1*volume/100.
+        assert x.sum() == pytest.approx(1., abs=1e-10)
+        assert (x >= 0.).all() and (x <= cap+1e-10).all()
+        # Reconstruct the complete quadratic in child fractions. All cash
+        # and inventory terms remain in bp or bp squared.
+        load = np.triu(np.ones((n, n)), k=1)
+        timing = load.T @ np.diag(vol**2) @ load
+        cost = np.diag(slope*100./volume)
+        assert result.timing_variance_bp2 == pytest.approx(x @ timing @ x)
+        assert result.friction_bp == pytest.approx(spread @ x+x @ cost @ x)
+        gradient = spread+2*(cost+risk*timing) @ x
+        # A feasible transfer between any two buckets cannot improve the
+        # linearized cost by more than the global certificate.
+        transfers = np.minimum.outer(x, np.maximum(0., cap-x))
+        improvement = transfers*(gradient[:, None]-gradient[None, :])
+        assert improvement.max() <= abs(result.optimality_gap)+1e-9
+        assert abs(result.optimality_gap) < 1e-5
+
+
 @pytest.mark.parametrize("side,sign", [("buy", 1), ("sell", -1)])
 def test_partial_fills_cost_identity_and_duplicate_receipts(side, sign):
     args = dict(side=side, quantity=10, decision=(D, 100), arrival=(D+M,101), deadline=(D+4*M,105))

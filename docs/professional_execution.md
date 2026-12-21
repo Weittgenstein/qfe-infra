@@ -58,8 +58,14 @@ i, half spread h, forecast volume V and parent quantity Q give a contribution
 x(h + slope × Qx/V) in bp. Independent price increments contribute variance
 equal to their squared volatility times squared remaining fraction after
 each trade. The solver minimizes friction plus risk aversion times variance.
-A separate greedy minimization of the linearized objective bounds suboptimality
-at 1e−5 bp. Flat spreads and zero risk reproduce proportional volume trading.
+It removes the common spread and scales the objective before calling SLSQP.
+A linear system refines trades away from their bounds using the quadratic
+curvature and the total quantity constraint. An independent calculation
+sums future trades to recover inventory. It prices the best feasible
+reallocation at current marginal costs by filling the cheapest buckets
+first. The resulting gap must be below 1e−5 bp in absolute value on the
+original scale. Flat spreads and zero risk reproduce proportional volume
+trading.
 
 | Risk aversion per bp | Children for 200 shares | Friction, bp | Timing variance, bp² | Conditional quantity at 3.2 bp |
 | ---: | --- | ---: | ---: | ---: |
@@ -79,6 +85,28 @@ subsequent midpoint movement, execution relative to midpoint, fees and the
 opportunity cost of residual shares to paper P&L less actual marked P&L.
 A duplicate receipt, overfill or fill outside the window invalidates the
 account. This decomposition cannot identify the trader's causal impact.
+
+## When the inventory penalty dominates
+
+Consider 100 shares in three equal buckets, each with volume 500, half
+spread 1 bp and increment volatility 30 bp. At 10% participation, impact
+slope 25 and risk aversion 0.05 per bp, the first trade hits the 50-share
+cap. Equal marginal costs put the remaining trades in a 10 to 1 ratio.
+The unscaled solver failed on this feasible input. The revised solver
+returns 50, 45.454545 and 4.545455 shares, with a gap below 1e−12 bp.
+
+On SciPy 1.18.1, a separate stress check used 100 synthetic orders per
+combination of 2, 5, 13, 26 or 39 buckets and maximum volatility of 15,
+30, 90 or 180 bp. For each combination restart NumPy's default generator
+at seed 50. With n buckets, draw independent uniforms in order for volumes
+on [1000/n, 10000/n], half spreads on [0.2, 4], volatilities on [1, maximum],
+risk aversion on [0, 0.1] and slope on [5, 60]. Keep parent size at 100
+and the participation cap at 10%. At 13 buckets and a 90 bp maximum,
+the earlier implementation rejected 73 of 100 orders. All 2,000 revised
+schedules passed the feasibility and marginal cost tests. The largest
+absolute gap was below 1e−9 bp. This finite check leaves extreme scales
+and very long schedules untested. The dense refinement grows quadratically
+in memory with the number of free trades.
 
 ## Historical scope
 

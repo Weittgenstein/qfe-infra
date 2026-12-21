@@ -139,27 +139,56 @@ def schedule(*, quantity, volumes, halfspreads, slope_bp, volatility_bp, risk, p
         raise ValueError("Invalid or infeasible execution")
     cap = np.minimum(1., participation*v/quantity)
     impact = slope_bp*quantity/v
+    # The last increment follows full execution. Remove its zero exposure
+    # and the unavoidable spread level before scaling the solver's objective.
+    variance_cost = np.r_[risk*vol[:-1]**2, 0.]
+    spread = p-p.min()
+    scale = max(1., spread.max(), (impact*cap).max(), variance_cost.sum())
 
     def objective(x):
         remaining = 1. - np.cumsum(x)
-        cost = (p+impact*x) @ x
-        variance = (vol*remaining) @ (vol*remaining)
-        gradient = p + 2*impact*x - 2*risk*np.cumsum((vol**2*remaining)[::-1])[::-1]
-        return cost + risk*variance, gradient
+        risk_cost = variance_cost*remaining
+        cost = (spread+impact*x) @ x + risk_cost @ remaining
+        gradient = spread + 2*impact*x - 2*np.cumsum(risk_cost[::-1])[::-1]
+        return cost/scale, gradient/scale
 
     fit = minimize(objective, v/v.sum(), method="SLSQP", jac=True, bounds=list(zip(np.zeros(n), cap)),
                    constraints=dict(type="eq", fun=lambda x: x.sum()-1, jac=lambda x: np.ones(n)),
-                   options={"ftol": 1e-13, "maxiter": 1000})
+                   options={"ftol": 1e-15, "maxiter": 1000})
     x = fit.x
-    # Solve the linearized allocation exactly by filling the cheapest buckets.
-    gradient = objective(x)[1]
-    order = gradient.argsort()
-    cheapest = np.diff(np.r_[0., np.minimum(1., cap[order].cumsum())])
-    gap = float(gradient@x - gradient[order]@cheapest)
+
+    def audit(fractions):
+        # Recompute inventory from *future* trades. Each trade contributes
+        # risk to every preceding bucket. Keep the gap in the original bp.
+        remaining = np.cumsum(fractions[:0:-1])[::-1]
+        exposure = vol[:-1]*remaining
+        gradient = p + 2*impact*fractions + 2*risk*np.r_[0., np.cumsum(vol[:-1]*exposure)]
+        order = gradient.argsort()
+        cheapest = np.diff(np.r_[0., np.minimum(1., cap[order].cumsum())])
+        gap = (gradient[order]-gradient.min()) @ (fractions[order]-cheapest)
+        return float(gap), float(exposure @ exposure)
+
+    gap, variance = audit(x)
+    free = (x > 1e-9) & (x < cap-1e-9)
+    if fit.success and abs(gap) > 1e-9 and free.sum() > 1:
+        # Refine the candidate on its current face. The (i,j) inventory
+        # curvature sums risk charges from max(i,j) to the last bucket.
+        tail = np.cumsum(variance_cost[::-1])[::-1][free]
+        hessian = 2*(np.diag(impact[free])+np.minimum.outer(tail, tail))/scale
+        ones = np.ones((free.sum(), 1))
+        kkt = np.block([[hessian, ones], [ones.T, np.zeros((1, 1))]])
+        rhs = np.r_[-objective(x)[1][free], 1.-x.sum()]
+        candidate = x.copy()
+        candidate[free] += np.linalg.lstsq(kkt, rhs, rcond=None)[0][:-1]
+        if candidate.min() >= -1e-12 and np.all(candidate <= cap+1e-12):
+            candidate = np.clip(candidate, 0., cap)
+            new_gap, new_variance = audit(candidate)
+            if abs(new_gap) < abs(gap) and abs(candidate.sum()-1.) <= 1e-9:
+                x, gap, variance = candidate, new_gap, new_variance
     if (not fit.success or not abs(gap) < 1e-5 or abs(x.sum()-1) > 1e-9
             or np.any(x > cap + 1e-10) or x.min() < -1e-10):
         raise ArithmeticError("Execution schedule failed independent optimality check")
-    return Schedule(quantity*x, float(x@(p+impact*x)), float(np.sum((vol*(1-x.cumsum()))**2)), gap)
+    return Schedule(quantity*x, float(x@(p+impact*x)), variance, gap)
 
 
 def capacity_band(fit: Impact, *, fractions, volumes, halfspreads, participation, max_cost_bp,
