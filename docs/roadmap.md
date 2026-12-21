@@ -37,7 +37,8 @@ scheduled. Review the [remaining limits](#research-grade-models-empirical-founda
 before choosing a new research question.
 
 The [0.3.0 source](../CHANGELOG.md#030) brings together the third through
-fifth research cycles and S7. [Publication](publishing.md#distribution-version)
+fifth research cycles and S7. [Local checks](validation.md#local-preparation-of-030)
+cover installation and upgrades. [Publication](publishing.md#distribution-version)
 requires separate maintainer decisions. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
 A2 remain deferred. Neither is scheduled as the next step.

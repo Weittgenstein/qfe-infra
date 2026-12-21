@@ -246,6 +246,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install ".[research,ml,risk]"
 python -m pip check
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python examples/compare_models.py --demo-statements --risk \
     --max-sector .35 --max-volatility .20 --output-dir outputs/risk
 ```
@@ -253,6 +254,8 @@ python examples/compare_models.py --demo-statements --risk \
 The example generates 30 stocks over 600 weekdays with synthetic sector labels
 and quarterly revisions. It selects a model on validation data, refits every
 20 sessions and produces forecasts for 118 out-of-sample sessions.
+Record the numerical libraries and thread counts alongside the results.
+Small changes in optimized weights can [change individual trades](docs/validation.md#six-account-reproducibility).
 
 Compare forecast Top-K, fixed-factor Top-K and eligible equal weight with
 minimum variance, risk parity and mean–variance. The three optimized accounts

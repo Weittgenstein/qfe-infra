@@ -6,6 +6,79 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## Local preparation of 0.3.0
+
+**December 21, 2026, Linux x86-64 under WSL.** The checks below used
+Git tree `4b7011b9d1b1b974c141e5c7d13f9a41117c2542` on top of `5146ef9`,
+before this record and the README thread settings. See the
+[release notes](../CHANGELOG.md#030) for changes since 0.2.0. A public
+release requires a fresh build from the reviewed merge commit and
+[separate verification](publishing.md#production-releases).
+
+### Packages and upgrades
+
+- On Python 3.12.3 the [core workflow](../.github/workflows/core.yml)
+  test command and skip guard passed with 642 tests. An overlapping run
+  covering distribution, documentation, import compatibility and both
+  policy projects passed 254 tests. Neither run skipped a case.
+  The [full regression](#regression-and-independent-installation) belongs
+  to the preceding development tree. This preparation did not repeat it,
+  contact model services or rerun historical data studies.
+- The [local distribution checks](publishing.md#check-a-local-build)
+  passed 197 tests each on Python 3.11.18, 3.12.3 and 3.13.15. Each
+  direct wheel matched its rebuild from the source archive. SHA-256
+  checks, strict Twine 7.0.0 checks, fresh installs using cached
+  dependencies, `pip check` and the installed API and CLI checks passed.
+  Setuptools was 79.0.1 on Python 3.11 and 84.2.1 on the other two.
+- On each interpreter a separate environment started with the cached
+  [PyPI 0.2.0 wheel](#public-release-020) after checking its digest.
+  After upgrading to the local 0.3.0 wheel, a trusted `FillEvent` saved
+  under `quant_engine.event` loaded as the identical `qfe_infra.event`
+  type with all fields intact. All seven demo metrics matched across
+  the upgrade. On Python 3.12, with optional dependencies including
+  PyTorch available locally, both import orders resolved all 300
+  implementation submodules to the same objects in the installed wheel.
+- A separate pip install from the Python 3.12 source distribution matched
+  all 332 package files in the wheel byte for byte. The standalone
+  [strategy tutorial](extensions.md) ended at USD 10,027.40.
+  The citation passed the CFF 1.2.0 schema. The wheel description matched
+  [the PyPI text](pypi.md) and rendered with ten HTTPS links using
+  readme_renderer 46.0 and comrak 0.0.16.
+
+### Installed research projects
+
+The projects used synthetic inputs and scripts from the matching source
+distributions outside the checkout. Removing the [flagship](../examples/monetary_policy_to_execution/README.md)
+generator after creating the two feeds left byte-identical study reports
+from JSONL and CSV. The standard-library verifier reconstructed 107 fills,
+USD 49.07 in fees and USD 96,401.46 in final wealth over 16 quarters on
+all three interpreters. The 36-quarter run on the upgraded Python 3.12
+environment reproduced 347 fills, USD 191.51 in fees and USD 144,521.62
+in final wealth. Installing the [standalone policy study](../examples/policy_to_portfolio/README.md)
+extras on Python 3.12 kept the checked wheel. Its six ledgers passed the
+independent audit.
+
+### Six-account reproducibility
+
+The separate [risk comparison](../README.md#six-account-study) ran on
+Python 3.12.3 with NumPy 2.5.3, pandas 3.0.6, SciPy 1.18.1 and
+scikit-learn 1.10.0. Both the published 0.2.0 wheel and the local 0.3.0
+source install used the same dependencies and their own example scripts.
+With `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`, both produced **2,124
+fills over 118 sessions**. The summary, cumulative returns, realized
+attribution and six fill tables matched byte for byte. Reconstructing
+final equity from 30 security contributions gave errors below USD 0.000001.
+Returns, maximum drawdown and annualized volatility recomputed from the
+equity ledgers agreed within `1e-10`.
+
+Changing only the OpenBLAS thread count to 24 in the 0.3.0 run changed
+the mean–variance account from 168 to 169 fills and its final equity
+from USD 88,097.82 to USD 88,100.90. The other five fill tables were
+unchanged. The host defaults reproduced the 24-thread result. The
+[earlier 0.2.0 run](#version-020) recorded 2,123 fills in total.
+That difference remains unexplained. The matched runs found no difference
+between package versions on this example.
+
 ## Fifth cycle · Research models and project transfer
 
 **December 21, 2026.** These local results apply to the development tree

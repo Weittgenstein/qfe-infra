@@ -170,8 +170,8 @@ native libraries or a Julia depot would require a separate inventory.
 The [0.3.0 source](../CHANGELOG.md#030) includes the
 [issuer studies](corporate_finance.md), [flagship project](../examples/monetary_policy_to_execution/README.md)
 and [model transfer workflows](replication.md). Local preparation and
-publication are separate steps. Check the [release record](validation.md)
-for verified downloads. The [0.2.0 release](validation.md#public-release-020)
+publication are separate steps. See the [local checks](validation.md#local-preparation-of-030)
+for the tested upgrade path. The [0.2.0 release](validation.md#public-release-020)
 predates these studies. The earlier [TestPyPI candidate](#testpypi-rehearsal)
 also predates the standalone policy experiment.
 To evaluate a specific build, install the [checked wheel](getting_started.md#evaluate-a-candidate)
