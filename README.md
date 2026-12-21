@@ -94,6 +94,12 @@ Keep private inputs and fitted models in your own project. The
 [migration guide](docs/publishing.md#project-identity) covers earlier imports,
 saved objects and client workspaces.
 
+[Rebuild a US reference](docs/us_editions.md) or
+[refit a model outside the checkout](docs/replication.md). The latter
+example changes the GDP release calendar and sample, checks the restored
+posterior and asks how a growth scenario affects a household's ability
+to fund a liability. These workflows use the development version.
+
 ## Research examples
 
 Each example starts with a research question. Explore a single economic
@@ -154,6 +160,10 @@ economy and the analyst's assumptions.
 or [move the project outside the repository](examples/monetary_policy_to_execution/README.md).
 Remove the generator, replace the data provider and reproduce the ledger.
 Then change the business from home deliveries to subscription renewals.
+
+Why did changes in three order forecasts leave the account unchanged?
+The [delivery experiment](docs/flagship_attribution.md) traces the
+effect of rounding and capacity through to cash flows and positions.
 
 <a id="from-policy-news-to-a-portfolio"></a>
 

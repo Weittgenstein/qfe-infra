@@ -22,6 +22,15 @@ helpers from their own directory, so use the invocation shown in the table.
 The checkout contains synthetic examples. Supply private data separately for
 historical studies.
 
+## Model estimation and transfer
+
+| Question | Start here |
+| --- | --- |
+| Which parameters can the observations identify? | [Estimators and diagnostics](professional_inference.md) and [calibration inputs](calibration_inputs.md) |
+| Which US data and assumptions enter a model? | [Rebuild seven references](us_editions.md) and [interpret unmatched moments](heterogeneous_us.md) |
+| What changes when a project replaces a reference? | [Run independent checks and refit a model](replication.md) |
+| What can an agent select, fit and defend? | [Model discovery, controlled research and scientific review](model_missions.md) |
+
 ## Integrated research
 
 The [flagship project](../examples/monetary_policy_to_execution/README.md)

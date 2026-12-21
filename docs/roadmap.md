@@ -21,9 +21,9 @@ LLM2 adapters are implemented with [partial client coverage](llm_agents.md#外�
 
 | Track in this checkout | Owns |
 | --- | --- |
-| [Phase 1–42](#research-and-engineering-sequence) | Research data, issuer analysis, financial models, accounts, execution and market simulation |
-| [CE1–CE21](#computational-economics-with-julia) | Computational economics, industrial organization, structural estimation, equilibrium pricing and mean field games |
-| [LLM1–LLM22](#llm-agent-engineering) | External tool access, an independent mission runtime, evaluation and autonomous research and paper trading |
+| [Phase 1–51](#research-and-engineering-sequence) | Research data, issuer analysis, financial models, accounts, execution and market simulation |
+| [CE1–CE26](#computational-economics-with-julia) | Computational economics, industrial organization, structural estimation, equilibrium pricing and mean field games |
+| [LLM1–LLM25](#llm-agent-engineering) | External tool access, an independent mission runtime, evaluation and autonomous research and paper trading |
 
 Check the [implementation record](#implementation-record), Git and tests before
 starting. Use the number and name together. The [architecture](architecture.md#agents-and-llm-agents)
@@ -31,7 +31,10 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 51 · Replication and transfer.** Reconcile independent numerical checks and test model use in a separate installed project.
+**Planning.** The fifth cycle concludes with [independent replication and
+project transfer](replication.md). No further development milestone is
+scheduled. Review the [remaining limits](#research-grade-models-empirical-foundations-and-professional-applications)
+before choosing a new research question.
 
 The next release version remains open. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
@@ -39,7 +42,7 @@ A2 remain deferred. Neither is scheduled as the next step.
 
 ## Research-grade models, empirical foundations and professional applications
 
-The fifth cycle builds on the [model audit](model_audit.md) and
+The fifth cycle built on the [model audit](model_audit.md) and
 [library comparisons](library_review.md). Keep small verified controls.
 Use the US for selected dated L2 references. An L3 study supplies its own
 population, estimates, decision rule and account. Report mismatches and
@@ -54,7 +57,19 @@ unidentified quantities even when numerical checks pass.
 | 46–47 and CE26 · Asset pricing, issuers and competition | Compare risk prices, forecasts, financing and consumer substitution against independent controls. | [46](professional_pricing_factors.md), [47](professional_issuers.md) and [CE26](professional_io.md) implemented |
 | 48–50 · Claims, portfolios and execution | Address rare payoffs and unused sectors. Compare dated prices, constrained policies and execution with observable inputs. | [48](professional_pricing.md), [49](professional_portfolios.md) and [50](professional_execution.md) implemented |
 | LLM23–25 · Model choice and review | Make model evidence discoverable, constrain calibration and score analyst errors separately from host enforcement. | [Tested on bounded tasks](model_missions.md) |
-| 51 · Replication and transfer | Reproduce representative results and use installed interfaces from an independent project. | Planned |
+| 51 · Replication and transfer | Reproduce representative results and use installed interfaces from an independent project. | [Verified locally](replication.md) |
+
+**Limits of this cycle.** The [survey](calibration_inputs.md) supplies
+a cross section. Income persistence and nominal rigidities require
+additional assumptions. The [HANK experiment](heterogeneous_policy.md)
+checks policy sensitivities and leaves high-dimensional posterior
+estimation open. The [US references](us_editions.md) have local
+builders, with no distribution of estimates or data. Industry pricing
+uses one retrospective vintage. Execution costs remain conditional on
+[unobserved parent orders](professional_execution.md). Neither local
+GGUF produced a verified fit in the [bounded tasks](model_missions.md).
+These results set limits on use. They do not authorize further research
+missions, portfolio actions or a release.
 
 ## Integrated Economic Research & Investment Decision Systems
 
@@ -346,6 +361,15 @@ account mechanics and Phase 22 owns paper brokerage.
 | 38–39 · Investment and protection | Account intents, stock and option budgets | [Tested](integrated_investment.md) withdrawals of authority, partial fills, basis risk and settlement. |
 | 40–41 · Control and execution | Finite-horizon decisions and liquidity feedback | [Compared](integrated_investment.md#phase-40--does-another-decision-date-help) seven policies on 64 paths. Checked execution under fixed orders and feedback. |
 | 42 · Transfer and validation | An external project using installed APIs | [Replayed](research_evidence.md#monetary-policy-and-market-execution) 11 specifications and changed the business to subscriptions. |
+| 43 · Model lifecycle | Dated solves and changed estimation windows | [Restored](reference_models.md#changing-the-research-design) custom equilibria and posterior covariances. |
+| 44 · Statistical inference | Nonlinear, simulated and likelihood estimators | [Checked](professional_inference.md) identification, inference and numerical boundaries. |
+| 45 · Calibration data | Survey uncertainty and terminal observations | [Combined](calibration_inputs.md) five implicates with 999 replicate weights. |
+| 46 · Conditional pricing | Two-pass prices and discount factors | [Compared](professional_pricing_factors.md) matched errors on US industry portfolios. |
+| 47 · Issuer analysis | Comparable fiscal periods and financing | [Reconciled](professional_issuers.md) same-day amendments and scored first reports. |
+| 48 · Financial mathematics | Rare payoffs, dated claims and hedging | [Measured](professional_pricing.md) interval coverage and independent pricing errors. |
+| 49 · Portfolio decisions | Posterior uncertainty, funding and adaptive control | [Reconciled](professional_portfolios.md) cash, costs and terminal shortfalls. |
+| 50 · Market execution | Queue exposure, impact and optimal schedules | [Checked](professional_execution.md) synthetic schedules and partial historical trades separately. |
+| 51 · Replication and transfer | Academic controls and a user project | [Rebuilt](replication.md) dated estimates with an installed wheel and verified settlement. |
 
 ### Phase 23 acceptance
 
@@ -368,7 +392,7 @@ or compiled project extensions.
 
 ### Computational economics with Julia
 
-**CE1–CE21 implemented.** The numbers group related work.
+**CE1–CE26 implemented.** The numbers group related work.
 CE4 preceded CE3 because its discrete-time DSGE methods did not depend on 17D.
 
 **CE1 · Julia integration.** [Automated the Phase 14E check](economics.md#ce1) across the
@@ -398,6 +422,11 @@ The bridge checks units, cutoff, keyed residuals and solver failures offline.
 | CE19 · Household demand | CE15, CE18, 36 | [Verified](transmission.md) substitution, affordability and the homogeneous limit. |
 | CE20 · Operating decisions | CE16, CE19 | [Verified](transmission.md) inventory choices and capacity constraints. Checked unilateral pricing deviations in 32 subgames. |
 | CE21 · Valuation channels | CE17, CE20, 37 | [Reconciled](transmission.md) news about cash flows and discount rates and compared claims under common assumptions. |
+| CE22 · Heterogeneous households | CE2, 44 | [Checked](heterogeneous.md) stationary saving and retirement policies with independent budgets and distributions. |
+| CE23 · Structural inference | CE6, CE14, 43 | [Compared](structural_nk.md) a three-shock quarterly model with a VAR on matched releases. |
+| CE24 · Distributional policy | CE22, CE5 | [Compared](heterogeneous_policy.md) sequence-space derivatives with nonlinear paths. |
+| CE25 · US references | 43–46, CE22–24 | [Rebuilt](us_editions.md) dated records for household moments, calibrated economies, macro forecasts and factor pricing. |
+| CE26 · Demand and finance | CE15–17, 47 | [Verified](professional_io.md) mixed logit recovery, ownership, participation, grid sensitivity and claim spanning. |
 
 For the economic benchmarks, predeclare residual norms and tolerances. Report
 accuracy alongside cold start, repeated solve time, transfer cost and peak
@@ -409,7 +438,7 @@ See [model and library choices](economics.md#计算经济学工具选型) and th
 
 ### LLM agent engineering
 
-**LLM1–LLM22 implemented with partial LLM2 client coverage.** The [engineering guide](llm_agents.md) defines the mission,
+**LLM1–LLM25 implemented with partial LLM2 client coverage.** The [engineering guide](llm_agents.md) defines the mission,
 evaluation tasks and permissions. The first tools use Phase 13's synthetic experiment.
 Every step includes evaluation, traceability, permissions, cost and failure
 handling. LLM7 expands the benchmark suite. External client installations
@@ -439,6 +468,9 @@ are independent of the self-developed QFE Agent Harness (QAH).
 | LLM20 · Shared research tools | 34–37, LLM19 | [Compared](integrated_agents.md) ten read-only operations across Python and two MCP SDK modes. |
 | LLM21 · Integrated missions | 38, LLM20 | [Verified](integrated_agents.md) review, denial and recovery on dated research proposals. |
 | LLM22 · Matched evaluation | 41, LLM21 | [Scored](integrated_agents.md#what-passed-review) six synthetic cases per arm. Neither local model produced an approved order. |
+| LLM23 · Model selection | 43, CE25 | [Checked](model_missions.md) model discovery by question, level, date, period and jurisdiction. |
+| LLM24 · Calibration and estimation | 44, CE22, LLM23 | [Replayed](model_missions.md) bounded tasks with one solver receipt and explicit research authority. |
+| LLM25 · Scientific review | LLM24 | [Scored](model_missions.md) paired claims and separated analyst verdicts from independent vetoes. |
 
 ### Shared stochastic analysis for Phases 16 and 17
 
@@ -720,6 +752,7 @@ These studies require the matching development checkout and its dependencies.
 - Phases 38–41 [investment, protection, control and execution](integrated_investment.md).
 - LLM20–LLM22 [read-only research operations and supervised evaluation](integrated_agents.md).
 - Phase 42 [From Monetary Policy to Market Execution](../examples/monetary_policy_to_execution/README.md) with matched comparisons and a second industry.
+- Phases 43–51, CE22–26 and LLM23–25 [model estimation and transfer](models/transfer.md) with [local US references](us_editions.md).
 
 The initial data target is **US equities, USD, daily bars**. See the
 [database guide](datasets.md) and [Tiingo guide](tiingo.md).

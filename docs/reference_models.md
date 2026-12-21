@@ -5,6 +5,12 @@ another researcher's investment rule. [Phase 35](roadmap.md) separates the
 model definition, its calibration, a verified solution and the state inferred
 at a particular date. CE18 exercises these distinctions on three models.
 
+The [US edition builder](us_editions.md) adds seven separately versioned
+data and model records. A [transfer exercise](replication.md) pairs a
+restored GDP filter with a new project clock, sample and decision rule.
+The [model catalog](model_missions.md) also covers methods outside the
+three Julia benchmarks.
+
 ## Run offline
 
 The [catalog](../src/qfe_infra/economics/reference.py) requires only the base

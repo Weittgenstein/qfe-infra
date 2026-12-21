@@ -39,6 +39,14 @@ empirical fit has its own vintage, diagnostics and distribution terms. A
 researcher can reproduce either, change assumptions or estimate a new model.
 The researcher controls operational updates and any account that uses the result.
 
+The [four levels](us_editions.md) describe who owns the design and what
+can be reused. L0 is a model specification, L1 a reproducible benchmark,
+L2 a separately versioned reference with a defined population, sample
+and availability date, and L3 a user project. A level says nothing about
+predictive quality. An L2 fit can fail an untargeted check. The
+[installed transfer example](replication.md) pins the parent edition
+and maintains separate records for the user's fit and study.
+
 The flagship is a research project maintained alongside the library. It owns
 the simulated economy, industry definitions, mappings to financial statements,
 investment mandate and experimental design. It uses the installed public API.
@@ -296,6 +304,13 @@ organization. Keep specialist dependencies optional. Record which library
 produced an estimate and which independent calculation checked it.
 The [S9 review](library_review.md) records decisions across model families
 and [four numerical comparisons](library_comparisons.md) on synthetic inputs.
+
+The optional `specialists` extra groups [dated pricing](professional_pricing.md),
+[constrained funding](professional_portfolios.md) and
+[random-coefficient demand](professional_io.md) backends. Their tests
+compare prices, cash balances and substitution patterns against
+independent calculations. The Python replay and model catalog retain
+their base dependencies.
 
 ### Python and Julia process boundary
 

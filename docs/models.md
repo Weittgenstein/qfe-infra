@@ -9,6 +9,11 @@ three different objectives, start with [pricing and investor welfare](research_e
 For limits on reuse and proposed independent checks for each question, see
 the [model and methodology audit](model_audit.md).
 
+For the fifth cycle, see [estimation, model risk and transfer](models/transfer.md).
+It links each question to code, a worked example, tests and evidence.
+The [replication study](replication.md) explains which results can be
+reproduced in a separate project.
+
 ## Find a model
 
 For an example of several models in one user project, follow

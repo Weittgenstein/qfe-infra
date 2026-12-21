@@ -178,6 +178,14 @@ identical to those using the income grid alone. An order can affect
 backlog without changing current cash flow. This experiment resets the
 opening ledger at each filing.
 
+The [delivery experiment](flagship_attribution.md) traces all three
+differences to a single −50 bp announcement. At the baseline delivery
+rate, rounding absorbed two changes and a binding cap absorbed the third.
+Removing the cap changed terminal wealth by +USD 664.61 between the
+matched arms. Making new orders immediately eligible as well changed
+that difference to −USD 7.63. This sensitivity concerns an assumed
+delivery rule in the synthetic economy.
+
 Adding the tree increased return MAE from 0.08640 to 0.08757 on the
 same 24 dates. CE fell from 70.81 to 58.63 bp. This comparison also
 changes the number of draws in the mixture and the simulated index
@@ -202,6 +210,23 @@ scored dates and 109 fills. Both businesses are synthetic. The historical
 [household and GDP checks](reference_models.md) test individual inputs and
 model restoration. Historical issuer forecasts, loan conditions and market
 capacity for this strategy remain untested.
+
+## What survives a change of model or sample?
+
+The [replication study](replication.md) separates partial numerical
+reproductions from method checks. Its [installed project](replication.md#a-separate-installed-project)
+changes a forecast model and feeds only the resulting growth scenario
+into a synthetic decision. The original issuer and investment comparisons
+above retain their own designs.
+
+| Evidence | Result and limit |
+| --- | --- |
+| [US household calibration](heterogeneous_us.md) | Matching aggregates left the modeled median liquid balance at 0.00188 times annual income versus 0.05958 observed. The same cross section supplies the untargeted comparison. |
+| [GDP](us_editions.md#first-gdp-releases) and [three-observable forecasts](structural_nk.md) | The paired error intervals against autoregressive benchmarks all include zero. The quarterly GDP model covered 11 of 20 outcomes in its central 90% intervals. |
+| [Industry pricing](professional_pricing_factors.md) | Scaling the SDF with the chosen state increased the RMS industry Euler error from 53.71 to 83.55 bp. This uses one retrospective US vintage. |
+| [Operating cash flow](professional_issuers.md) | The pooled study scores 147 one-quarter and 118 four-quarter first reports. The four issuers exclude the bank. One historical dividend discrepancy remains unresolved. |
+| [Execution](professional_execution.md) | A partial day of TAQ data supports spread and timing diagnostics. Queue and parent-order costs require further assumptions. |
+| [Scientific review](model_missions.md) | Each of two local models answered 16 of 32 paired questions correctly. Both reversed every verdict under option reordering. Independent vetoes prevented unsupported approvals. |
 
 ## Issuer cash flows and claim prices
 
