@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.asset_demand import asset_demand_study
 
 

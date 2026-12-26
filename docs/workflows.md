@@ -22,6 +22,27 @@ helpers from their own directory, so use the invocation shown in the table.
 The checkout contains synthetic examples. Supply private data separately for
 historical studies.
 
+## Choose and check a research design
+
+These commands require the [cycle-six checkout](cycle_six.md). Keep its
+revision with the results. The published 0.3.0 wheel predates these
+workflows. Start with the base dependencies and add the extras shown.
+All inputs in this table are synthetic.
+
+| Question | Run from the checkout | What to examine |
+| --- | --- | --- |
+| Which household model fits the question? | `python -m qfe_infra.capabilities search HANK` | [Inspect each match](capabilities.md) for its asset choices, period, runtime and independent checks. |
+| When should the study stop? | `python examples/study_design.py` | Compare [a descriptive study, a blocked extension and abstention](research_design.md). |
+| Which quantities can move between models? | `python examples/economic_links.py` | Test [compounding, cash flows and expected returns](relationships.md) at a common cutoff. |
+| Which shock raises the nominal yield by 25 bp? | `python examples/policy_experiment.py` (`econometrics`) | Compare [target and achieved rates](policy_experiment.md), then change the household grouping. |
+| What travels with a calibration? | `python examples/calibration_transfer.py` (`econometrics`) | Change the [pension rule and balance targets](calibration_transfer.md), re-establish equilibrium and reverse the substitution order. |
+| Can a second calculation catch the wrong result? | `python -m examples.verification --flagship` (`econometrics`) | Trace [shared inputs and independent calculations](verification.md). Save the actual [specification and results](claims.md). |
+| When does income become available to spend? | `python examples/settlement.py` | [Reconcile payments and currency translation](settlement.md). Check the [order decision clock](decision_audit.md) separately. |
+| Can an interrupted study reuse a receipt? | `root=$(mktemp -d) && python examples/study_recovery.py "$root" --steps 1` (`tools`, Linux) | [Resume by mission ID](recovery.md#run-a-two-step-example) in the same directory. |
+
+For a closer reading of the algorithms, [ten worked examples](teaching.md)
+pair an invariant with code, a counterexample and an extension exercise.
+
 ## Model estimation and transfer
 
 | Question | Start here |

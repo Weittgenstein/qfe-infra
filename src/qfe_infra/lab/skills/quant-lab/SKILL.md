@@ -1,7 +1,17 @@
 ---
 name: quant-lab
-description: Run, resume or verify the six synthetic factor trials in QFE Infra through its authorized lab.v1 tools. Use for the offline research benchmark and its evidence.
+description: Run, resume or verify the six synthetic factor trials in QFE Infra through its authorized lab.v1 tools. Discover public research methods or inspect the offline benchmark and its evidence.
 ---
+
+For a method question, use `research_discover` only when the host offers
+the public capabilities profile. Start with `view="search"` and keywords in
+`term`, then inspect an id with `view="inspect"`. Request `view="evidence"`
+for checks and a synthetic example. If authorized for a local CLI instead,
+use `python -m qfe_infra.capabilities search "keywords"` and replace
+`search "keywords"` with `inspect ID` or `evidence ID`. An empty search
+can mean limited coverage. Check units, required inputs, assumptions and
+alternatives before recommending a method. Discovery grants no study access.
+Keep the benchmark tools below separate from discovery.
 
 Use the quant_lab MCP server. Discover lab_declare, lab_show, lab_run and lab_replay.
 If the host offers the local CLI instead, run `./lab --describe` and send one JSON

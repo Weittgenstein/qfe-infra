@@ -14,6 +14,30 @@ It links each question to code, a worked example, tests and evidence.
 The [replication study](replication.md) explains which results can be
 reproduced in a separate project.
 
+## Compare methods in the development build
+
+The [searchable index](capabilities.md) covers selected public methods in
+the [cycle-six checkout](getting_started.md#install-from-a-checkout). The
+released 0.3.0 package already has both household models below. The new
+index and the experiments that target a rate or transfer a calibration
+require the development build.
+
+Try `python -m qfe_infra.capabilities search HANK`. Choose a model by the
+mechanism the question requires. The [relationships](relationships.md)
+specify assumptions and counterexamples for individual links.
+
+| Question | Entry and mechanism | What to check |
+| --- | --- | --- |
+| How does equity repricing affect a household portfolio? | [`hank`](economics.md#ce5) solves a two-cohort economy with bonds and stocks in Julia. | Python checks equilibrium conditions. Supply a separate argument for the length of a model period. |
+| How does spending differ by liquidity? | [`distributional_hank`](heterogeneous_policy.md) tracks liquid savings, locked pensions and quarterly changes in the household distribution in Python. | Verify market clearing and distinguish initial cohorts from changing wealth ranks. This model has no active equity choice. |
+| Which innovation delivers the quoted yield change? | [`rate_target`](policy_experiment.md) inverts the quarterly model on a specified branch. | Recompute the nonlinear response in the requested units. A local solution leaves global uniqueness open. |
+| How much of the response changes with a pension rule? | [`attribution`](calibration_transfer.md) compares orders of substitution. The study solves each receiving economy again. | Hold the intervention fixed and reconcile contributions to the joint difference. Their allocation can depend on order. |
+
+If a question requires both portfolio choice and a changing wealth
+distribution, explain the missing mechanism before proposing an extension.
+The [design review](research_design.md) allows a simpler study or a reason
+to stop. For other methods and families, use the full topic guides below.
+
 ## Find a model
 
 For an example of several models in one user project, follow

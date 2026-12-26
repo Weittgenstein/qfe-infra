@@ -4,7 +4,7 @@ from importlib.metadata import version
 
 import pandas as pd
 
-from .._reports import save_tables
+from ..reports import save_tables
 from ..factors import audit_factors, builtin
 from ..ml import build_dataset
 from ..research import forward_returns

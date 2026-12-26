@@ -21,6 +21,32 @@ contain revisions. The commands below read local files or generate inputs.
 They need no provider credentials. Run them from an [activated checkout](getting_started.md)
 and retain the printed report paths. Keep data, fits and reports private by default.
 
+## Which policy experiment did the analyst run?
+
+Use the [development checkout](workflows.md#choose-and-check-a-research-design)
+for the comparisons below. Both use the quarterly household model available
+in 0.3.0. The new experiments hold different quantities fixed.
+
+* **Fix the quoted yield.** In the [synthetic 12-quarter study](policy_experiment.md#synthetic-checks-and-precision),
+  a log rule innovation of 0.0025 raised the quarterly nominal yield by
+  19.081914 bp on impact. Scaling the innovation once gave 25.000684 bp,
+  outside the 0.000001 bp tolerance. Solving the nonlinear model again
+  at the fitted innovation met the 25 bp target. Compare the implied
+  consumption response by initial wealth with the response by current
+  rank. Re-ranking allows changes in group composition.
+* **Fix the rule innovation.** The [eight-quarter transfer](calibration_transfer.md#two-conditional-comparisons)
+  changes balance targets and pension rules, solving for market clearing
+  after each change. With synthetic inputs, the contribution attributed to
+  the liquid balance target switched sign when moved from first to last.
+  The same comparison with the [dated US reference](us_editions.md) and
+  a synthetic receiving economy gave positive contributions in both orders.
+  Neither design identifies a historical policy effect.
+
+For either design, [record](claims.md) the intervention, input vintage,
+target, realized path and tolerance. [Independent numerical checks](verification.md)
+can challenge an equation or a timing assumption. They leave the choice of
+institution and the interpretation of counterfactuals to the researcher.
+
 ## Monetary policy and market execution
 
 Does a more detailed demand model improve forecasts and investment decisions

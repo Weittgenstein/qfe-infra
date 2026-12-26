@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from ..datasets.models import instant, price
-from ..stochastic import _array, _real
+from ..numeric import finite_array as _array, finite_real as _real
 
 
 def intraday(audit, *, start, end, buckets=13):

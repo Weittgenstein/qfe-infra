@@ -14,7 +14,7 @@ from time import perf_counter_ns
 import numpy as np
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.ticks import NativeScanner, Status, TICK_DTYPE, scan
 
 

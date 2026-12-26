@@ -16,6 +16,7 @@ announcement to the trades an investor can execute.
 | Goal | Start here |
 | --- | --- |
 | Try the CLI | [Quickstart](#quickstart) with Python 3.11+ and offline demo data |
+| Choose a method | [Model index](docs/models.md) · [`qfe capabilities` in the development build](docs/capabilities.md) · [Ten worked examples and counterexamples](docs/teaching.md) |
 | Build your own research or trading project | [Python API](#python-api) · [Standalone example](examples/policy_to_portfolio/README.md) · [Agent access](#using-ai-agents) |
 | Reproduce a result | [Flagship study](#from-monetary-policy-to-market-execution) · [Research examples](#research-examples) · [Evidence and limitations](docs/research_evidence.md) |
 | Propose or review a change | [Contributing](#contributing) · [Model proposals](CONTRIBUTING.md#propose-a-model) · [Governance](GOVERNANCE.md) |
@@ -44,10 +45,11 @@ Use Python 3.11+ and Bash in a new project directory. The base installation
 provides the CLI, Python API, NumPy and pandas. The demo runs offline
 on a CPU without Git, credentials, a database, Julia or an LLM.
 
-Install the latest release from [PyPI](https://pypi.org/project/qfe-infra/).
-The [0.3.0 source](CHANGELOG.md#030) adds the flagship, issuer studies and
-dated US reference builders. For these examples, use the matching source
-distribution or [install this checkout](docs/getting_started.md#install-from-a-checkout).
+The [0.3.0 release](CHANGELOG.md#030) includes the flagship, issuer studies
+and dated US reference builders. Get the library from [PyPI](https://pypi.org/project/qfe-infra/)
+and the scripts from the matching source distribution. For [cycle six](docs/cycle_six.md),
+[install this checkout](docs/getting_started.md#install-from-a-checkout) and record
+the Git revision. The development build still reports version 0.3.0.
 
 ```bash
 python3 -m venv .venv
@@ -100,7 +102,7 @@ saved objects and client workspaces.
 [refit a model outside the checkout](docs/replication.md). The latter
 example changes the GDP release calendar and sample, checks the restored
 posterior and asks how a growth scenario affects a household's ability
-to fund a liability. These workflows use the development version.
+to fund a liability.
 
 ## Research examples
 
@@ -219,6 +221,10 @@ from the exported decisions and payoffs.
 
 ### How do households respond to monetary policy?
 
+Which policy shock raises the quoted rate by 25 basis points? In the
+development build, [solve for a specified rate change](docs/policy_experiment.md)
+and compare spending by initial wealth with spending by current rank.
+
 Compare
 [household consumption under different rate exposures](docs/macro_finance.md)
 or [score GDP forecasts against first releases](docs/empirical_validation.md).
@@ -280,6 +286,10 @@ For a separate question about historical data, [replay a recorded book](docs/boo
 and examine which quotes were visible when the order was sent.
 
 ## Using AI agents
+
+In the development build, try `python -m qfe_infra.capabilities search HANK`.
+Inspect the candidates' [assumptions and checks](docs/capabilities.md)
+before [choosing a research design](docs/research_design.md).
 
 - **Bring a client.** Use Codex or Antigravity CLI (`agy`) with the permissions
   you grant. [Generated workspaces](docs/llm_agents.md#外部客户端) include a

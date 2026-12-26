@@ -20,6 +20,13 @@ class Volatility:
         return float(self.forecasts.sum())
 
 
+def _ewma_updates(r, decay):
+    """h[0] = r[0]², h[t] = decay h[t-1] + (1-decay) r[t]² after close t."""
+    if not 0 < decay < 1:
+        raise ValueError("Decay must be strictly between zero and one")
+    return r.pow(2).ewm(alpha=1 - decay, adjust=False).mean()
+
+
 def volatility(returns, *, model="garch", steps=1, as_of=None, decay=.94):
     """Zero-mean Gaussian GARCH(1,1) or EWMA. Fit and forecast at one cutoff."""
     r = _prefix(returns, as_of)
@@ -28,9 +35,8 @@ def volatility(returns, *, model="garch", steps=1, as_of=None, decay=.94):
     if type(steps) is not int or steps < 1:
         raise ValueError("Invalid forecast steps")
     if model == "ewma":
-        if not 0 < decay < 1:
-            raise ValueError("Decay must be strictly between zero and one")
-        updated = r.pow(2).ewm(alpha=1 - decay, adjust=False).mean()
+        updated = _ewma_updates(r, decay)
+        # h[t] conditions the next session. The variance entering t is h[t-1].
         conditional = updated.shift(1)
         forecast = np.full(steps, updated.iloc[-1])
         params = dict(decay=decay)
@@ -61,6 +67,20 @@ def rolling_variance(returns, *, min_history, window=None, model="ewma", steps=1
     if (not isinstance(r, pd.Series) or type(min_history) is not int or not 2 <= min_history <= len(r)
             or (window is not None and (type(window) is not int or window < min_history))):
         raise ValueError("Invalid history or rolling window")
+    if model == "ewma" and window is None and min_history <= len(r):
+        # Every expanding prefix shares one initialization. A fixed window
+        # resets that seed at each origin and must be recomputed separately.
+        if r.iloc[:min_history].nunique() < 2:
+            raise ValueError("Expected nonconstant decimal return series")
+        if type(steps) is not int or steps < 1:
+            raise ValueError("Invalid forecast steps")
+        h = _ewma_updates(r, decay).iloc[min_history - 1:]
+        integrated = steps * h.to_numpy()
+        if not np.isfinite(integrated).all():
+            raise ValueError("Invalid variance forecast")
+        return pd.DataFrame(dict(as_of=list(h.index), start=[r.index[0]] * len(h),
+                                 observations=np.arange(min_history, len(r) + 1),
+                                 horizon=steps, variance=integrated)).set_index("as_of")
     rows = []
     for end in range(min_history, len(r) + 1):
         sample = r.iloc[0 if window is None else max(0, end - window):end]

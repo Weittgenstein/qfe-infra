@@ -8,7 +8,8 @@ import pandas as pd
 
 from ..datasets.models import session_date
 from ..derivatives import EuropeanOption, black_scholes, greeks
-from ..stochastic import GBM, _real, brownian_increments
+from ..numeric import finite_real as _real
+from ..stochastic import GBM, brownian_increments
 
 
 @dataclass(frozen=True)

@@ -6,7 +6,7 @@ import platform
 import numpy as np
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.learning.execution import execution_study
 from qfe_infra.learning.making import making_study
 from qfe_infra.learning.venue import MID, PERIODS

@@ -6,7 +6,7 @@ from uuid import uuid4
 
 import pandas as pd
 
-from .._reports import save_tables
+from ..reports import save_tables
 from ..comparison.study import account_summary
 from ..config import BacktestConfig
 from ..factors import FactorEngine, audit_factors, compile_expression, preprocess

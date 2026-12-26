@@ -7,7 +7,7 @@ from math import comb, exp, fsum, log
 import numpy as np
 import pandas as pd
 
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .account import Account, Intent, Put, integer
 from .audit import audit
 

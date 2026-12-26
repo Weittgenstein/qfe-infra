@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.datasets.models import instant
 from qfe_infra.economics.macro_finance import macro_finance_study
 

@@ -31,6 +31,12 @@ jobs:
         run: |
           python -m pytest -q --junitxml="$RUNNER_TEMP/core.xml" \
             tests/test_core_workflow.py tests/test_qfe_infra.py \
+            tests/test_architecture.py tests/test_claims.py tests/test_decision_audit.py \
+            tests/test_capability_clients.py tests/test_relationships.py tests/test_research_design.py \
+            tests/test_policy_experiment.py tests/test_calibration_transfer.py tests/test_verification.py \
+            tests/test_study_recovery.py tests/test_account_settlement.py tests/test_teaching.py \
+            tests/test_study_transfer.py \
+            tests/test_capabilities.py --deselect='tests/test_capabilities.py::test_installed_public_examples[hank]' \
             tests/test_bar_contract.py tests/test_backtest.py tests/test_accounting.py \
             tests/test_target_execution.py tests/test_corporate_actions.py \
             tests/test_macro.py tests/test_research_labels.py tests/test_fundamentals.py \

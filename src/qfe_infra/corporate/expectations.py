@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from ..datasets.models import instant
-from ..stochastic import _array, _real
+from ..numeric import finite_array as _array, finite_real as _real
 from .valuation import dcf, stable_value
 
 

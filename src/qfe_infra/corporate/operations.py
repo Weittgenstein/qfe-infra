@@ -5,7 +5,7 @@ from datetime import date
 import pandas as pd
 
 from .accounting import Account, ProForma, require_balanced
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from ..datasets.models import instant
 from ..integration import Information, Quantity
 

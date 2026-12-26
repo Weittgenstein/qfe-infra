@@ -50,7 +50,7 @@ SOURCE = re.compile(
     r"(?:AGENTS|README|NOTICE|CONTRIBUTING|SECURITY|CHANGELOG|GOVERNANCE|CODE_OF_CONDUCT)\.md|LICENSE|CITATION\.cff"
     r"|MANIFEST\.in|pyproject\.toml|\.env\.example|\.gitignore"
     r"|docs/(?:[\w-]+/)*[\w-]+\.md|(?:examples|tests)/\w+\.py"
-    r"|tools/(?:check_release|check_dco|check_testpypi|check_pypi|check_publication|smoke_release)\.py"
+    r"|tools/(?:architecture|check_release|check_dco|check_testpypi|check_pypi|check_publication|smoke_release)\.py"
     r"|\.github/workflows/(?:core|verify|testpypi|publish)\.yml"
     r"|\.github/(?:main-rules\.json|pull_request_template\.md|ISSUE_TEMPLATE/(?:bug_report|model_proposal)\.md)"
     r"|examples/data/(?:DEMO\.csv|(?:futures|instruments)\.json)"

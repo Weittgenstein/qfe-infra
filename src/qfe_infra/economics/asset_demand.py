@@ -5,7 +5,7 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
-from ..stochastic import _array
+from ..numeric import finite_array as _array
 from ._asset_iv import identify
 from .julia_bridge import _manifest
 from .structural import array, benchmark, require

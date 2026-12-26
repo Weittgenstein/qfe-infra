@@ -5,7 +5,7 @@ from math import expm1, fsum, log1p
 
 import numpy as np
 
-from ..stochastic import _array, _real
+from ..numeric import finite_array as _array, finite_real as _real
 from .structural import require
 
 

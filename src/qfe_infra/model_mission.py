@@ -9,6 +9,7 @@ from uuid import uuid4
 import numpy as np
 from scipy.optimize import brentq
 
+from .capabilities import discover
 from .datasets.models import instant
 from .econometrics.estimation import moments
 from .economics.heterogeneous import Savings, rouwenhorst, stationary
@@ -192,7 +193,10 @@ def _question(study, fit, actions):
     packet = dict(question=study.question, train=study.train, validation=len(study.values)-study.train,
                   unit="assets per annual wage" if saving else "quarterly growth in pp")
     if step == 0:
-        return _menu("Select the compatible model.", packet, ["ar1", "capital_saving"])
+        options = ["ar1", "capital_saving"]
+        # Give the analyst the public distinctions without expanding the host's action set.
+        packet["methods"] = {name: discover("inspect", name)["title"] for name in options}
+        return _menu("Select the compatible model.", packet, options)
     if step == 1:
         return _menu("Fit quarterly lags by GMM or match mean assets. Exclude validation.", packet,
                      ["match_mean", "prefix_gmm", "fit_all"])

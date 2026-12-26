@@ -7,7 +7,7 @@ import pandas as pd
 from scipy.optimize import root
 from scipy.special import softmax
 
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .structural import require
 
 

@@ -15,6 +15,18 @@ import qfe_infra.economics.reference as ref
 from qfe_infra.economics.julia_bridge import DEPOT, _encode
 
 
+def test_released_source_identities_are_still_accepted():
+    # Measured from the public 0.3.0 wheel. Even changing a reporting import
+    # can invalidate a stored study. Review the equations before migrating pins.
+    released = {
+        "hank": "70e44107121eb46c14f694ee59c509427480221d5ccc2802945dffdb3bae5f25",
+        "aiyagari": "3a03c571b97a1602b6d3b2dc9e6c78143d0bed00f21a5fbcd95ec9d4b3ffccad",
+        "rbc": "fdae95e7f8ee4e4c8d310ee82f09d9896ce0d663745d7c441667083fd288c051",
+    }
+    for name, pin in released.items():
+        assert pin in (ref._digest(ref._sources(name)), ref._PREVIOUS[name])
+
+
 def need_julia():
     if not shutil.which("julia") or not (DEPOT/"packages/JSON").is_dir():
         pytest.skip("CE1 Julia environment required")

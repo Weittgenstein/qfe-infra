@@ -6,7 +6,7 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.distributional import Rules, hank_steady, nonlinear, sequence_jacobian
 from qfe_infra.economics.heterogeneous import Savings, rouwenhorst
 

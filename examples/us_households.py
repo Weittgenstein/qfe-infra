@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.us_households import calibrate_us
 from qfe_infra.economics.us_survey import scf_moments
 

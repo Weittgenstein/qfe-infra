@@ -8,7 +8,8 @@ from typing import Literal
 import numpy as np
 
 from ..datasets.models import session_date
-from ..stochastic import GBM, _real
+from ..numeric import finite_real as _real
+from ..stochastic import GBM
 from .curves import DiscountCurve, Quote, _visible
 from .european import EuropeanOption, _cdf, black_scholes
 

@@ -4,7 +4,7 @@ from math import exp, expm1
 
 import numpy as np
 
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .market import Control, Market
 from .preferences import Preferences, positive
 

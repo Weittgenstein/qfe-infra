@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import exp, fsum
 from threading import RLock
 
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .curves import DiscountCurve
 from .european import EuropeanOption
 

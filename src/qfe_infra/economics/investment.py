@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .structural import array, benchmark, require
 
 

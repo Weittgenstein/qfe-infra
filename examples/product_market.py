@@ -4,7 +4,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 import sys
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.product_market import product_market_study
 
 

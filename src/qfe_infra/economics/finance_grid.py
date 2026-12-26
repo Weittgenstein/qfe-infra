@@ -7,7 +7,7 @@ import pandas as pd
 
 from . import dynamic_firm
 from .structural import benchmark, require
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 
 
 def _refined(values):

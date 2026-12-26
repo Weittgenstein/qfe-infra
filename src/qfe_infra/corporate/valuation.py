@@ -7,7 +7,7 @@ from statistics import median
 import pandas as pd
 
 from ..datasets.models import identifier, instant, session_date
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 
 
 def _nonnegative(value, name):

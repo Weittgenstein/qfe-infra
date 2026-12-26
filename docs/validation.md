@@ -6,6 +6,115 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## Sixth cycle
+
+**December 26, 2026, WSL Ubuntu, x86-64.** The first candidate used
+`src/qfe_infra` tree `0cdec29966e9d24311c9da0f3d5aa0f605084dd4`.
+The five public release files remain unchanged. Local development builds
+retain the 0.3.0 version. Identify the build by its digest or source tree.
+See the [architecture review](cycle_six_review.md) and the
+[external observations](agent_research_review.md). Test counts overlap.
+
+### Initial regression
+
+With one OpenBLAS and one OpenMP thread, `.venv/bin/python -m pytest -q`
+on Python 3.12.3 passed 3,180 cases, zero skips. This included 17 PostgreSQL
+16.16 tests using a separate disposable `quant_test_*` database on a private
+Unix socket with TCP disabled. The cluster was stopped after the run.
+Specialist dependencies were supplied from an isolated local directory.
+The overlapping Core command passed 787 cases with zero skips. It deselects
+the one CE5 example requiring a Julia depot, included in the full run.
+A later two-case stock sleeve extension and revised readings passed in a
+109-case check alongside tutorial and packaging tests.
+
+### Scientific checks
+
+* The [policy study](policy_experiment.md) reached 25.000000000002 bp after
+  inversion on the stated branch. A single rescaling missed the 1e−6 bp
+  tolerance. The [transfer study](calibration_transfer.md) compared a
+  synthetic donor and a dated US reference with a synthetic receiving
+  institution. In the former, reversing the substitution order reversed the
+  sign of one contribution. Neither experiment estimates a historical effect.
+* An isolated Python 3.12.3 installation ran the seven cycle-six scripts
+  for economic links, verification, policy experiments, calibration transfer,
+  research design, recovery and settlement, plus the order audit and a
+  [user extension](cycle_six_review.md#an-extension-outside-the-flagship).
+  Eleven isolated processes outside the checkout loaded 122 distinct
+  implementation modules whose source bytes matched the wheel. The two
+  local research receipts survived a restart with two charged attempts.
+  Compare JSON objects semantically when object key order changes.
+* The standalone [verification script](verification.md) made 16 comparisons
+  in seven areas. On the synthetic panel the largest absolute errors for
+  coefficients and the two-way covariance were 4.22e−15 and 5.08e−15.
+  The checkout adds the flagship as the eighth area. Tests perturb the
+  timing, covariance correction and account postings. Shared model inputs
+  and differing kinds of independent evidence are detailed in each check.
+* The [replication command](replication.md) with `--julia --pyblp --french`
+  used Julia 1.13.0, PyBLP 1.3.0 and a local historical archive. The synthetic
+  macro path error was 4.12e−13 and the synthetic marginal cost error was
+  6.31e−11. Over 738 monthly rows the largest SMB and HML differences were
+  about 5e−5 in decimal units, with no annual mismatches over 61 complete
+  years. That exercise reconstructs published factors from rounded data.
+  It does not establish a historically investable strategy.
+* The native Release build passed both CTest cases (`check_ticks` and
+  `check_replay`). No native API or Julia solver changed.
+
+### Independent installations
+
+The archived 0.3.0 wheel has SHA-256
+`a3a5dfe29c25a4fdcd5c0878aaa4c087210cd14d632704c1118c19e7b7307cca`.
+Python 3.11.16, 3.12.3 and 3.13.15 each passed 197 distribution checks,
+strict Twine checks, checksum verification, a fresh install and a forced
+same-version upgrade from that wheel. Direct wheels matched builds from
+their own source archives. Setuptools 79.0.1 on 3.11 and 84.2.1 on the other
+two produced different generator metadata with identical package contents.
+The first 3.12 candidate wheel has SHA-256
+`d87d0941197287de12792fed5a96e52d69a3b6d6e5c4663d341ee73614f1738c`.
+
+Old event pickles loaded after upgrade. With optional dependencies available,
+312 implementation submodules resolved to the same objects under both
+names in both import orders, including all 300 previously covered modules.
+A second Python 3.12 installation produced CE5, Aiyagari and RBC snapshots
+using the public wheel and Julia. The candidate loaded all three snapshots
+with their original digests and checked their equations. An independent
+source installation matched the wheel's 344 package files. The separate
+policy study verified six accounts of 120 events each.
+
+| Synthetic flagship, 36 quarters | Fills | Final NAV in USD cents |
+|---|---:|---:|
+| Stock portfolio, fixed operations | 347 | 14,452,162 |
+| Dynamic operations only | 383 | 14,186,110 |
+| Dynamic operations, optimized protection and execution | 288 | 13,965,858 |
+
+The baseline JSONL and CSV paths produced identical reports within each
+environment. All three configurations passed the standard-library verifier
+outside the checkout. Across versions, some floating values differed by up
+to 1.39e−16. Events and ledgers agreed exactly. The last comparison changes
+multiple assumptions. It cannot isolate the effect of protection. These
+are modeled accounts with the reference income grid.
+
+### Final implementation checks
+
+After freezing the client packages, we added the short CLI entry, revised
+the search terms and clarified what a single asset rank can identify.
+With the same test setup on implementation tree
+`f4499c38cd2675e13bc34c5e53ac7439bba9617a`, the full suite passed 3,183
+cases with zero skips, including the 17 database cases. Core passed 790
+with no skips and the same one deliberate deselection. The verification
+script with `--flagship` passed 17 comparisons across eight areas.
+
+The three Python versions repeated the 197 distribution tests each,
+the installation and upgrade checks, and the three flagship studies.
+All 344 installed package files matched the implementation tree on every
+version. Within each Python version the three study digests matched those
+from the initial candidate. The final 3.12 wheel used in this comparison
+has SHA-256 `c231f10298929695e1f1f4703994bc4b2967263c8160eced6bda94bb45baed1b`.
+The external project checks and both import orders passed again. The
+old RBC snapshot needs the econometrics extra even when reading the file.
+An initial attempt on the minimal 3.11 environment lacked these dependencies.
+With the extra, all three versions reloaded each of the three original
+snapshots. No external client saw the later interface changes.
+
 ## Local preparation of 0.3.0
 
 **December 21, 2026, Linux x86-64 under WSL.** The checks below used

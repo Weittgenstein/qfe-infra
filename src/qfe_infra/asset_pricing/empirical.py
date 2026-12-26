@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .._reports import save_tables
+from ..reports import save_tables
 from ..universe.membership import session_label
 from .french import LEGS, MonthlySample, replication
 from .two_pass import _solve, fama_macbeth

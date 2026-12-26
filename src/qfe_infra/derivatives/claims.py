@@ -4,7 +4,8 @@ from math import exp, expm1, fsum, isfinite, sqrt
 
 import numpy as np
 
-from ..stochastic import GBM, _array, _grid, _real, brownian_increments
+from ..numeric import finite_array as _array, finite_real as _real
+from ..stochastic import GBM, _grid, brownian_increments
 from .european import Estimate, EuropeanOption, _estimate, black_scholes
 from .surface import greeks
 

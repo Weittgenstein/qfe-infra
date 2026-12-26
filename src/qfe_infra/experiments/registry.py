@@ -8,7 +8,7 @@ import sqlite3
 
 import pandas as pd
 
-from .._reports import save_tables
+from ..reports import save_tables
 from . import factors
 from .archive import canonical, digest, revision, store_table, verify_table
 

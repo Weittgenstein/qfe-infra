@@ -3,7 +3,7 @@ import argparse
 from dataclasses import asdict
 from pathlib import Path
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.microstructure.venue import Cancel, Latency, Limit, Send, Timer, simulate
 
 

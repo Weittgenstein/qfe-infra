@@ -1,24 +1,12 @@
 """Shared diffusion tools. Time is in model years, prices in units of one currency."""
 
 from dataclasses import dataclass
-from math import exp, expm1, isfinite
-from numbers import Real
+from math import exp, expm1
 from typing import Literal
 
 import numpy as np
 
-
-def _real(value, name):
-    if isinstance(value, bool) or not isinstance(value, Real) or not isfinite(value):
-        raise ValueError(f"Expected finite {name}")
-    return float(value)
-
-
-def _array(values, name):
-    raw = np.asarray(values)
-    if raw.dtype.kind not in "fiu" or not np.isfinite(raw).all():
-        raise ValueError(f"Expected finite real {name}")
-    return raw.astype(float, copy=False)
+from .numeric import finite_array as _array, finite_real as _real
 
 
 def _grid(times):

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.microstructure.book import Entry, Message, Trade
 from qfe_infra.microstructure.flow import Observation, features
 

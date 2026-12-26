@@ -6,7 +6,7 @@ import platform
 import numpy as np
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.learning.mdp import mdp_study
 
 

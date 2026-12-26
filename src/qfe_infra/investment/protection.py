@@ -4,7 +4,8 @@ from math import exp, floor, fsum, log
 from ..datasets.models import instant
 from ..derivatives.european import EuropeanOption, black_scholes
 from ..derivatives.surface import greeks
-from ..stochastic import GBM, _real
+from ..numeric import finite_real as _real
+from ..stochastic import GBM
 from .account import Intent, integer
 
 

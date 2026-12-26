@@ -17,7 +17,7 @@ include examples/monetary_policy_to_execution/README.md
 include examples/data/DEMO.csv examples/data/futures.json examples/data/instruments.json
 include native/CMakeLists.txt native/ticks.h native/ticks.cpp native/check_ticks.cpp native/replay.h native/replay.cpp native/check_replay.cpp
 include tests/*.py
-include tools/check_release.py tools/smoke_release.py tools/check_dco.py tools/check_testpypi.py
+include tools/architecture.py tools/check_release.py tools/smoke_release.py tools/check_dco.py tools/check_testpypi.py
 include tools/check_pypi.py tools/check_publication.py .github/workflows/publish.yml
 include .github/workflows/verify.yml .github/workflows/testpypi.yml
 include GOVERNANCE.md CODE_OF_CONDUCT.md
