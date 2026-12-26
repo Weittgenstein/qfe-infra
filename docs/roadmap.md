@@ -31,7 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 58.** Transfer installed studies and recheck architecture, flagship results and ten teaching paths.
+**LLM29.** Check offline behavior and complete the frozen synthetic client comparison.
 See the [sixth cycle](cycle_six.md) for acceptance criteria.
 
 The [0.3.0 source](../CHANGELOG.md#030) brings together the third through
