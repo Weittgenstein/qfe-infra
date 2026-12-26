@@ -149,7 +149,9 @@ def group_consumption(state, path, *, rank="wealth", grouping="initial",
     """Compare initial cohorts or contemporaneous ranks to the same no-news design.
 
     Wealth adds liquid and locked assets at par. Liquid ranks use only the
-    first. Under initial assignment, carry group mass forward under each
+    first. Each ranking sorts on one scalar and cannot condition on a second
+    asset. Ties share group membership proportionally. Under initial
+    assignment, carry group mass forward under each
     policy separately, including in the stationary counterfactual.
     """
     edges = _array(quantiles)

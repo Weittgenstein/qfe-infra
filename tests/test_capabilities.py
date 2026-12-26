@@ -19,6 +19,9 @@ def hits(query):
 
 
 def test_multiple_mechanisms_and_real_scope_restriction(monkeypatch):
+    assert "hank" in hits("stock revaluation")
+    assert "settlement" in hits("receivables")
+    assert {"hank", "distributional_hank", "rate_target"} <= set(hits("interest rate shock"))
     assert hits("HANK") == ["distributional_hank", "hank"]
     assert set(hits("美联储加息对家庭消费有什么影响？")) == {"distributional_hank", "hank"}
     assert set(hits("conditional volatility")) == {"ewma", "garch"}

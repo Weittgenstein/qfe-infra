@@ -72,7 +72,14 @@ anew. Composition effects then enter the comparison. In both cases the
 weighted changes must reconcile to aggregate consumption within 1e−8
 steady quarterly output units. [Tests](../tests/test_policy_experiment.py)
 also compute second-quarter consumption by pulling future consumption back
-to off-grid savings rather than advancing mass.
+to off-grid savings. This gives a second calculation of the cohort mean.
+
+Each ranking conditions on **one** scalar. Splitting a mass of identical liquid
+balances into finer quantiles preserves the same pension composition in each
+part. To condition jointly on two balances, define the joint cells and their
+population weights in the study. Propagate each initial cell under both
+scenarios and check that the cells still sum to the full distribution.
+The ranking routine does not perform this extension.
 
 ## Synthetic checks and precision
 

@@ -4,12 +4,14 @@ Can an IV study cluster by firm and quarter? Does a household model price
 equity? Begin with the public entries available in this installation. The
 [method index](../src/qfe_infra/capabilities.py) works offline with base
 dependencies. These commands require the cycle-six code.
+The short form `qfe capabilities` uses the same parser and JSON responses.
 
 ```sh
 python -m qfe_infra.capabilities
 python -m qfe_infra.capabilities search "two-way clustered IV"
 python -m qfe_infra.capabilities inspect panel_iv
 python -m qfe_infra.capabilities evidence panel_iv
+qfe capabilities search "interest rate shock"
 ```
 
 The overview lists a curated subset of the package. Search counts distinct

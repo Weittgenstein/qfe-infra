@@ -16,7 +16,7 @@ announcement to the trades an investor can execute.
 | Goal | Start here |
 | --- | --- |
 | Try the CLI | [Quickstart](#quickstart) with Python 3.11+ and offline demo data |
-| Choose a method | [Model index](docs/models.md) · [Search the development build](docs/capabilities.md) · [Ten worked examples and counterexamples](docs/teaching.md) |
+| Choose a method | [Model index](docs/models.md) · [`qfe capabilities` in the development build](docs/capabilities.md) · [Ten worked examples and counterexamples](docs/teaching.md) |
 | Build your own research or trading project | [Python API](#python-api) · [Standalone example](examples/policy_to_portfolio/README.md) · [Agent access](#using-ai-agents) |
 | Reproduce a result | [Flagship study](#from-monetary-policy-to-market-execution) · [Research examples](#research-examples) · [Evidence and limitations](docs/research_evidence.md) |
 | Propose or review a change | [Contributing](#contributing) · [Model proposals](CONTRIBUTING.md#propose-a-model) · [Governance](GOVERNANCE.md) |

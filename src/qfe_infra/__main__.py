@@ -11,8 +11,12 @@ from .strategies import BuyAndHoldStrategy, MovingAverageCrossStrategy
 
 
 def main():
+    if sys.argv[1:2] == ["capabilities"]:
+        from .capabilities import main as explore
+        return explore(sys.argv[2:], prog="qfe capabilities")
     if sys.argv[1:2] != ["demo"]:
         if sys.argv[1:2] in (["-h"], ["--help"]):
+            print("Explore methods offline with 'qfe capabilities' or 'qfe capabilities search HANK'.")
             print("Run the bundled example with 'qfe demo' or supply your own CSV files below.\n")
         return backtest()
 

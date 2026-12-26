@@ -35,7 +35,7 @@ _ECON = ("scipy", "statsmodels", "linearmodels", "arch")
 _METHODS = {
     "hank": _Method(
         "households", "CE5 two-cohort HANK with equity repricing",
-        "transmission monetary policy fed hikes spending consumption wealth stocks rates 股价 加息 消费",
+        "transmission monetary policy fed hikes spending consumption wealth stocks stock revaluation rates rate 股价 加息 消费",
         "economics.reference.solve", "",
         "Log policy rule innovation, endowments and bond/equity menu. Julia with the CE1 depot.",
         "Verified equilibrium snapshot with household portfolios and price responses.",
@@ -46,11 +46,11 @@ _METHODS = {
 result = solve("hank").diagnostics""", ("julia",)),
     "distributional_hank": _Method(
         "households", "CE24 distributional HANK with locked retirement balances",
-        "transmission monetary policy fed hikes spending consumption wealth liquidity rates 加息 消费 财富 流动性",
+        "transmission monetary policy fed hikes spending consumption wealth liquidity pensions rates rate 加息 消费 财富 流动性",
         "economics.distributional.nonlinear", "",
         "Cleared steady state and path of quarterly log innovations to the policy rule.",
         "Equilibrium consumption, probability masses and gross nominal rates.",
-        "A rule innovation need not equal the rate change. No active equity choice.",
+        "A rule innovation need not equal the rate change. No active equity choice. Liquid ranks alone cannot isolate a joint asset group.",
         "Compare the sequence derivative with opposite nonlinear solves. Check asset and goods residuals.",
         "test_distributional",
         """from qfe_infra.economics.heterogeneous import rouwenhorst
@@ -317,7 +317,7 @@ result = audit_order(ExecutionClock(*t), instrument="X", order_id="a", signal_at
                      rule=lambda s, x: int(100/s[0].value))"""),
     "settlement": _Method(
         "execution", "Multi-currency cash, dividends and pending obligations",
-        "wallet posting fx receivable 结算 外汇 股息",
+        "wallet posting fx receivable receivables payable payables settled 结算 外汇 股息",
         "accounts.settlement.statement", "event",
         "Dated postings, base currency, trade-date marks and timestamped translation rates.",
         "Wallet cash, pending claims, flows and translated NAV.",
@@ -470,12 +470,12 @@ def constraints(method, *, period, inputs_ready, authorized):
     return issues
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, prog=None):
+    parser = argparse.ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("view", nargs="?", default="overview",
                         choices=["overview", "search", "inspect", "evidence"])
     parser.add_argument("term", nargs="?", default="", help="Keywords for search or an exact method id")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         result = discover(args.view, args.term)
     except ValueError as exc:

@@ -25,6 +25,20 @@ def test_skill_cli_and_profile_separation(tmp_path):
     assert not list(tmp_path.iterdir())
 
 
+def test_help_and_installed_entry_lead_to_the_same_index(tmp_path):
+    from pathlib import Path
+
+    import qfe_infra
+
+    assert "qfe capabilities" in qfe_infra.__doc__
+    cli = str(Path(sys.executable).with_name("qfe"))
+    assert b"qfe capabilities" in subprocess.check_output([cli, "--help"], cwd=tmp_path)
+    for args in ([], ["search", "stock revaluation"], ["inspect", "settlement"]):
+        raw = subprocess.check_output([cli, "capabilities", *args], cwd=tmp_path)
+        assert json.loads(raw) == discover(*args)
+    assert not list(tmp_path.iterdir())
+
+
 def test_qah_receives_bounded_public_descriptions_without_new_actions():
     from qfe_infra import model_mission as mission
 
