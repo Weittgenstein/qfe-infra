@@ -138,6 +138,22 @@ class EvidenceMemory:
                         sha256(source).hexdigest(), ref))
         return ref
 
+    def confirmed(self, ref: str) -> bool:
+        """Check one host receipt by content without publishing or revealing a source."""
+        if type(ref) is not str or not re.fullmatch("[a-f0-9]{64}", ref):
+            raise ValueError("Invalid citation reference")
+        with closing(sqlite3.connect(self.path)) as db:
+            item = db.execute("""SELECT mission,source,revision,topic,metadata,payload,source_sha256
+                                  FROM citations WHERE ref=?""", (ref,)).fetchone()
+        if item is None:
+            return False
+        mission, source, revision, topic, metadata, payload, checksum = item
+        row = Record.model_validate_json(metadata)
+        if ((row.mission_id, row.source_id, row.revision, row.topic) != (mission, source, revision, topic)
+                or sha256(payload).hexdigest() != checksum or reference(row, source=payload) != ref):
+            raise ValueError("Evidence receipt mismatch")
+        return True
+
     def reader(self, grant: Grant) -> "Reader":
         return Reader(self.path, Grant.model_validate(grant))
 

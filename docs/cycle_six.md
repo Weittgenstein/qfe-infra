@@ -153,3 +153,4 @@ separate decisions.
 * [Phase 56](verification.md)
 * [LLM27](research_design.md)
 * [CE28](calibration_transfer.md)
+* [LLM28](recovery.md)
