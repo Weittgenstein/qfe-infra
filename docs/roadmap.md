@@ -31,10 +31,9 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Planning.** The fifth cycle concludes with [independent replication and
-project transfer](replication.md). No further development milestone is
-scheduled. Review the [remaining limits](#research-grade-models-empirical-foundations-and-professional-applications)
-before choosing a new research question.
+**S10.** Inventory the implementation and freeze representative behavior before
+refactoring. Follow the [sixth cycle](#agent-oriented-economic-research-architecture)
+in order. See the [acceptance plan](cycle_six.md) for scope and exclusions.
 
 The [0.3.0 source](../CHANGELOG.md#030) brings together the third through
 fifth research cycles and S7. [Local checks](validation.md#local-preparation-of-030)
@@ -42,6 +41,14 @@ cover installation and upgrades. [Publication](publishing.md#distribution-versio
 requires separate maintainer decisions. The
 [LLM2 client checks](#llm2--outstanding-native-client-verification) and
 A2 remain deferred. Neither is scheduled as the next step.
+
+## Agent-oriented economic research architecture
+
+The [sixth cycle](cycle_six.md) starts from 0.3.0. It aims for textbook-quality
+clarity and rigor while preserving research-grade methods and professional
+engineering. Each increment needs a working public path, independent evidence
+and an example of where its assumptions fail. Track software behavior separately
+from any measured effect on an agent.
 
 ## Research-grade models, empirical foundations and professional applications
 
@@ -203,7 +210,7 @@ A2. Live deployment requires a separate decision.
 
 Rows 1–15 record the first two cycles, including the deferred LLM2 checks.
 Rows 16–19 cover the [third cycle](#corporate-finance-fundamental-analysis--industrial-organization).
-Rows 20–29 cover the fourth cycle and rows 30–34 the fifth. Read each row from left to right.
+Rows 20–29 cover the fourth cycle and rows 30–34 the fifth. Rows 35–48 cover the sixth. Read each row from left to right.
 Only the prerequisites in the track descriptions are technical
 dependencies. A user-directed task can take priority. After a verified increment,
 record the evidence, update the status and put the first remaining acceptance
@@ -245,6 +252,20 @@ item under **Next milestone**. Keep one such item across all three tracks.
 | 32 | LLM23 → 46 → 47 → CE26 | Connect model evidence with financial applications. |
 | 33 | LLM24 → 48 → 49 → 50 | Check calibration and trace the effects of uncertainty through trading. |
 | 34 | LLM25 → 51 | Review claims and replicate results outside the checkout. |
+| 35 | S10 | Audit the architecture, baseline and teaching paths. |
+| 36 | 52 | Bind reported facts to dated evidence. |
+| 37 | 53 | Audit sizing inputs and execution assumptions. |
+| 38 | 54 | Describe and compare installed methods. |
+| 39 | LLM26 | Expose bounded discovery across clients. |
+| 40 | 55 | Check the economic meaning of model substitutions. |
+| 41 | CE27 | Target and verify nonlinear policy responses. |
+| 42 | 56 | Check results with independent methods. |
+| 43 | LLM27 | Review a minimal design and escalation criteria. |
+| 44 | CE28 | Trace calibration changes and order dependence. |
+| 45 | LLM28 | Recover interrupted studies without repeating effects. |
+| 46 | 57 | Test a portable accounting boundary before extending it. |
+| 47 | 58 | Transfer installed studies and review ten teaching paths. |
+| 48 | LLM29 | Test offline behavior and preregister separate client comparisons. |
 
 Ranges include all intermediate steps. For Phase 19, document the benchmark
 decision even if no native kernel is justified. For external integrations, record
