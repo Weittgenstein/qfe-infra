@@ -4,7 +4,7 @@ The index describes entry points in this installation. It is deliberately
 smaller than the public API. A lookup never chooses an empirical edition.
 """
 import argparse
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from importlib.util import find_spec
 import json
 import re
@@ -332,6 +332,8 @@ def discover(view="overview", term=""):
     result.update(_summary(term, models), entry="qfe_infra." + m.entry)
     if view == "evidence":
         return dict(result, example=m.example, check=m.check, source=f"tests/{m.source}.py")
+    from .relationships import relationships
+    result["relationships"] = [asdict(edge) for edge in relationships(term)]
     if term in models:
         card = models[term]
         result.update(question=card["question"], equation=card["equation"], cost=card["cost"])
