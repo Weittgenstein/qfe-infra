@@ -12,9 +12,8 @@ Test counts belong to individual runs. A later run may cover different cases.
 `src/qfe_infra` tree `0cdec29966e9d24311c9da0f3d5aa0f605084dd4`.
 The five public release files remain unchanged. Local development builds
 retain the 0.3.0 version. Identify the build by its digest or source tree.
-See the [review](cycle_six_review.md) for the decisions and the
-[evaluation criteria](cycle_six.md) for the scope of external
-client observations. Test counts overlap.
+See the [architecture review](cycle_six_review.md) and the
+[external observations](agent_research_review.md). Test counts overlap.
 
 ### Initial regression
 
@@ -93,6 +92,28 @@ outside the checkout. Across versions, some floating values differed by up
 to 1.39e−16. Events and ledgers agreed exactly. The last comparison changes
 multiple assumptions. It cannot isolate the effect of protection. These
 are modeled accounts with the reference income grid.
+
+### Final implementation checks
+
+After freezing the client packages, we added the short CLI entry, revised
+the search terms and clarified what a single asset rank can identify.
+With the same test setup on implementation tree
+`f4499c38cd2675e13bc34c5e53ac7439bba9617a`, the full suite passed 3,183
+cases with zero skips, including the 17 database cases. Core passed 790
+with no skips and the same one deliberate deselection. The verification
+script with `--flagship` passed 17 comparisons across eight areas.
+
+The three Python versions repeated the 197 distribution tests each,
+the installation and upgrade checks, and the three flagship studies.
+All 344 installed package files matched the implementation tree on every
+version. Within each Python version the three study digests matched those
+from the initial candidate. The final 3.12 wheel used in this comparison
+has SHA-256 `c231f10298929695e1f1f4703994bc4b2967263c8160eced6bda94bb45baed1b`.
+The external project checks and both import orders passed again. The
+old RBC snapshot needs the econometrics extra even when reading the file.
+An initial attempt on the minimal 3.11 environment lacked these dependencies.
+With the extra, all three versions reloaded each of the three original
+snapshots. No external client saw the later interface changes.
 
 ## Local preparation of 0.3.0
 

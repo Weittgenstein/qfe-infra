@@ -17,7 +17,8 @@ version imports and misses indirect access through object attributes.
 | Source | Python modules | Directed import edges | Cross-package private names | Nontrivial strongly connected components |
 |---|---:|---:|---:|---:|
 | 0.3.0 | 302 | 963 | 83 | 4 |
-| Cycle six | 314 | 1,006 | 36 | 4 |
+| Cycle six, client trial | 314 | 1,006 | 36 | 4 |
+| After adding the top-level CLI entry | 314 | 1,007 | 36 | 4 |
 
 All four [dependency groups](engineering_review.md#baseline-and-decisions)
 retain their original members. Domain algorithms can run without a catalog
@@ -97,3 +98,16 @@ should be able to derive the check, locate the implementation, explain
 the counterexample and defend a change of assumptions. Automated tests
 cover the calculations and counterexamples. Reader proficiency remains
 an open empirical question.
+
+Two extension exercises illustrate what to hold fixed.
+
+* In T03, extending the asset grid from 81 to 121 nodes with the same
+  initial spacing moved aggregate assets by about 1.12e−10. Mass at the
+  ceiling was zero in both runs. Refining the original interval to 161
+  points moved assets by more than 0.001. A slack upper bound alone does
+  not establish adequate resolution.
+* In T08, raising the deadline mark by ten cents increased the shortfall
+  by 250 cents for A and zero for B. Only A had outstanding shares.
+  Holding competing volume at two and increasing order latency from one
+  to eight microseconds reduced the A fill from 30 to 18 shares. These
+  are consequences of a particular queue and simulated arrival schedule.

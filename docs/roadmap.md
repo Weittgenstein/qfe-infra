@@ -21,9 +21,9 @@ LLM2 adapters are implemented with [partial client coverage](llm_agents.md#外�
 
 | Track in this checkout | Owns |
 | --- | --- |
-| [Phase 1–51](#research-and-engineering-sequence) | Research data, issuer analysis, financial models, accounts, execution and market simulation |
-| [CE1–CE26](#computational-economics-with-julia) | Computational economics, industrial organization, structural estimation, equilibrium pricing and mean field games |
-| [LLM1–LLM25](#llm-agent-engineering) | External tool access, an independent mission runtime, evaluation and autonomous research and paper trading |
+| [Phase 1–58](#research-and-engineering-sequence) | Research data, issuer analysis, financial models, accounts, execution and market simulation |
+| [CE1–CE28](#computational-economics-with-julia) | Computational economics, industrial organization, structural estimation, equilibrium pricing and mean field games |
+| [LLM1–LLM29](#llm-agent-engineering) | External tool access, an independent mission runtime, evaluation and autonomous research and paper trading |
 
 Check the [implementation record](#implementation-record), Git and tests before
 starting. Use the number and name together. The [architecture](architecture.md#agents-and-llm-agents)
@@ -31,23 +31,24 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**LLM29.** Check offline behavior and complete the frozen synthetic client comparison.
-See the [sixth cycle](cycle_six.md) for acceptance criteria.
+**Planning.** Review the [sixth-cycle evidence](validation.md#sixth-cycle) and
+[remaining limitations](agent_research_review.md) before selecting a new
+milestone. No further development cycle or release is scheduled.
 
-The [0.3.0 source](../CHANGELOG.md#030) brings together the third through
-fifth research cycles and S7. [Local checks](validation.md#local-preparation-of-030)
-cover installation and upgrades. [Publication](publishing.md#distribution-version)
-requires separate maintainer decisions. The
-[LLM2 client checks](#llm2--outstanding-native-client-verification) and
-A2 remain deferred. Neither is scheduled as the next step.
+The [0.3.0 release](../CHANGELOG.md#030) includes the third through fifth
+research cycles and S7. The development tree retains that version number.
+Pin the Git revision for cycle six. [LLM2 client coverage](#llm2--outstanding-native-client-verification)
+remains partial and A2 remains deferred.
 
 ## Agent-oriented economic research architecture
 
-The [sixth cycle](cycle_six.md) starts from 0.3.0. It aims for textbook-quality
-clarity and rigor while preserving research-grade methods and professional
-engineering. Each increment needs a working public path, independent evidence
-and an example of where its assumptions fail. Track software behavior separately
-from any measured effect on an agent.
+The [sixth cycle](cycle_six.md) connects method discovery, economic
+assumptions, independent controls, research evidence and recoverable
+calculations. See the [architecture review](cycle_six_review.md), the
+[ten readings](teaching.md) and the [external comparison](agent_research_review.md).
+The examples preserve professional models and their limitations. Evidence
+of improved software behavior and evidence of improved research outcomes
+require separate checks.
 
 ## Research-grade models, empirical foundations and professional applications
 
@@ -168,6 +169,7 @@ of the replay interfaces and the scope of the replacement.
 | S7 | Consolidate public names, Python imports, agent profiles and native symbols. Verify existing clients, archives, a relocated checkout and clean installations. | [Verified locally](validation.md#s7-project-identity-and-compatibility) after 0.2.0 |
 | S8 | [Model and methodology audit](model_audit.md). Review the model index, supporting workflows, transfer limits and evidence needed for stronger claims. | [Reviewed](validation.md#s8-model-and-methodology-audit) at `be4ec63` |
 | S9 | [Scientific library and implementation review](library_review.md). Identify existing uses, independently compare selected methods and document adoption criteria. | [Four comparisons](validation.md#s9-scientific-library-and-implementation-review) on synthetic inputs. No runtime dependency changes. |
+| S10 | [Architecture and teaching review](engineering_review.md). Trace implementation ownership and audit reuse. | [Revisited](cycle_six_review.md) dependency groups, runtime costs, archive compatibility and ten advanced readings. |
 | Open-source preparation | Adopt Apache-2.0, DCO sign-off and software citation. Verify the [candidate](publishing.md#testpypi-rehearsal) and provide a [first evaluation](getting_started.md#evaluate-a-candidate). | [Verified locally](validation.md#open-source-candidate) at `0.2.0rc1`. |
 | Installation and release checks | Separate [installation, research and contribution paths](../README.md). Check version consistency, produce notes and checksums, and verify clean wheel installs on Python 3.11–3.13. | [Verified locally](validation.md#distribution-workflow). Push and pull request [verification](publishing.md#automated-verification) runs without publication. |
 | [TestPyPI rehearsal](publishing.md#testpypi-rehearsal) | Publish a reviewed candidate using GitHub OIDC, match both remote SHA-256 digests, and verify the installed API and CLI. | [Verified on TestPyPI](validation.md#testpypi-candidate) for `0.2.0rc1` at `daaabf6`. Production release remains separate. |
@@ -264,7 +266,7 @@ item under **Next milestone**. Keep one such item across all three tracks.
 | 45 | LLM28 | Recover interrupted studies without repeating effects. |
 | 46 | 57 | Test a portable accounting boundary before extending it. |
 | 47 | 58 | Transfer installed studies and review ten teaching paths. |
-| 48 | LLM29 | Test offline behavior and preregister separate client comparisons. |
+| 48 | LLM29 | Check offline behavior and run the authorized, preplanned client comparisons. |
 
 Ranges include all intermediate steps. For Phase 19, document the benchmark
 decision even if no native kernel is justified. For external integrations, record
@@ -393,6 +395,13 @@ account mechanics and Phase 22 owns paper brokerage.
 | 49 · Portfolio decisions | Posterior uncertainty, funding and adaptive control | [Reconciled](professional_portfolios.md) cash, costs and terminal shortfalls. |
 | 50 · Market execution | Queue exposure, impact and optimal schedules | [Checked](professional_execution.md) synthetic schedules and partial historical trades separately. |
 | 51 · Replication and transfer | Academic controls and a user project | [Rebuilt](replication.md) dated estimates with an installed wheel and verified settlement. |
+| 52 · Research facts | Study output and evidence | [Bound](claims.md) inputs and specifications to computed results, including the fitted two-way IV covariance. |
+| 53 · Decision clocks | Execution and labels | [Checked](decision_audit.md) signal, sizing, match, receipt and settlement separately. |
+| 54 · Method discovery | Model catalog and public imports | [Indexed](capabilities.md) selected methods with examples, restrictions and runtime checks. |
+| 55 · Economic relationships | Dated quantities and assumptions | [Compared](relationships.md) conditional links and rejected incompatible rates, cash flows and measures. |
+| 56 · Numerical verification | Independent formulas and identities | [Challenged](verification.md) eight areas with positive and negative controls. |
+| 57 · Settlement | Two statement conventions | [Reconciled](settlement.md) cash obligations, delayed dividends and FX at dated marks. Existing accounts keep their settlement rules. |
+| 58 · Transfer and review | Installed methods, compatibility and independent checks | [Exercised](cycle_six_review.md) user extensions, the flagship and [ten teaching paths](teaching.md). |
 
 ### Phase 23 acceptance
 
@@ -415,7 +424,7 @@ or compiled project extensions.
 
 ### Computational economics with Julia
 
-**CE1–CE26 implemented.** The numbers group related work.
+**CE1–CE28 implemented.** The numbers group related work.
 CE4 preceded CE3 because its discrete-time DSGE methods did not depend on 17D.
 
 **CE1 · Julia integration.** [Automated the Phase 14E check](economics.md#ce1) across the
@@ -450,6 +459,8 @@ The bridge checks units, cutoff, keyed residuals and solver failures offline.
 | CE24 · Distributional policy | CE22, CE5 | [Compared](heterogeneous_policy.md) sequence-space derivatives with nonlinear paths. |
 | CE25 · US references | 43–46, CE22–24 | [Rebuilt](us_editions.md) dated records for household moments, calibrated economies, macro forecasts and factor pricing. |
 | CE26 · Demand and finance | CE15–17, 47 | [Verified](professional_io.md) mixed logit recovery, ownership, participation, grid sensitivity and claim spanning. |
+| CE27 · Policy experiments | CE24, 52 | [Inverted](policy_experiment.md) a rule for a realized yield and reconciled group responses. |
+| CE28 · Institutional transfer | CE24, CE27 | [Recomputed](calibration_transfer.md) steady states and checked order dependence in counterfactual attribution. |
 
 For the economic benchmarks, predeclare residual norms and tolerances. Report
 accuracy alongside cold start, repeated solve time, transfer cost and peak
@@ -461,7 +472,7 @@ See [model and library choices](economics.md#计算经济学工具选型) and th
 
 ### LLM agent engineering
 
-**LLM1–LLM25 implemented with partial LLM2 client coverage.** The [engineering guide](llm_agents.md) defines the mission,
+**LLM1–LLM29 implemented with partial LLM2 client coverage.** The [engineering guide](llm_agents.md) defines the mission,
 evaluation tasks and permissions. The first tools use Phase 13's synthetic experiment.
 Every step includes evaluation, traceability, permissions, cost and failure
 handling. LLM7 expands the benchmark suite. External client installations
@@ -494,6 +505,10 @@ are independent of the self-developed QFE Agent Harness (QAH).
 | LLM23 · Model selection | 43, CE25 | [Checked](model_missions.md) model discovery by question, level, date, period and jurisdiction. |
 | LLM24 · Calibration and estimation | 44, CE22, LLM23 | [Replayed](model_missions.md) bounded tasks with one solver receipt and explicit research authority. |
 | LLM25 · Scientific review | LLM24 | [Scored](model_missions.md) paired claims and separated analyst verdicts from independent vetoes. |
+| LLM26 · Progressive discovery | 54 | [Shared](capabilities.md) method information across Python, CLI, MCP, skills and QAH. |
+| LLM27 · Research design | 55, 56 | [Reviewed](research_design.md) prerequisites for a minimal design, escalation or abstention. |
+| LLM28 · Research recovery | LLM13, LLM27 | [Reconciled](recovery.md) local evidence receipts across process loss without granting access to other actions. |
+| LLM29 · Research evaluation | 58 | [Separated](agent_research_review.md) deterministic checks from a small synthetic external-client comparison. |
 
 ### Shared stochastic analysis for Phases 16 and 17
 
@@ -777,6 +792,7 @@ matching source distribution and the dependencies listed in each guide.
 - LLM20–LLM22 [read-only research operations and supervised evaluation](integrated_agents.md).
 - Phase 42 [From Monetary Policy to Market Execution](../examples/monetary_policy_to_execution/README.md) with matched comparisons and a second industry.
 - Phases 43–51, CE22–26 and LLM23–25 [model estimation and transfer](models/transfer.md) with [local US references](us_editions.md).
+- [S10, Phases 52–58, CE27–28 and LLM26–29](cycle_six.md) with the [architecture and transfer review](cycle_six_review.md).
 
 The initial data target is **US equities, USD, daily bars**. See the
 [database guide](datasets.md) and [Tiingo guide](tiingo.md).

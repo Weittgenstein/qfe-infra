@@ -156,3 +156,4 @@ separate decisions.
 * [LLM28](recovery.md)
 * [Phase 57](settlement.md)
 * [Phase 58](cycle_six_review.md)
+* [LLM29](agent_research_review.md)
