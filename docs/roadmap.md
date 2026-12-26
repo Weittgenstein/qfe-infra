@@ -31,7 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**LLM26.** Connect the method index to the bounded external and QAH tool profiles.
+**Phase 55.** Check the economic conditions for cross-model mappings.
 See the [sixth cycle](cycle_six.md) for acceptance criteria.
 
 The [0.3.0 source](../CHANGELOG.md#030) brings together the third through

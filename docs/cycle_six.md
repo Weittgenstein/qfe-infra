@@ -147,3 +147,4 @@ separate decisions.
 * [Phase 52](claims.md)
 * [Phase 53](decision_audit.md)
 * [Phase 54](capabilities.md)
+* [LLM26](capabilities.md)
