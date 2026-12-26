@@ -152,3 +152,4 @@ separate decisions.
 * [CE27](policy_experiment.md)
 * [Phase 56](verification.md)
 * [LLM27](research_design.md)
+* [CE28](calibration_transfer.md)
