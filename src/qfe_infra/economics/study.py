@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ..reports import save_tables
+from .._reports import save_tables
 from ..datasets.macro import fred
 from ..econometrics import block_mean_interval
 from ..fundamentals.statements import _instant
