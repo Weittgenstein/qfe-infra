@@ -44,6 +44,20 @@ def test_saved_incomplete_work_and_replay(tmp_path):
         verify_report(saved, experiment(), pin="0"*64)
 
 
+def test_inputs_distinguish_assumptions_from_observations_with_the_same_units():
+    inputs = Information(CUTOFF, (INPUT, replace(INPUT, entity="A", role="observable", method=""),
+                                  replace(INPUT, entity="B", role="assumed", method="scenario")))
+    record = research_record(inputs, question="Which rates are observed?", entrypoint="custom",
+                             specification={"unit": "bp"}, facts={"sources": 1})
+    assert record["inputs"]["provenance"] == [
+        dict(name="rate", role=role, method=method, rows=1)
+        for role, method in [("assumed", "scenario"), ("estimated", "equilibrium"), ("observable", "")]]
+    relabelled = deepcopy(record)
+    relabelled["inputs"]["provenance"][0]["role"] = "observable"
+    with pytest.raises(ValueError, match="inputs"):
+        verify_report(relabelled, record)
+
+
 def test_claim_boundaries():
     for change in (
         lambda x: x["facts"]["response"].update(actual=25., met=True),

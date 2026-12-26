@@ -1,4 +1,5 @@
 """Portable research facts. Keep a recomputable record separate from interpretation."""
+from collections import Counter
 from dataclasses import asdict
 from importlib.metadata import version
 import json
@@ -57,8 +58,11 @@ def research_record(inputs: Information, *, question, entrypoint, specification,
             not isinstance(facts, dict) or (not pending and not facts)):
         raise ValueError("Supply a specification and results or pending steps")
     rows = inputs.versions
+    provenance = Counter((x.name, x.role, x.method) for x in rows)
     sources = dict(as_of=inputs.as_of.isoformat(), digest=inputs.digest,
                    observations=len(rows), sources=sorted({x.source for x in rows}),
+                   provenance=[dict(name=name, role=role, method=method, rows=n)
+                               for (name, role, method), n in sorted(provenance.items())],
                    first_period=min(x.period_end for x in rows).isoformat(),
                    last_period=max(x.period_end for x in rows).isoformat(),
                    known_through=max(x.known_at for x in rows).isoformat(),

@@ -68,7 +68,7 @@ def test_maturity_precedes_fitting_and_signal():
 
 def test_trading_constraints():
     flag = replace(CLOSE, name="available", value=1, spec=replace(PRICE, unit="flag", kind="index"))
-    shares = replace(BUDGET, spec=replace(BUDGET.spec, unit="shares"), value=10)
+    shares = replace(BUDGET, name="sellable", spec=replace(BUDGET.spec, unit="shares"), value=10)
     sale = dict(rule=lambda signal, sizing: -size(signal, sizing), submitted=-10,
                 fill=Fill("1", -6, replace(OPEN, value=95), receipt_id="m1"))
     audit = order(**sale, tradable=flag, sellable=shares, lot_size=5)
@@ -147,3 +147,17 @@ def test_ledger_can_balance_even_with_a_future_dependent_order():
     assert book.cash == 200_000 - shares*(11000+1)
     with pytest.raises(ValueError, match="pretrade"):
         order(order_id=str(oid), submitted=shares, fill=Fill(str(oid), shares, OPEN, receipt_id="match-1"))
+
+
+def test_repeated_market_marks_must_be_consistent_across_roles():
+    with pytest.raises(ValueError, match="Conflicting"):
+        order(benchmark=replace(CLOSE, value=1000), fill=Fill("1", 10, OPEN, receipt_id="matched"))
+    with pytest.raises(ValueError, match="observed outcomes"):
+        order(labels=[replace(CLOSE, role="assumed", method="proxy")], fit_at=DAY)
+
+
+def test_two_matching_lot_quotes_still_cannot_be_multiplied_by_shares():
+    quote = replace(PRICE, unit="USD/100 shares")
+    with pytest.raises(ValueError, match="per share"):
+        order(benchmark=replace(CLOSE, name="lot_close", spec=quote),
+              fill=Fill("1", 10, replace(OPEN, spec=quote), receipt_id="matched"))

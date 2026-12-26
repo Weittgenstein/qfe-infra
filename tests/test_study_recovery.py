@@ -40,14 +40,21 @@ def forbidden(*args):
 CRASH = """
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from qfe_infra.study_recovery import Plan, resume
 from qfe_infra.mission_store import MissionStore
 from qfe_infra.evidence_memory import Record
 root, mid, plan, point = sys.argv[1:]
+# Set the pre-expiry instant explicitly in expiry tests. Wall clock corrections
+# on the host must not race the process crash we intend to inject.
+spec = Plan.model_validate_json(plan)
+if spec.expires_at:
+    import qfe_infra.study_recovery as study
+    stamp = spec.expires_at - timedelta(seconds=43)
+    study.time = lambda: stamp.timestamp()
 
 def compute(mid, step):
-    t = datetime.now(timezone.utc)
+    t = stamp if spec.expires_at else datetime.now(timezone.utc)
     return (Record(mission_id=mid, source_id=step, topic="price", kind="statistics",
                    finding="inconclusive", observed_at=t, published_at=t,
                    available_at=t, received_at=t), b"sample statistics")
@@ -61,7 +68,7 @@ def interrupted(self, state, kind, **fields):
         os._exit(23)
 
 MissionStore.save = interrupted
-resume(root, mid, Plan.model_validate_json(plan), compute, permissions=("research",))
+resume(root, mid, spec, compute, permissions=("research",))
 """
 
 
@@ -184,3 +191,12 @@ def test_executable_example_resumes_in_separate_process(tmp_path):
     assert final["status"] == "completed" and final["attempts"] == 2
     assert final["receipts"]["valuation"] == first["receipts"]["valuation"]
     assert marker.read_bytes() == b"preserve"
+
+
+def test_retrograde_wall_time_cannot_extend_authority(tmp_path, monkeypatch):
+    spec = plan(expires_at=datetime.now(timezone.utc) + timedelta(hours=1))
+    mid = study.create(tmp_path, spec, permissions=GRANT)
+    start = MissionStore(tmp_path, mid).load()["start"]
+    monkeypatch.setattr(study, "time", lambda: start - 10)
+    report = study.resume(tmp_path, mid, spec, forbidden, permissions=GRANT)
+    assert report["status"] == "budget_exhausted" and not report["attempts"]

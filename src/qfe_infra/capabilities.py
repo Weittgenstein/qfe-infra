@@ -260,6 +260,115 @@ result = MarginRequirement(instrument_id="ES", effective=date(2025, 1, 3), sourc
         """from qfe_infra.investment import Account, audit
 book = Account(500000)
 result = audit(book)["cash"]"""),
+    "rate_target": _Method(
+        "households", "Realized nominal yield target under a monetary rule",
+        "basis points quarterly shock innovation nonlinear policy response 利率 基点",
+        "economics.policy_experiment.target_rate", "quarter",
+        "CE24 steady state, impulse shape, period, yield convention, branch and tolerance in bp.",
+        "Nonlinear transition, innovation and achieved yield change, with equilibrium checks.",
+        "A local branch gives no global uniqueness or causal identification.",
+        "Recover posted yield from the next real return and inflation, then quote in bp.",
+        "test_policy_experiment",
+        """from qfe_infra.economics.policy_experiment import target_rate
+from qfe_infra.economics.heterogeneous import rouwenhorst
+from qfe_infra.economics.distributional import hank_steady
+s = hank_steady(rouwenhorst(3, .94, .35, transitory_sd=0.))
+result = target_rate(s, [.5**i for i in range(8)], target_bp=25, period=0,
+                     convention="quarterly", bracket=(0., .01)).achieved_bp""", ("scipy",)),
+    "attribution": _Method(
+        "households", "Order sensitivity of institutional counterfactuals",
+        "shapley decomposition calibration transfer 迁移 归因",
+        "economics.calibration_transfer.decompose", "experiment",
+        "One to eight named changes and a study-owned scalar evaluator on subsets.",
+        "Joint effect, standalone contributions, order ranges and Shapley averages.",
+        "Specify equilibrium closure separately. Decomposition does not establish causality.",
+        "Enumerate all permutations on a small design and reconcile to the joint change.",
+        "test_calibration_transfer",
+        """from qfe_infra.economics.calibration_transfer import decompose
+result = decompose(["income", "propensity"],
+                   lambda s: (100 + 10*("income" in s))*(.8 - .1*("propensity" in s)))""", ("scipy",)),
+    "claim": _Method(
+        "research", "Research facts and report verification",
+        "target tolerance evidence realized basis points 报告",
+        "claims.target_check", "experiment",
+        "Realization, stated target and absolute tolerance in a common unit at one horizon.",
+        "Error and pass flag. Save with research_record and check a recomputation with verify_report.",
+        "A numerical match cannot validate prose or causal interpretation.",
+        "Perturb the achieved response without changing the published claim.",
+        "test_claims",
+        """from qfe_infra.claims import target_check
+result = target_check(24.85, target=25, tolerance=.01, unit="bp", horizon="impact")"""),
+    "timing": _Method(
+        "execution", "Pretrade sizing and execution evidence",
+        "clock auction timing receipt queue 定量 成交",
+        "decision_audit.audit_order", "event",
+        "Execution clock, dated observations, signed submitted shares and deterministic sizing rule.",
+        "Recomputed order, with reported, conditional or unidentified match.",
+        "Audits declared inputs only. No proof of queue position or liquidity.",
+        "Perturb the later fill. The earlier submitted quantity should not change.",
+        "test_decision_audit",
+        """from qfe_infra.decision_audit import audit_order
+from qfe_infra.integration import Observation, ExecutionClock, Quantity
+t = [f"2025-05-01T14:0{i}Z" for i in range(5)]
+p = Observation("X", "spot", Quantity("USD/share", "tick", "price", "X", "nominal"),
+                50, t[0], t[0], t[0], "market")
+result = audit_order(ExecutionClock(*t), instrument="X", order_id="a", signal_at=t[0],
+                     signal_inputs=[p], sizing_inputs=[], submitted=2,
+                     rule=lambda s, x: int(100/s[0].value))"""),
+    "settlement": _Method(
+        "execution", "Multi-currency cash, dividends and pending obligations",
+        "wallet posting fx receivable 结算 外汇 股息",
+        "accounts.settlement.statement", "event",
+        "Dated postings, base currency, trade-date marks and timestamped translation rates.",
+        "Wallet cash, pending claims, flows and translated NAV.",
+        "Project supplies entitlements and holdings. Currency translation executes no trade.",
+        "With fixed marks, cash receipt replaces a right without creating a profit.",
+        "test_account_settlement",
+        """from qfe_infra.accounts.settlement import Posting, statement
+t = "2025-03-07T21:00Z"
+p = Posting(key="deposit", currency="AUD", at=t, known_at=t, kind="flow", amount="200")
+result = statement([p], as_of=t, base="AUD").nav"""),
+    "variance_check": _Method(
+        "risk", "Independent geometric-weight variance verification",
+        "geometric weights cross-check 复核",
+        "verification.check_ewma", "session",
+        "Returns, fitted path, cutoff, decay and forecast length.",
+        "Separate controls for lagged variances, flat forecasts and horizon total.",
+        "Tests the variance calculation under its assumptions, not tail probabilities.",
+        "Shift the historical path while retaining the final forecast.",
+        "test_verification",
+        """from qfe_infra.verification import check_ewma
+from qfe_infra.econometrics import volatility
+import pandas as pd
+r = pd.Series([.02, -.013, .08])
+result = check_ewma(r, volatility(r, model="ewma", steps=4), as_of=2, decay=.94, steps=4)""", _ECON),
+    "design": _Method(
+        "research", "Pre-estimation design review and stopping rule",
+        "method selection identification falsification escalation 研究设计",
+        "research_design.review", "study",
+        "Estimand, minimal method, alternative explanation, falsifier and available inputs.",
+        "Missing prerequisites, a proposal for scientific review or a reason to abstain.",
+        "The host states permissions. Passing the checklist cannot identify a causal effect.",
+        "Remove the instrument or change the method period and inspect the block.",
+        "test_research_design",
+        """from qfe_infra.research_design import Design, review
+d = Design("price slope", "descriptive OLS", "association", "cost shock",
+           "pre-trend", "no price series")
+result = review(d, route="local", method="OLS", period="month",
+                required=["prices", "sales"], available=["sales"])"""),
+    "recovery": _Method(
+        "research", "Durable research steps and evidence receipts",
+        "checkpoint restart budget resume recovery 中断 恢复",
+        "study_recovery.Plan", "mission",
+        "Ordered step names, pinned project specification, attempts and time limits.",
+        "Research plan. Use study_recovery.create and resume under a separate host grant.",
+        "Only repeat pure computations. Unknown external effects require reconciliation.",
+        "Interrupt after writing evidence, restart and count receipts.",
+        "test_study_recovery",
+        """from hashlib import sha256
+from qfe_infra.study_recovery import Plan
+result = Plan(steps=("fit", "verify"), specification_sha256=sha256(b"example").hexdigest(),
+              attempts=2, seconds=60.)""", ("pyarrow", "pydantic")),
     "evidence": _Method(
         "research", "Dated research evidence and source citations",
         "provenance revision memory citation cutoff reproducibility 证据",
@@ -336,7 +445,7 @@ def discover(view="overview", term=""):
     result["relationships"] = [asdict(edge) for edge in relationships(term)]
     if term in models:
         card = models[term]
-        result.update(question=card["question"], equation=card["equation"], cost=card["cost"])
+        result.update(question=card["question"], equation=card["equation"], cost="OLS on lagged observations" if term == "ar1" else card["cost"])
     return dict(result, inputs=m.inputs, outputs=m.outputs, limitations=m.limitations,
                 requires=list(m.requires), missing_runtime=_missing(m.requires))
 

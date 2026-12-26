@@ -1,6 +1,7 @@
 """Replay the information available to a strategy before inspecting a candidate fill."""
 from dataclasses import dataclass
 from numbers import Integral
+import re
 
 import pandas as pd
 
@@ -61,6 +62,8 @@ def _inputs(rows, at):
 def _price(mark, instrument):
     if mark.entity != instrument or mark.spec.kind != "price" or mark.read(mark.spec) <= 0:
         raise ValueError("Expected a positive price for the same instrument")
+    if not re.fullmatch(r"[A-Z]{3}/share", mark.spec.unit):
+        raise ValueError("Express benchmark and execution prices in currency per share")
     if mark.role != "observable" or mark.spec.measure != "observed":
         raise ValueError("Use observed marks for execution and comparison")
     return mark.value
@@ -118,6 +121,8 @@ def audit_order(clock: ExecutionClock, *, instrument, order_id, signal_at, signa
         if fit_at > signal_at:
             raise ValueError("The fit must precede or coincide with the signal")
         _inputs(labels, fit_at)
+        if any(row.role != "observable" or row.spec.measure != "observed" for row in labels):
+            raise ValueError("Training labels must be observed outcomes")
     signal = _inputs(tuple(signal_inputs), signal_at)
     sizing = _inputs(tuple(sizing_inputs), clock.decision_at)
     if not signal:
@@ -139,5 +144,13 @@ def audit_order(clock: ExecutionClock, *, instrument, order_id, signal_at, signa
         raise ValueError("Sale exceeds available shares")
 
     status, shortfall = _execution(clock, instrument, order_id, submitted, fill, benchmark)
+    # One release cannot have different values in the signal and cost audit.
+    # Repeating it in several roles is legitimate. A true revision has its own date.
+    shared = {}
+    comparison = (benchmark,) if benchmark is not None else ()
+    for row in labels + signal + sizing + limits + comparison:
+        if shared.setdefault((row.key, row.published_at), row) != row:
+            raise ValueError("Conflicting versions of one release across order inputs")
+    Information(clock.decision_at, tuple(shared.values()))
     return OrderAudit(instrument, order_id, clock, signal_at, fit_at, submitted, lot_size,
                       labels, signal, sizing, tradable, sellable, status, fill, benchmark, shortfall)

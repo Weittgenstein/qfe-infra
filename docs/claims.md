@@ -3,6 +3,9 @@
 A policy experiment can converge and still miss the requested rate. A fitted
 coefficient can replicate while the report names the wrong covariance estimator.
 Keep the structured answer next to the code and data needed to reproduce it.
+Inspect `inputs.provenance` for counts by series, role and method. One series
+can mix observed, filtered, estimated and assumed values in identical units.
+These labels come from the study and require review against its sources.
 
 ## Check a stated tolerance
 

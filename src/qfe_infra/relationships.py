@@ -27,6 +27,18 @@ _LINKS = (
     Relation("distributional_hank", "requires_assumption", "cash_flow",
              "Supply firm exposure, demand elasticity, delivery constraints and cost forecasts.",
              "A national spending change is neither issuer revenue nor an order."),
+    Relation("rate_target", "uses", "distributional_hank",
+             "Fix a quarterly shock shape and a branch for inversion.",
+             "A single realized yield cannot identify an unrestricted shock path."),
+    Relation("attribution", "requires_assumption", "distributional_hank",
+             "In a household transfer, choose the closure and groups before evaluating coalitions.",
+             "Keeping the discount factor unchanged may prevent market clearing."),
+    Relation("ewma", "validated_against", "variance_check",
+             "Match origin, initialization, decay and horizon before using geometric weights.",
+             "A final forecast alone cannot detect a shifted historical path."),
+    Relation("timing", "provides_input_to", "settlement",
+             "Map an order receipt to dated obligations under an explicit posting policy.",
+             "A conditional match is no evidence of cash settlement."),
     Relation("ewma", "alternative_to", "garch",
              "Keep the same returns, variance unit, forecast origin and horizon.",
              "A flat EWMA forecast cannot replace a fitted mean-reverting variance path."),
@@ -72,7 +84,7 @@ def effective_quarterly_rate(annual: Observation, *, as_of):
     if annual.name != "effective_yield" or value <= -1:
         raise ValueError("Expected an annual effective yield above -100%")
     quarter = Quantity(expected.unit, "quarter", "rate", spec.population, spec.basis, spec.measure)
-    return derive([annual], entity=annual.entity, name=annual.name, spec=quarter,
+    return derive([annual], entity=annual.entity, name="quarterly_effective_yield", spec=quarter,
                   value=expm1(log1p(value)/4), method="Four equal compounding intervals",
                   completed_at=as_of)
 
@@ -84,6 +96,8 @@ def firm_cash_flow(nopat, capex, depreciation, working_capital_change, *, as_of)
     spec = Quantity("USD", "quarter", "flow", "issuer", "nominal")
     if tuple(r.name for r in rows) != ("nopat", "capex", "depreciation", "change_in_nwc"):
         raise ValueError("Expected NOPAT, capex, depreciation and change in operating working capital")
+    if any(r.role != "observable" for r in rows):
+        raise ValueError("Historical FCFF requires observed statements")
     value = fcff(*(r.read(spec) for r in rows))
     return derive(rows, entity=nopat.entity, name="fcff", spec=spec, value=value,
                   method="NOPAT less net investment", completed_at=as_of)

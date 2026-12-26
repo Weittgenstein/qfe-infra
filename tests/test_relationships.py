@@ -42,7 +42,8 @@ def test_fcff_rejects_incomplete_or_stale_mapping():
     cap = row("capex")
     for bad in (replace(cap, entity="Y"), replace(cap, name="earnings"),
                 replace(cap, available_at="2025-05-02T20:00Z"), row("capex", unit="EUR"),
-                row("capex", kind="stock"), row("capex", basis="real")):
+                row("capex", kind="stock"), row("capex", basis="real"),
+                replace(cap, role="assumed", method="scenario")):
         with pytest.raises(ValueError):
             firm_cash_flow(row("nopat"), bad, row("depreciation"), row("change_in_nwc"), as_of=AT)
 
@@ -59,3 +60,12 @@ def test_horizon_and_measure_are_essential():
     same = expected_return(mark, price, cash, horizon=20, as_of=AT)
     revised = expected_return(mark, replace(price, method="alternative"), cash, horizon=20, as_of=AT)
     assert same.value == revised.value == 0 and same.digest != revised.digest
+
+
+def test_both_yield_clocks_survive_in_a_single_research_record():
+    from qfe_infra.integration import Information
+
+    annual = row("effective_yield", .05, frequency="year", kind="rate", unit="effective decimal")
+    quarter = effective_quarterly_rate(annual, as_of=AT)
+    assert len(Information(AT, (annual, quarter)).versions) == 2
+    assert "OLS" in discover("inspect", "ar1")["cost"]

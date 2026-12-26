@@ -92,3 +92,9 @@ The [tests](../tests/test_decision_audit.py) include a balanced but
 future-dependent simulated account, delayed labels, an amended close,
 microsecond order timing and a conditional hedge. Try moving a signal input
 past its cutoff while keeping it available before submission.
+
+One release can play several roles only with the same content. An amendment
+requires its own publication clock. Training labels must be observed outcomes.
+Both benchmark and match require a three-letter currency per share (for example
+`USD/share`). Convert lot quotes first. Matching two identical lot units still
+leaves a factor-of-lot-size error when multiplied by a share count.
