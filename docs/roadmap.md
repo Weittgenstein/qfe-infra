@@ -31,7 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 54.** Compare installed public methods and identify missing prerequisites.
+**LLM26.** Connect the method index to the bounded external and QAH tool profiles.
 See the [sixth cycle](cycle_six.md) for acceptance criteria.
 
 The [0.3.0 source](../CHANGELOG.md#030) brings together the third through
