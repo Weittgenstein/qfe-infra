@@ -31,7 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**LLM27.** Review the minimum viable design and the evidence for escalating it.
+**CE28.** Audit calibration provenance and order-dependent counterfactuals.
 See the [sixth cycle](cycle_six.md) for acceptance criteria.
 
 The [0.3.0 source](../CHANGELOG.md#030) brings together the third through
