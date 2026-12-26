@@ -31,7 +31,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Phase 52.** Bind a report to a recomputable dated sample and test changed claims.
+**Phase 53.** Audit external sizing, label maturity and execution evidence.
 See the [sixth cycle](cycle_six.md) for acceptance criteria.
 
 The [0.3.0 source](../CHANGELOG.md#030) brings together the third through
