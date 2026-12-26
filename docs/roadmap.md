@@ -32,7 +32,7 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 ## Next milestone
 
 **0.4.0 release review.** Review the [sixth-cycle changes](../CHANGELOG.md#040)
-and [validation record](validation.md), then follow the
+and [local checks](validation.md#local-preparation-of-040), then follow the
 [publication procedure](publishing.md#production-releases) for an approved
 merge commit. Local builds do not establish publication.
 

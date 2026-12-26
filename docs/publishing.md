@@ -171,8 +171,8 @@ The [0.4.0 source](../CHANGELOG.md#040) adds [method discovery](capabilities.md)
 [policy experiments](policy_experiment.md) and [independent checks](verification.md).
 The [0.3.0 release](../CHANGELOG.md#030) introduced the
 [issuer studies](corporate_finance.md), [flagship project](../examples/monetary_policy_to_execution/README.md)
-and [model transfer workflows](replication.md). See the [validation record](validation.md)
-for the upgrades tested locally. The [0.2.0 release](validation.md#public-release-020)
+and [model transfer workflows](replication.md). The [local upgrade checks](validation.md#local-preparation-of-040)
+cover Python 3.11, 3.12 and 3.13. The [0.2.0 release](validation.md#public-release-020)
 predates these studies. The earlier [TestPyPI candidate](#testpypi-rehearsal)
 also predates the standalone policy experiment.
 To evaluate a specific build, install the [checked wheel](getting_started.md#evaluate-a-candidate)
