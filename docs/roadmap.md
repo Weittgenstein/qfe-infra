@@ -31,13 +31,12 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**Planning.** Review the [sixth-cycle evidence](validation.md#sixth-cycle) and
-[remaining limitations](agent_research_review.md) before selecting a new
-milestone. No further development cycle or release is scheduled.
+**0.4.0 release review.** Review the [sixth-cycle changes](../CHANGELOG.md#040)
+and [local checks](validation.md#local-preparation-of-040), then follow the
+[publication procedure](publishing.md#production-releases) for an approved
+merge commit. Local builds do not establish publication.
 
-The [0.3.0 release](../CHANGELOG.md#030) includes the third through fifth
-research cycles and S7. The development tree retains that version number.
-Pin the Git revision for cycle six. [LLM2 client coverage](#llm2--outstanding-native-client-verification)
+No new research cycle is scheduled. [LLM2 client coverage](#llm2--outstanding-native-client-verification)
 remains partial and A2 remains deferred.
 
 ## Agent-oriented economic research architecture
@@ -792,7 +791,13 @@ matching source distribution and the dependencies listed in each guide.
 - LLM20–LLM22 [read-only research operations and supervised evaluation](integrated_agents.md).
 - Phase 42 [From Monetary Policy to Market Execution](../examples/monetary_policy_to_execution/README.md) with matched comparisons and a second industry.
 - Phases 43–51, CE22–26 and LLM23–25 [model estimation and transfer](models/transfer.md) with [local US references](us_editions.md).
-- [S10, Phases 52–58, CE27–28 and LLM26–29](cycle_six.md) with the [architecture and transfer review](cycle_six_review.md).
+
+### Implemented after 0.3.0
+
+The [0.4.0 source](../CHANGELOG.md#040) adds
+[S10, Phases 52–58, CE27–28 and LLM26–29](cycle_six.md). See the
+[architecture and transfer review](cycle_six_review.md) and the
+[external observations](agent_research_review.md).
 
 The initial data target is **US equities, USD, daily bars**. See the
 [database guide](datasets.md) and [Tiingo guide](tiingo.md).

@@ -6,6 +6,62 @@ These entries record local and hosted checks from December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## Local preparation of 0.4.0
+
+**December 26, 2026, WSL Ubuntu, x86-64.** This check used Git tree
+`afd2b61e0f428d3bc4cb44634d75ed485d56b6a5` on top of `6e8be43`,
+before this record. The [0.4.0 notes](../CHANGELOG.md#040) describe the
+changes since 0.3.0. A public release needs a fresh build from an approved
+merge commit and a separate review of its digests.
+
+### Packaging and compatibility
+
+* The local [Core command](../.github/workflows/core.yml) and skip guard
+  passed 790 cases on Python 3.12.3 with one OpenBLAS and one OpenMP
+  thread. Core deliberately omits one Julia-dependent example. A separate,
+  overlapping set of 254 distribution, tutorial, namespace and policy
+  project tests passed. Neither selection skipped a case. The
+  [full regression](#final-implementation-checks) and [synthetic client
+  sessions](agent_research_review.md) belong to earlier builds. This
+  preparation changed only the version literal in the Python implementation.
+  It did not rerun the full suite or contact inference services.
+* Python 3.11.16, 3.12.3 and 3.13.15 each passed 197 distribution tests.
+  Each direct wheel matched a rebuild from its source archive. File
+  inventories, SHA-256 checks, Twine 7.0.0 strict checks and installed
+  CLI and API checks passed. Setuptools was 79.0.1 on 3.11 and 84.2.1
+  on the other two. The citation passed the CFF 1.2.0 schema check.
+  Across all three wheels the 344 package files matched the source tree.
+  A separate 3.12 installation from the source archive matched those files.
+* Each fresh environment first installed the [public 0.3.0 wheel](#independent-installations)
+  and then upgraded to the local 0.4.0 wheel using cached dependencies.
+  The demo still produced USD 100,798.70 and one fill. An old fill pickle
+  loaded under both module names. The base installation found the two
+  HANK models and reported the missing solver dependency. After installing
+  the econometrics extra, all three environments verified the original
+  digests of three snapshots produced with 0.3.0 and Julia. That check covers
+  CE5, Aiyagari and RBC. It does not establish that a study bound to a
+  previous package digest can resume. The offline 3.13 environment used
+  wrapt 2.6.0.dev1 as a transitive dependency of the extra.
+
+### Installed research checks
+
+* On each Python version, the [flagship](../examples/monetary_policy_to_execution/README.md)
+  ran from the source distribution in a separate directory with the
+  generator removed after data export. The stock reports from JSONL and
+  CSV agreed byte for byte at 16 and 36 quarters. The standard-library
+  verifier checked 15 decisions and 107 fills at 16 quarters. At 36 quarters
+  the SHA-256 digests of the stock, dynamic and protected reports matched
+  the [earlier runs](#independent-installations) on the corresponding
+  Python version.
+* On Python 3.12.3, installing the [policy project's requirements](../examples/policy_to_portfolio/requirements.txt)
+  kept the checked wheel. The independent verifier checked six simulated
+  accounts. The standalone [policy experiment](policy_experiment.md)
+  reached 25.000000000002 bp against a 25 bp quarterly impact target
+  with a tolerance of 1e−6 bp. The [calibration transfer](calibration_transfer.md)
+  and [16 numerical comparisons](verification.md) ran from the same source
+  archive. These are synthetic controls. No historical study or live account
+  was evaluated for this release preparation.
+
 ## Sixth cycle
 
 **December 26, 2026, WSL Ubuntu, x86-64.** The first candidate used

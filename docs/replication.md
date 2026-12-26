@@ -42,8 +42,8 @@ also retests the fourth-cycle flagship without changing its baseline.
 [Copy the transfer script](../examples/reference_transfer.py) to an
 empty directory. Prepare a wheel from the **same checkout** as the
 [US rebuild](us_editions.md#rebuild-locally) and install its econometrics
-extra in the project's environment. These APIs are part of the 0.3.0
-source tree. The following commands assume an active project
+extra in the project's environment. Version 0.3.0 introduced these
+transfer APIs. The following commands assume an active project
 environment and `directory` from the rebuild above. Set `checkout` to
 the absolute path of the source tree. Keep the two output paths new.
 

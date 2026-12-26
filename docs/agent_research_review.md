@@ -46,7 +46,8 @@ responses, tool receipts and scripts local. There was no independently
 verifiable monetary charge in the client reports.
 
 The [candidate wheel](validation.md#independent-installations) and public
-0.3.0 wheel had distinct digests and the same version string. The study
+0.3.0 wheel had distinct digests and the same version string. The client
+comparison predates the 0.4.0 version change. The study
 used two independent task families. Read the first and second turns
 separately. Each component was worth one point. There is no composite
 score across tasks.

@@ -4,11 +4,12 @@
 
 ## From a question to a recoverable study
 
-These additions require the [development checkout](getting_started.md#install-from-a-checkout).
-Record the revision alongside the package version. The published 0.3.0
-wheel supports the earlier model missions described below.
+Version 0.4.0 adds tools for method discovery, design review and recovery.
+You can use them alongside the [model missions](model_missions.md) introduced
+in 0.3.0. Record the package version and wheel digest or source revision
+with each study.
 
-1. **Discover methods (LLM26).** Try `python -m qfe_infra.capabilities search "two-way clustered IV"`.
+1. **Discover methods (LLM26).** Try `qfe capabilities search "two-way clustered IV"`.
    Inspect `panel_iv` and request its evidence separately. The
    [read-only MCP profile](capabilities.md#read-only-clients) exposes the
    same lookup through `research_discover`. An empty result leaves coverage

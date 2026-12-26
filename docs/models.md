@@ -14,15 +14,13 @@ It links each question to code, a worked example, tests and evidence.
 The [replication study](replication.md) explains which results can be
 reproduced in a separate project.
 
-## Compare methods in the development build
+## Compare methods in the installed package
 
-The [searchable index](capabilities.md) covers selected public methods in
-the [cycle-six checkout](getting_started.md#install-from-a-checkout). The
-released 0.3.0 package already has both household models below. The new
-index and the experiments that target a rate or transfer a calibration
-require the development build.
+Both household models below were available in 0.3.0. Version 0.4.0 adds
+a [searchable index](capabilities.md) of selected public methods and
+experiments that target a quoted yield or transfer a calibration.
 
-Try `python -m qfe_infra.capabilities search HANK`. Choose a model by the
+Try `qfe capabilities search HANK`. Choose a model by the
 mechanism the question requires. The [relationships](relationships.md)
 specify assumptions and counterexamples for individual links.
 
