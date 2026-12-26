@@ -150,3 +150,4 @@ separate decisions.
 * [LLM26](capabilities.md)
 * [Phase 55](relationships.md)
 * [CE27](policy_experiment.md)
+* [Phase 56](verification.md)
