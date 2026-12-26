@@ -124,3 +124,15 @@ def test_block_resampling_deterministic(series):
 def test_invalid_windows(series, run):
     with pytest.raises(ValueError):
         run(series.x)
+
+
+@pytest.mark.parametrize("steps", [1, 5, 30])
+def test_expanding_ewma_forecast_has_same_seed_at_every_origin(series, steps):
+    r = series.x.iloc[:35]
+    path = rolling_variance(r, min_history=6, steps=steps)
+    for t, row in path.iterrows():
+        fit = volatility(r, as_of=t, steps=steps, model="ewma")
+        assert row.variance == pytest.approx(fit.integrated_variance, rel=1e-14)
+        assert row.start == r.index[0] and row.observations == len(r.loc[:t])
+    with pytest.raises(ValueError):
+        rolling_variance(r.where(r.index > r.index[5], 0), min_history=6)

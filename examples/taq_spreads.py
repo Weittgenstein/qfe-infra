@@ -3,7 +3,7 @@ import argparse
 from importlib.metadata import version
 from pathlib import Path
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.microstructure.spreads import from_archive
 
 

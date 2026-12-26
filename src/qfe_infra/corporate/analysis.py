@@ -2,7 +2,7 @@
 
 from math import isclose, isfinite
 
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .accounting import require_balanced, snapshot
 
 

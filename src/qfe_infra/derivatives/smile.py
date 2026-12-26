@@ -5,7 +5,8 @@ from math import fsum, log, sqrt
 
 import numpy as np
 
-from ..stochastic import GBM, _array, _real
+from ..numeric import finite_array as _array, finite_real as _real
+from ..stochastic import GBM
 from .curves import DiscountCurve, _visible
 from .european import EuropeanOption, black_scholes
 from .surface import OptionQuote, _check_chain

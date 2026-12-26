@@ -1,7 +1,7 @@
 """Publish the discrete-household benchmark without requesting external data."""
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.households import household_study
 
 

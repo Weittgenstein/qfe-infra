@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from qfe_infra import __version__
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.datasets.models import instant
 from qfe_infra.datasets.providers.tiingo import NoRedirect
 from qfe_infra.economics.survey_exposure import household_balances

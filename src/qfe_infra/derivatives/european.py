@@ -6,7 +6,8 @@ from typing import Literal
 
 import numpy as np
 
-from ..stochastic import GBM, _real, brownian_increments
+from ..numeric import finite_real as _real
+from ..stochastic import GBM, brownian_increments
 
 
 @dataclass(frozen=True, kw_only=True)

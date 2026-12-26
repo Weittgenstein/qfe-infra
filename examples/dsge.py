@@ -1,7 +1,7 @@
 """Write CE4 shock paths and convergence checks as an offline report."""
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.dsge import dsge_study
 
 

@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.structural_nk import (
     NK, OBSERVABLES, compare_forecasts, conditioning_error, impulse_error, us_nk,
 )

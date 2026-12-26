@@ -4,7 +4,7 @@ import argparse
 import numpy as np
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.control.income import solve_income
 from qfe_infra.control.income_grid import income_grid
 from qfe_infra.risk.funding import funding_plan

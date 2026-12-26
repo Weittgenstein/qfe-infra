@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
-from .._reports import save_tables
+from ..reports import save_tables
 from ..research import chronological_split
 from .archive import canonical, checksum, digest, verify_table
 from .factors import FactorTrial

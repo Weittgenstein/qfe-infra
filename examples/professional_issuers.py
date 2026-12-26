@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.corporate.filings import ISSUERS, archive_paths, audit, calendar
 from qfe_infra.corporate.forecast import study
 from qfe_infra.corporate.panel import FiscalYear, IssuerSource, disclosures, fiscal_weeks, forecast_panel

@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.empirical_validation import empirical_validation_study, synthetic_archive
 from qfe_infra.economics.study import END, archived_gdp
 

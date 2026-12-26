@@ -9,7 +9,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics import mixed_demand as demand
 from qfe_infra.economics.finance_grid import financial_refinement
 from qfe_infra.economics.product_market import bertrand

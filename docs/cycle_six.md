@@ -140,3 +140,7 @@ Track reliability, cost, errors, voluntary reuse, justified refusal and retained
 work when assumptions change. Preserve historical scores, caps and failures.
 Report null and adverse outcomes. External calls and publication require
 separate decisions.
+
+## Implementation record
+
+* [S10](engineering_review.md)

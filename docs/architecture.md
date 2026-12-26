@@ -970,3 +970,10 @@ Submission is possible only for a fresh closing observation. A stop request
 also works while the client is busy. Confirm cancellation or prior fills
 before reporting a stopped account. The process transport has a fixed local
 executable and no network routing. Keep paper execution isolated from live accounts.
+
+## Cycle six review
+
+The [implementation map](engineering_review.md) traces state ownership, optional
+dependencies, static cycles and independent checks through the fifth cycle.
+The [acceptance criteria](cycle_six.md) preserve research-grade complexity while
+removing accidental coupling. Keep solver entry points independent of discovery.

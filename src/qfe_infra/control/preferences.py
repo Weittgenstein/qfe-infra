@@ -4,7 +4,7 @@ from math import exp, expm1, isclose
 
 import numpy as np
 
-from ..stochastic import _array, _real
+from ..numeric import finite_array as _array, finite_real as _real
 
 
 def positive(x, name):

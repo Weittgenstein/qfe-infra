@@ -5,7 +5,7 @@ from math import fsum, isclose
 
 import pandas as pd
 
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .valuation import _fraction, _nonnegative, _path, dcf
 
 

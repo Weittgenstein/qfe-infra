@@ -10,7 +10,7 @@ import platform
 import numpy as np
 import pandas as pd
 
-from .._reports import save_tables
+from ..reports import save_tables
 from ..stochastic import GBM, brownian_increments
 from .difference import finite_difference
 from .european import EuropeanOption, black_scholes, monte_carlo

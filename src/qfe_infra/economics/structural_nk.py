@@ -12,7 +12,7 @@ from statsmodels.tsa.statespace.kalman_smoother import KalmanSmoother
 
 from ..datasets.macro import fred, vintage
 from ..datasets.models import instant
-from ..stochastic import _array, _real
+from ..numeric import finite_array as _array, finite_real as _real
 
 
 SHOCKS = ("natural_rate", "cost_push", "policy")

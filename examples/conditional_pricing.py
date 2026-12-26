@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.asset_pricing.conditional import DEFAULT, Design, price_recovery, us_pricing
 from qfe_infra.asset_pricing.french import read_french
 

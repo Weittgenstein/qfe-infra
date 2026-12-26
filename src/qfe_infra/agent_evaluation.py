@@ -8,7 +8,7 @@ from uuid import uuid4
 
 import pandas as pd
 
-from ._reports import save_tables
+from .reports import save_tables
 from .experiments.archive import canonical, digest, revision
 from .lab import synthetic_tools
 from .lab.profiles import CONFIGS

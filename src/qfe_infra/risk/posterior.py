@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from ..datasets.models import instant
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .attribution import aligned
 from .estimate import covariance_array
 

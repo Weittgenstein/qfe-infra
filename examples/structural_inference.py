@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.economics.structural_inference import structural_inference_study
 
 

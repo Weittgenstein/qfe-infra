@@ -5,7 +5,7 @@ from importlib.metadata import version
 import numpy as np
 import pandas as pd
 
-from .._reports import save_tables
+from ..reports import save_tables
 from .evaluation import PricingEvaluation, evaluate_pricing
 from .moments import LinearSDF, Spanning, factor_spanning, linear_sdf
 from .sample import _partition, _sample

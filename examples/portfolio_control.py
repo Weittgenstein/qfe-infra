@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import scipy
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.control import Market, Preferences, merton, solve_hjb
 
 

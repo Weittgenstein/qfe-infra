@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.derivatives import (DiscountCurve, EuropeanOption, OptionQuote, ParRate,
                                    black_scholes, calibrate_surface, monte_carlo)
 from qfe_infra.derivatives.claims import arithmetic_average, exercise_tree

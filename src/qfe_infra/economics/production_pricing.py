@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from ..corporate.valuation import dcf, wacc
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from . import dynamic_firm
 from .structural import array, benchmark, require
 

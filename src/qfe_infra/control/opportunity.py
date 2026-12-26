@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 from .market import Market
 from .preferences import Preferences, positive
 

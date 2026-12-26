@@ -7,7 +7,7 @@ from math import exp, fsum, isfinite, log
 import pandas as pd
 
 from ..datasets.models import instant, session_date
-from ..stochastic import _real
+from ..numeric import finite_real as _real
 
 
 @dataclass(frozen=True, kw_only=True)

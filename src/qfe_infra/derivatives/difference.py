@@ -4,7 +4,8 @@ from math import isfinite, log, sqrt
 
 import numpy as np
 
-from ..stochastic import GBM, _real, diffusion_generator
+from ..numeric import finite_real as _real
+from ..stochastic import GBM, diffusion_generator
 from .european import EuropeanOption, _discounted_strike
 
 

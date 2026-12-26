@@ -4,7 +4,7 @@ import argparse
 import numpy as np
 import pandas as pd
 
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.microstructure.execution import QueueRates, capacity_band, fit_impact, intraday, schedule
 from qfe_infra.microstructure.spreads import CLOSE, OPEN, from_archive
 

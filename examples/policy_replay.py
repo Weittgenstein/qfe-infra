@@ -9,7 +9,7 @@ import pandas as pd
 import scipy
 
 from qfe_infra import BacktestConfig
-from qfe_infra._reports import save_tables
+from qfe_infra.reports import save_tables
 from qfe_infra.control import (Market, Preferences, attribute_policy, merton, replay_policy,
                                   solve_costs, solve_income, solve_opportunity)
 from qfe_infra.universe import MarketPanel
