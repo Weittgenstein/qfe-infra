@@ -19,6 +19,25 @@ USD 103, a USD 1.30 commission and a final price of USD 111 leave
 USD 100,798.70 in equity. The base installation needs no database, API
 credentials, native compiler or language model.
 
+## Choose a method before running a study
+
+Which household model can explain how a rate change affects spending?
+Compare the available mechanisms, time units and runtime requirements
+offline with the base package.
+
+```bash
+qfe capabilities search HANK
+qfe capabilities inspect distributional_hank
+qfe capabilities evidence rate_target
+```
+
+The [method guide](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/capabilities.md)
+returns public Python entry points, assumptions and examples. Search
+covers a selection of the library. Inspect the example before running it.
+The [quarterly policy study](https://github.com/Weittgenstein/qfe-infra/blob/main/docs/policy_experiment.md)
+uses the econometrics extra to solve for a quoted rate change and compare
+initial household cohorts with changing wealth ranks.
+
 ## From Monetary Policy to Market Execution
 
 Which companies lose orders when borrowing costs rise? Would a better

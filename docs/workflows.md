@@ -24,14 +24,13 @@ historical studies.
 
 ## Choose and check a research design
 
-These commands require the [cycle-six checkout](cycle_six.md). Keep its
-revision with the results. The published 0.3.0 wheel predates these
-workflows. Start with the base dependencies and add the extras shown.
-All inputs in this table are synthetic.
+Version 0.4.0 adds these [sixth-cycle workflows](cycle_six.md).
+Search the installed package directly. For the scripts, use its matching
+source tree and add the extras shown. All inputs in this table are synthetic.
 
 | Question | Run from the checkout | What to examine |
 | --- | --- | --- |
-| Which household model fits the question? | `python -m qfe_infra.capabilities search HANK` | [Inspect each match](capabilities.md) for its asset choices, period, runtime and independent checks. |
+| Which household model fits the question? | `qfe capabilities search HANK` | [Inspect each match](capabilities.md) for its asset choices, period, runtime and independent checks. |
 | When should the study stop? | `python examples/study_design.py` | Compare [a descriptive study, a blocked extension and abstention](research_design.md). |
 | Which quantities can move between models? | `python examples/economic_links.py` | Test [compounding, cash flows and expected returns](relationships.md) at a common cutoff. |
 | Which shock raises the nominal yield by 25 bp? | `python examples/policy_experiment.py` (`econometrics`) | Compare [target and achieved rates](policy_experiment.md), then change the household grouping. |
@@ -55,7 +54,7 @@ pair an invariant with code, a counterexample and an extension exercise.
 ## Integrated research
 
 The [flagship project](../examples/monetary_policy_to_execution/README.md)
-runs in the 0.3.0 source tree or in its own directory with the matching
+runs in the source tree or in its own directory with the matching
 wheel installed. Only the final row below requires the tools extra.
 The other commands use base Python dependencies.
 
@@ -76,8 +75,8 @@ Solving a fresh structural model uses the [Julia environment](economics.md#ce1).
 
 ## Issuer research
 
-The [corporate finance guide](corporate_finance.md) covers the 0.3.0
-source tree. Use the base installation for synthetic accounts, valuation
+The [corporate finance guide](corporate_finance.md) covers the issuer
+studies introduced in 0.3.0. Use the base installation for synthetic accounts, valuation
 and financial policy. Add `.[econometrics,ml]` for forecasts, the
 [Julia environment](economics.md#ce1) for structural studies and `.[tools]`
 for scripted agent evaluation. Local inference uses `.[qah]`.

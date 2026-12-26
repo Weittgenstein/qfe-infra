@@ -1,3 +1,3 @@
 """Version recorded in replay results, including when running from source."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

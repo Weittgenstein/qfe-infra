@@ -7,7 +7,7 @@ forecast revisions, implementation costs and settled positions.
 
 ## Run a stock portfolio
 
-Start at the root of the 0.3.0 source distribution or matching checkout
+Start at the root of the 0.4.0 source distribution or matching checkout
 with a fresh virtual environment active. The default study needs only
 the base package with NumPy and pandas.
 

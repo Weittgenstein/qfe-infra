@@ -167,11 +167,12 @@ native libraries or a Julia depot would require a separate inventory.
 
 ## Distribution version
 
-The [0.3.0 source](../CHANGELOG.md#030) includes the
+The [0.4.0 source](../CHANGELOG.md#040) adds [method discovery](capabilities.md),
+[policy experiments](policy_experiment.md) and [independent checks](verification.md).
+The [0.3.0 release](../CHANGELOG.md#030) introduced the
 [issuer studies](corporate_finance.md), [flagship project](../examples/monetary_policy_to_execution/README.md)
-and [model transfer workflows](replication.md). Local preparation and
-publication are separate steps. See the [local checks](validation.md#local-preparation-of-030)
-for the tested upgrade path. The [0.2.0 release](validation.md#public-release-020)
+and [model transfer workflows](replication.md). See the [validation record](validation.md)
+for the upgrades tested locally. The [0.2.0 release](validation.md#public-release-020)
 predates these studies. The earlier [TestPyPI candidate](#testpypi-rehearsal)
 also predates the standalone policy experiment.
 To evaluate a specific build, install the [checked wheel](getting_started.md#evaluate-a-candidate)
@@ -228,7 +229,7 @@ python -m pip install -e ".[release]" "pytest>=8"
 python -m pytest -q tests/test_release.py tests/test_verify_workflow.py tests/test_dco.py tests/test_testpypi.py tests/test_publication.py
 
 work=$(mktemp -d)
-python tools/check_release.py "$work/dist" --expect-version 0.3.0
+python tools/check_release.py "$work/dist" --expect-version 0.4.0
 (cd "$work/dist" && sha256sum -c SHA256SUMS)
 python -m twine check --strict "$work"/dist/*.whl "$work"/dist/*.tar.gz
 python -m venv "$work/installed"

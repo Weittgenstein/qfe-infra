@@ -3,6 +3,57 @@
 The historical `v0.1.0` tag belongs to the original backtester. Record the
 full Git commit ID when working from a checkout between releases.
 
+## 0.4.0
+
+When a central bank raises a rate by 25 basis points, which rate moves
+in the model? QFE Infra 0.4.0 helps researchers and AI agents compare
+methods, specify a policy experiment and check the answer against the
+original question.
+
+### Find and compare methods
+
+Run `qfe capabilities search HANK` with the base installation. Inspect
+`hank` for portfolio choice and stock repricing or `distributional_hank`
+for quarterly spending responses across a changing wealth distribution.
+Use `qfe capabilities evidence rate_target` for a worked example and
+a suggested check. The index covers 26 selected methods and 14
+conditional relationships. Search results are suggestions. An empty
+result leaves coverage unknown.
+
+### Check the economics and the calculation
+
+- Solve for the innovation that delivers a specified nominal yield change.
+  Compare initial cohorts with current wealth ranks. When transferring
+  a calibration, clear the receiving economy and measure how attribution
+  depends on the order of parameter changes.
+- Bind a report to dated inputs, the fitted specification and numerical
+  diagnostics. Check variance timing, two-way clustered IV covariance,
+  option sensitivities and other results with separate calculations.
+- Audit the information behind an order before examining the fill.
+  Reconcile pending proceeds, dividend rights and currency translation
+  without changing the settlement rules of earlier accounts.
+- Resume local research calculations with durable evidence receipts and
+  bounded attempts. Research, holdout evaluation and paper orders still
+  require separate grants.
+
+The source distribution includes ten advanced readings in `docs/teaching.md`
+with executable examples, counterexamples and exercises. The synthetic
+studies test specified mechanisms. They cannot identify historical policy
+effects or establish investment performance.
+
+### Upgrading from 0.3.0
+
+The base requirements are unchanged. Use the matching source distribution
+for examples and tests. Install the econometrics extra for the quarterly
+policy study. The two-cohort HANK solve also requires Julia and its project
+environment. Existing `quant_engine` imports continue to resolve to the
+same implementation as `qfe_infra`.
+
+Keep the previous environment for work bound to a source digest. A change
+in package files can prevent a mission or experiment from resuming even
+when its model equations have not changed. Preserve old outputs and start
+a separate run for comparisons.
+
 ## 0.3.0
 
 How does a rate change reach a firm's cash flows, and when should an

@@ -18,7 +18,7 @@ product competition and the prices of investor claims.
 
 ## What you can run from a checkout
 
-The 0.3.0 source includes the studies below. Start with the
+Version 0.3.0 introduced the studies below. Start with the
 [workflow commands](workflows.md#issuer-research) and record the source
 revision. The [model index](models/issuers.md) links each example to its
 implementation and tests.

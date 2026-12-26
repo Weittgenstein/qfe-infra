@@ -23,9 +23,9 @@ and retain the printed report paths. Keep data, fits and reports private by defa
 
 ## Which policy experiment did the analyst run?
 
-Use the [development checkout](workflows.md#choose-and-check-a-research-design)
+Use the [0.4.0 workflows](workflows.md#choose-and-check-a-research-design)
 for the comparisons below. Both use the quarterly household model available
-in 0.3.0. The new experiments hold different quantities fixed.
+in 0.3.0. The experiments hold different quantities fixed.
 
 * **Fix the quoted yield.** In the [synthetic 12-quarter study](policy_experiment.md#synthetic-checks-and-precision),
   a log rule innovation of 0.0025 raised the quarterly nominal yield by
@@ -56,7 +56,7 @@ why the choice of outcome matters.
 
 ### Reproduce the comparison
 
-Run from the 0.3.0 source tree with the econometrics extra for intervals.
+Run from the matching source tree with the econometrics extra for intervals.
 Omit `--intervals` for the base installation. Each invocation of the
 generator needs a new directory.
 
