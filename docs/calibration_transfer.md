@@ -36,8 +36,9 @@ the interpretation and date of each input.
 ## Map stocks and solve the receiving economy
 
 The cross section has one row per household **within a wave**, with
-comparable weights, annual income and two distinct asset stocks. Quarterly
-output is the income proxy. To express a stock S in quarterly units use
+comparable weights, annual income and two distinct asset stocks. Use one
+quarter of weighted annual income as a proxy for steady quarterly output.
+To express a stock S in quarterly units use
 4 ΣwS / ΣwY, with Y in annual units. This is a ratio of weighted totals.
 No household transition or income persistence follows from repeated local
 identifiers. Survey design, multiply imputed files, replicate weights and
@@ -97,7 +98,8 @@ The second uses the local US HANK 1.0 reference available on 21 December
 | Liquid target first | 1.56218e−6 | 1.17176e−4 |
 | Liquid target last | −9.45935e−7 | 1.46750e−4 |
 
-Quantities are in steady quarterly output units. In the synthetic run the
+Discount factors are dimensionless. Stocks and consumption changes use
+steady quarterly output as the unit. In the synthetic run the
 liquid contribution switches sign between the two paths. All three allocations
 reconciled to the joint difference within 1e−12 in both studies. This checks
 arithmetic. Sensitivity to the donor, equilibrium closure and unmeasured

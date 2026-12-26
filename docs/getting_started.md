@@ -38,7 +38,10 @@ python -c "from importlib.metadata import version; print(version('qfe-infra'))"
 qfe demo --output-dir runs
 ```
 
-Pin `qfe-infra==0.3.0` once that version is available on PyPI. For a
+Pin `qfe-infra==0.3.0` for the [released studies](../CHANGELOG.md#030).
+The [sixth cycle](cycle_six.md) needs a matching checkout or a wheel built
+from that checkout. These builds still report 0.3.0. Record the Git revision
+or wheel digest alongside the version. For a
 historical [0.2.0 study](https://pypi.org/project/qfe-infra/0.2.0/), use
 `python -m pip install "qfe-infra==0.2.0"` in a fresh environment,
 take the examples from the [matching source archive](https://github.com/Weittgenstein/qfe-infra/releases/tag/v0.2.0)

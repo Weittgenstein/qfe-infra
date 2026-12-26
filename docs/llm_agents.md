@@ -1,6 +1,29 @@
 # LLM Agent 工程与自主量化研究
 
-[使用方式与职责](#使用方式与职责) · [在自己的项目中试用](#在自己的项目中试用) · [架构与术语](architecture.md#agents-and-llm-agents) · [LLM1–LLM25](roadmap.md#llm-agent-engineering) · [默认开发顺序](roadmap.md#execution-sequence)
+[使用方式与职责](#使用方式与职责) · [在自己的项目中试用](#在自己的项目中试用) · [架构与术语](architecture.md#agents-and-llm-agents) · [LLM1–LLM25](roadmap.md#llm-agent-engineering) · [Cycle six](cycle_six.md) · [默认开发顺序](roadmap.md#execution-sequence)
+
+## From a question to a recoverable study
+
+These additions require the [development checkout](getting_started.md#install-from-a-checkout).
+Record the revision alongside the package version. The published 0.3.0
+wheel supports the earlier model missions described below.
+
+1. **Discover methods (LLM26).** Try `python -m qfe_infra.capabilities search "two-way clustered IV"`.
+   Inspect `panel_iv` and request its evidence separately. The
+   [read-only MCP profile](capabilities.md#read-only-clients) exposes the
+   same lookup through `research_discover`. An empty result leaves coverage
+   unknown. Check the [model index](models.md) before ruling out a method.
+2. **Review a design (LLM27).** Name the estimand, alternatives and a
+   result that could invalidate the argument. [Check prerequisites](research_design.md)
+   for a local calculation, a specialist library or an indexed method.
+   Explain when to stop. A reviewable proposal still needs scientific
+   judgment and a separate grant to run.
+3. **Resume a local study (LLM28).** A trusted host can [reconcile a
+   saved citation](recovery.md) after losing a worker. Attempts remain
+   charged. A receipt confirms the archived bytes. An unknown external
+   effect requires separate evidence before any retry.
+
+## Model missions in 0.3.0
 
 [Model selection and review (LLM23–25)](model_missions.md) add an
 optional read-only `models.v1` profile to `qfe_research` and bounded

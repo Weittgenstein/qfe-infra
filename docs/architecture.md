@@ -977,3 +977,20 @@ The [implementation map](engineering_review.md) traces state ownership, optional
 dependencies, static cycles and independent checks through the fifth cycle.
 The [acceptance criteria](cycle_six.md) preserve research-grade complexity while
 removing accidental coupling. Keep solver entry points independent of discovery.
+
+The [public index](capabilities.md) describes selected methods at the installed
+revision. It reuses the model catalog and exposes conditional
+[relationships](relationships.md) at inspection time. A relationship records
+what has to hold for a specific comparison or transfer. Traversing several
+edges cannot establish compatibility. The user project supplies its mapping,
+checks each quantity and can reject every candidate. A solver keeps its own
+state space and numerical contract. No registry process participates in a solve.
+
+At the research boundary, [design review](research_design.md) records the
+estimand and what could invalidate it. [Research facts](claims.md) bind a
+calculation to dated inputs. [Independent checks](verification.md) test
+particular outputs. The project must still justify the identification argument.
+The [mission host](recovery.md) controls durable effects and grants.
+At the investment boundary, [order audits](decision_audit.md) separate intent
+from matches and [statements](settlement.md) separate rights from spendable cash.
+These checks can be adopted individually in existing studies.

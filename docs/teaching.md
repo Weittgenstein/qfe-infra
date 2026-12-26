@@ -120,8 +120,10 @@ assert abs(coarse.assets - fine.assets) > .001
 assert fine.diagnostics["euler_mean"] < coarse.diagnostics["euler_mean"]
 ```
 
-**Exercise.** Change the asset ceiling separately from node density and
-report upper-bound mass and Euler errors. Then compare the [Julia benchmark](../src/qfe_infra/economics/julia/households.jl)
+**Exercise.** Extend the quadratic grid from 81 points and a ceiling of 80
+to 121 points and a ceiling of 180, keeping the floor at zero. Derive why
+the first 81 nodes coincide. Report upper-bound mass and Euler errors.
+Then compare the [Julia benchmark](../src/qfe_infra/economics/julia/households.jl)
 with its [Python residual and transition checks](../src/qfe_infra/economics/households.py).
 Reconcile utility, income states and depreciation before comparing aggregates.
 The two calibrations in the repository describe different economies.
@@ -205,9 +207,10 @@ A physical expected return would require a separate drift assumption.
 maps a log innovation into an equilibrium rate through inflation and output
 feedback. Fix a shock shape, invert only its amplitude on a bracket and
 verify the [nonlinear solution](../src/qfe_infra/economics/policy_experiment.py).
-Independently recover the first nominal gross rate from next period's
-realized gross return and log inflation. At fixed public purchases,
-aggregate consumption changes by the change in output.
+Check the timing identity $I_0=R_1\exp(\pi_1)$ on the same solved path.
+Separately sum discounted log output to check the Phillips curve recursion
+and the policy rule. Both calculations condition on the solved output.
+At fixed public purchases, aggregate consumption changes by the change in output.
 
 ```python
 import numpy as np
@@ -222,6 +225,10 @@ run = target_rate(state, shape, target_bp=25., period=0,
 path = run.path
 gross = path.gross_real[1] * np.exp(path.inflation[1])
 assert abs(10_000 * (gross - 1 - state.rules.rate) - 25) < 1e-6
+r = state.rules
+pi0 = r.slope * sum(r.price_discount**j * np.log(y) for j, y in enumerate(path.output))
+innovation = np.log(gross / (1 + r.rate)) - r.phi_pi*pi0 - r.phi_y*np.log(path.output[0])
+assert abs(innovation - run.amplitude*shape[0]) < 1e-10
 groups = group_consumption(state, path, grouping="initial")
 np.testing.assert_allclose(groups.change @ groups.weights, path.output-1, rtol=0, atol=1e-8)
 
@@ -242,8 +249,9 @@ remove infeasible products from each type's denominator before aggregation.
 For a fixed feasible set the own derivative is the weighted sum of
 $-\alpha_i s_{ij}(1-s_{ij})$. Changes to eligibility can be discontinuous.
 Map expected demand from 20 buyers to whole orders, then follow the
-[operating ledger](../src/qfe_infra/corporate/operations.py). Revenue accrues
-on delivery. Credit, inventory and financing affect cash separately.
+[operating ledger](../src/qfe_infra/corporate/operations.py). Accounts use
+whole dollars here. The coupon is a quarterly rate on opening debt. Revenue
+accrues on delivery. Credit, inventory and financing affect cash separately.
 
 ```python
 from dataclasses import replace
@@ -320,8 +328,10 @@ assert ledger["positions"]["A"] == 30 < target["A"]
 assert ideal - actual - result["gap"] - result["trading_cost"] == 25*12
 ```
 
-**Exercise.** Perturb only the deadline price. The opportunity cost should
-change while the fills stay fixed. Then change the competitor flow. The
+**Exercise.** Perturb only the deadline price of A. The opportunity cost
+should change while the fills stay fixed. Repeat for B and explain the
+difference. Set `rival=2` and compare `latency_us=1` with `latency_us=8`.
+Trace queue priority at the competitor's arrival after five microseconds. The
 route is optimized against a forecast of depth. The example charges no
 interest on cash and establishes no out-of-sample return advantage.
 
@@ -382,8 +392,10 @@ through [investment and delayed scoring](../examples/monetary_policy_to_executio
 The host exports a synthetic release history. Only public rows enter the
 study. The date of a decision, the later entry price and the maturity of
 a return label play different roles. Use an [independent ledger verifier](../examples/monetary_policy_to_execution/verify.py)
-that reconstructs postings from the report. The reference income grid
-here does not invoke the optional Julia structural response.
+that reconstructs postings from the report. This 16-quarter run specifies
+put protection and uses the reference income grid. The separate 36-quarter
+attribution exercise optimizes protection and compares a CE5 snapshot with
+the reference response.
 
 ```python
 from copy import deepcopy
