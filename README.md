@@ -19,7 +19,7 @@ announcement to the trades an investor can execute.
 | Choose a method | [Model index](docs/models.md) · [`qfe capabilities`](docs/capabilities.md) · [Ten worked examples and counterexamples](docs/teaching.md) |
 | Build your own research or trading project | [Python API](#python-api) · [Standalone example](examples/policy_to_portfolio/README.md) · [Agent access](#using-ai-agents) |
 | Reproduce a result | [Flagship study](#from-monetary-policy-to-market-execution) · [Research examples](#research-examples) · [Evidence and limitations](docs/research_evidence.md) |
-| Propose or review a change | [Contributing](#contributing) · [Model proposals](CONTRIBUTING.md#propose-a-model) · [Governance](GOVERNANCE.md) |
+| Propose or review a change | [Contributing](#contributing) · [Plan a contribution](CONTRIBUTING.md#plan-a-larger-contribution) · [Start with an AI assistant](CONTRIBUTING.md#first-session-with-an-ai-assistant) |
 
 ## Research questions
 
@@ -343,15 +343,17 @@ separately.
 
 ## Contributing
 
-Read the [governance rules](GOVERNANCE.md) and [code of conduct](CODE_OF_CONDUCT.md).
-Changes to `main` go through a pull request. To change the implementation,
-start from a fresh clone of the repository
-or your fork. The interface tests exercise both import names, including the
-machine learning module, so install the `ml` and `test` extras together.
+You can reproduce a result, challenge an assumption or develop a component.
+See [governance](GOVERNANCE.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+For a code change, [clone your fork and create a topic branch](CONTRIBUTING.md#work-from-a-fork).
+For a read-only review you can clone the
+[upstream repository](https://github.com/Weittgenstein/qfe-infra) directly.
+If you use an AI assistant, start with the [first-session prompt](CONTRIBUTING.md#first-session-with-an-ai-assistant).
+
+From the checkout root, use Python 3.11+ and Bash. The interface tests
+exercise both import names including the machine learning module.
 
 ```bash
-git clone https://github.com/Weittgenstein/qfe-infra.git
-cd qfe-infra
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[ml,test]"
@@ -359,6 +361,7 @@ python -m pip check
 python -m pytest -q tests/test_qfe_infra.py tests/test_release.py tests/test_dco.py
 ```
 
-Read the [contribution guide](CONTRIBUTING.md) for focused tests, pull requests
-and DCO sign-off. You can also [report a reproducible problem](CONTRIBUTING.md#report-a-problem).
+These are initial checks. Follow the [contribution guide](CONTRIBUTING.md#develop-and-verify)
+for focused tests, DCO sign-off and pull requests into `main`.
+You can also [report a reproducible problem](CONTRIBUTING.md#report-a-problem).
 Report vulnerabilities [privately](SECURITY.md).

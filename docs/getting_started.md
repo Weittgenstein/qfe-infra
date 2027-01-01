@@ -42,8 +42,10 @@ qfe demo --output-dir runs
 With [0.4.0](../CHANGELOG.md#040), run `qfe capabilities search HANK`
 to [compare household models](capabilities.md). The base package supports
 discovery. Each method lists its own runtime requirements. If your
-installed version predates 0.4.0, use the 0.4.0 [source tree](#install-from-a-checkout)
-or [wheel](#install-a-wheel-in-a-separate-project) for the [sixth-cycle workflows](cycle_six.md).
+installed version predates 0.4.0, use `python -m pip install "qfe-infra==0.4.0"`
+in a fresh environment for the [sixth-cycle workflows](cycle_six.md).
+Use the [matching source archive](https://github.com/Weittgenstein/qfe-infra/releases/tag/v0.4.0)
+for the examples and [verify the files](validation.md#public-release-040).
 Record the Git revision or wheel digest alongside the version.
 
 Pin `qfe-infra==0.3.0` to reproduce [that release's studies](../CHANGELOG.md#030).

@@ -31,13 +31,12 @@ distinguishes economic agents from the LLM agents that use QFE Infra.
 
 ## Next milestone
 
-**0.4.0 release review.** Review the [sixth-cycle changes](../CHANGELOG.md#040)
-and [local checks](validation.md#local-preparation-of-040), then follow the
-[publication procedure](publishing.md#production-releases) for an approved
-merge commit. Local builds do not establish publication.
-
-No new research cycle is scheduled. [LLM2 client coverage](#llm2--outstanding-native-client-verification)
-remains partial and A2 remains deferred.
+**No new research cycle or release is scheduled.** The [sixth cycle](cycle_six.md)
+shipped in [0.4.0](validation.md#public-release-040) at `bb452cd`.
+[LLM2 client coverage](#llm2--outstanding-native-client-verification)
+remains partial and A2 remains deferred. For ongoing work, use the scope
+and acceptance checks of the [contribution](../CONTRIBUTING.md#plan-a-larger-contribution)
+you are working on.
 
 ## Agent-oriented economic research architecture
 
@@ -180,9 +179,10 @@ of the replay interfaces and the scope of the replacement.
 
 ## Community and external use
 
-The following increments prepare the public project after the TestPyPI
-rehearsal. Production publication remains a separate maintainer decision.
-See [the checks and their scope](validation.md#community-and-external-use).
+See the [fork workflow](../CONTRIBUTING.md#work-from-a-fork) and
+[AI-assisted contribution guide](../CONTRIBUTING.md#ai-assisted-contributions).
+The milestones below record the initial community work after the TestPyPI
+rehearsal. See [the checks and their scope](validation.md#community-and-external-use).
 
 | Step | Acceptance | Status |
 | --- | --- | --- |
@@ -211,10 +211,11 @@ A2. Live deployment requires a separate decision.
 Rows 1–15 record the first two cycles, including the deferred LLM2 checks.
 Rows 16–19 cover the [third cycle](#corporate-finance-fundamental-analysis--industrial-organization).
 Rows 20–29 cover the fourth cycle and rows 30–34 the fifth. Rows 35–48 cover the sixth. Read each row from left to right.
-Only the prerequisites in the track descriptions are technical
-dependencies. A user-directed task can take priority. After a verified increment,
-record the evidence, update the status and put the first remaining acceptance
-item under **Next milestone**. Keep one such item across all three tracks.
+Only the prerequisites in the track descriptions are technical dependencies.
+This sequence records the order of work across tracks. During an active
+cycle the maintainer updates **Next milestone** with the first outstanding
+acceptance item after each verified increment. Contributors track their
+own work in issues and pull requests.
 
 | Order | Milestones | Reason for the order |
 | --- | --- | --- |

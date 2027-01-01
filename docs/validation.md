@@ -2,17 +2,67 @@
 
 [Roadmap](roadmap.md) · [Run the current checks](publishing.md#validation) · [Bar replay](#native-bar-replay) · [Consolidation](#consolidation) · [December 15](#december-15) · [December 14](#december-14) · [December 13](#december-13) · [December 12](#december-12)
 
-These entries record local and hosted checks from December 2026.
+These entries record local and hosted checks starting in December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
+
+## Contributor workflow and test discovery
+
+**January 1, 2027, WSL Ubuntu.** These local checks cover the community
+changes after [0.4.0](#public-release-040). The package checks used Git
+tree `c6917b2f479f66bbb6deb0dc5bcbbc72f87130cd` before this record.
+
+- A fresh local clone with Python 3.12.3 and `.[ml,test]` passed the 131
+  [initial checks](../README.md#contributing). A disposable Git exercise
+  started from a fork behind the target. The target's DCO checker caught
+  an unsigned earlier commit despite a signed tip. It accepted both
+  commits after sign-off and checked the merge when the target advanced.
+  These tests used synthetic identities and local remotes.
+- On Python 3.12.3 the [core workflow](../.github/workflows/core.yml) passed
+  2,408 tests in 395 seconds with zero skips. An initial restricted run
+  skipped 11 MCP checks. The complete run used a clean environment with
+  local socket pairs available. The workflow excluded 48 named files and
+  deselected one Julia example. Statsmodels emitted 121 pandas deprecation
+  warnings. Hosted runtime remains unmeasured.
+- Discovery covered 205 files, including all 67 in the previous selection.
+  Comparing collected test IDs showed that only the old workflow selection
+  test was replaced. Its replacements exercise the actual shell commands
+  against temporary modules that pass, fail or skip.
+- Python 3.11.16, 3.12.3 and 3.13.15 each passed 201 distribution checks.
+  Each direct wheel matched its rebuild from the source archive. Checksums,
+  strict Twine checks and isolated CLI and API smoke tests passed. The
+  source archives included the shared instructions and engineering template.
+  Neither archive format contained the local instruction override.
+
+The test selections overlap. This was a local rehearsal with cached
+dependencies. It did not exercise a hosted fork PR, the full integration
+suite, an external inference service or publication.
+
+## Public release 0.4.0
+
+**December 26, 2026.** [GitHub Release v0.4.0](https://github.com/Weittgenstein/qfe-infra/releases/tag/v0.4.0)
+and [PyPI 0.4.0](https://pypi.org/project/qfe-infra/0.4.0/) came from
+`bb452cd1dfed7fb43ea1f21f6fcd48281a638b6b`. The five GitHub assets matched
+the [prepared files](https://github.com/Weittgenstein/qfe-infra/actions/runs/51936608849).
+The SHA-256 of `SHA256SUMS` was
+`23a34c688c342f6bed7b25d23d69f52501ae27fba0a9c0cd25a1585205163557`.
+
+The [upload succeeded](https://github.com/Weittgenstein/qfe-infra/actions/runs/51937512461)
+but the first readback timed out. A [verification-only run](https://github.com/Weittgenstein/qfe-infra/actions/runs/51937884664)
+passed against the original manifest without a second upload. The PyPI
+wheel and source archive matched the GitHub downloads byte for byte.
+On Python 3.12.3 the installed CLI and API agreed, the source installation
+matched the wheel's 344 package files and both providers reproduced the
+36-quarter synthetic flagship report. Later checkout changes require their
+own checks even when the package version is unchanged.
 
 ## Local preparation of 0.4.0
 
 **December 26, 2026, WSL Ubuntu, x86-64.** This check used Git tree
 `afd2b61e0f428d3bc4cb44634d75ed485d56b6a5` on top of `6e8be43`,
 before this record. The [0.4.0 notes](../CHANGELOG.md#040) describe the
-changes since 0.3.0. A public release needs a fresh build from an approved
-merge commit and a separate review of its digests.
+changes since 0.3.0. These checks preceded the separate
+[public build and verification](#public-release-040).
 
 ### Packaging and compatibility
 

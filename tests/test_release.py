@@ -46,6 +46,18 @@ def test_license_citation_and_replay_identity(release_files):
         f"# QFE Infra {project['version']}\n".encode())
 
 
+def test_issue_templates_offer_distinct_choices(release_files):
+    names = set()
+    for stem in ("bug_report", "model_proposal", "engineering_proposal"):
+        template = release_files[f".github/ISSUE_TEMPLATE/{stem}.md"].decode().replace("\r\n", "\n")
+        start, header, body = template.split("---\n", maxsplit=2)
+        assert not start and body.strip()
+        fields = yaml.safe_load(header)
+        assert fields["name"].strip() and fields["about"].strip()
+        assert fields["name"] not in names
+        names.add(fields["name"])
+
+
 def test_package_description_has_standalone_links(release_files):
     project = check_project(release_files)
     root = Path(__file__).resolve().parents[1]
@@ -146,7 +158,7 @@ def test_metadata_requires_exact_spdx_and_file_list(release_files):
 
 
 @pytest.mark.parametrize("path", [
-    ".env", ".venv/bin/python", "code_reference/event.py", "outputs/results.csv",
+    ".env", ".venv/bin/python", "AGENTS.override.md", "code_reference/event.py", "outputs/results.csv",
     "market_data/snapshot.json", "src/qfe_infra/weights.gguf", "examples/data/AAPL.csv",
     "src/qfe_infra/__pycache__/event.pyc", "src/qfe_infra/economics/julia/local.toml",
     "src/qfe_infra/lab/skills/unknown/SKILL.md", "src/quant_engine/lab/skills/quant-lab/SKILL.md",
