@@ -6,6 +6,38 @@ These entries record local and hosted checks starting in December 2026.
 Read each result in the context of its revision, hardware, data and permissions.
 Test counts belong to individual runs. A later run may cover different cases.
 
+## Contributor workflow and test discovery
+
+**January 1, 2027, WSL Ubuntu.** These local checks cover the community
+changes after [0.4.0](#public-release-040). The package checks used Git
+tree `c6917b2f479f66bbb6deb0dc5bcbbc72f87130cd` before this record.
+
+- A fresh local clone with Python 3.12.3 and `.[ml,test]` passed the 131
+  [initial checks](../README.md#contributing). A disposable Git exercise
+  started from a fork behind the target. The target's DCO checker caught
+  an unsigned earlier commit despite a signed tip. It accepted both
+  commits after sign-off and checked the merge when the target advanced.
+  These tests used synthetic identities and local remotes.
+- On Python 3.12.3 the [core workflow](../.github/workflows/core.yml) passed
+  2,408 tests in 395 seconds with zero skips. An initial restricted run
+  skipped 11 MCP checks. The complete run used a clean environment with
+  local socket pairs available. The workflow excluded 48 named files and
+  deselected one Julia example. Statsmodels emitted 121 pandas deprecation
+  warnings. Hosted runtime remains unmeasured.
+- Discovery covered 205 files, including all 67 in the previous selection.
+  Comparing collected test IDs showed that only the old workflow selection
+  test was replaced. Its replacements exercise the actual shell commands
+  against temporary modules that pass, fail or skip.
+- Python 3.11.16, 3.12.3 and 3.13.15 each passed 201 distribution checks.
+  Each direct wheel matched its rebuild from the source archive. Checksums,
+  strict Twine checks and isolated CLI and API smoke tests passed. The
+  source archives included the shared instructions and engineering template.
+  Neither archive format contained the local instruction override.
+
+The test selections overlap. This was a local rehearsal with cached
+dependencies. It did not exercise a hosted fork PR, the full integration
+suite, an external inference service or publication.
+
 ## Public release 0.4.0
 
 **December 26, 2026.** [GitHub Release v0.4.0](https://github.com/Weittgenstein/qfe-infra/releases/tag/v0.4.0)
