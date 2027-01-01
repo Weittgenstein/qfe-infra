@@ -1,73 +1,94 @@
-# QFE Infra 开发指引
+# Working on QFE Infra
 
-与用户用中文交流。项目以命令行、Shell 脚本和 Python API 为主要入口，保留离线报告。
-不建设 GUI、Web 前端、TUI 或交互式菜单。项目全称为 Quantitative Finance & Economics Infrastructure，
-展示名为 QFE Infra，发行包名为 `qfe-infra`。新示例使用 `qfe_infra` 导入、
-`python -m qfe_infra` 或 `qfe`。保留 `quant_engine` 的导入和 CLI 兼容性，
-两种名称共享同一份实现和类型，见[包名迁移说明](docs/publishing.md#project-identity)。
-实现与包资源放在 `src/qfe_infra/`，`src/quant_engine/` 仅维护旧导入与命令入口。
-新增工作区采用[当前客户端标识](docs/llm_agents.md#client-identifiers)，保留历史协议和授权边界。
+QFE Infra (Quantitative Finance & Economics Infrastructure) serves researchers
+and AI agents. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and
+[GOVERNANCE.md](GOVERNANCE.md). Use the contributor's preferred language
+in conversation and professional English for public contributions.
 
-遵循[基础设施与用户项目的分工](docs/architecture.md#infrastructure-and-user-projects)。
-项目提供可执行的金融与经济模型、参考校准和独立验证。用户自托管，自行控制数据、算力、
-拟合结果、策略和账户。跨模型研究须注明时点、单位和额外假设，分别验证定价、预测和决策结果。
+## Start or resume a task
 
-[参考模型与研究项目](docs/architecture.md#reference-models-and-research-projects)分开维护。
-通用模型提供可执行实现、参考校准和独立核验，公开估计快照须有单独版本和数据截止时间。
-旗舰示例是使用公开 API 的参考研究项目，行业设定、合成环境与策略留在示例中。
-更换行业或数据提供者时，核验信息集与账户，禁止研究程序读取模拟器私有状态。
+1. Run `git status -sb` and `git log -5 --oneline`. Preserve existing work.
+   Use `git remote` to list names. Keep remote URLs and environment
+   variables out of logs. Confirm the target before planning a push.
+2. Read the [README](README.md), [architecture](docs/architecture.md) and
+   [roadmap](docs/roadmap.md). Check the relevant code, tests and subject
+   guides against the current revision. A fresh clone needs the
+   [development setup](README.md#contributing). Reuse a suitable environment
+   if one exists. Commands below assume its Python is active.
+3. Work within the contributor's request. For “continue”, recover the last
+   authorized task from the conversation, issue, branch and local changes.
+   If the task is complete or ambiguous, report the state and ask what to
+   do next. Discussion and review alone do not authorize edits. Roadmap
+   entries never grant permission to start a cycle or release.
+4. On a large contribution, coordinate shared interfaces and independent
+   acceptance checks [in the issue](CONTRIBUTING.md#plan-a-larger-contribution).
+   Choose methods and organize the work within that scope. Record progress
+   there or in the PR. The maintainer coordinates the project roadmap.
 
-## 新对话从这里开始
+## Design and research standards
 
-1. 先运行 `git status -sb`、`git log -5 --oneline`，核对未提交改动并保留用户工作。
-2. 阅读 [README](README.md)、[路线图](docs/roadmap.md) 和[架构决策](docs/architecture.md)，
-   再按任务核对源码、测试和专题文档。用户明确指定的任务优先。
-3. 用户只说“继续”时，从路线图的 **Next milestone** 检查第一个尚未完成的验收项。
-   完成后按[默认执行顺序](docs/roadmap.md#execution-sequence)推进 Phase、CE、LLM 三条路线，
-   同步唯一的下一验收项。已实现范围以代码、测试与 Git 为准，按编号和名称核对。
+- Keep [reusable mechanisms and user studies](docs/architecture.md#reference-models-and-research-projects)
+  separate. Supply executable models, reference calibrations and independent
+  checks. Version published estimates separately with a sample cutoff.
+  Users control data, computing resources, fitted state, strategies and
+  accounts. Keep industry assumptions and synthetic worlds in examples
+  using public APIs. Research code must never read private simulator state.
+- Aim for [textbook clarity and research-grade rigor](docs/cycle_six.md).
+  Explain the assumptions, algorithm and failure cases. Keep the hard cases.
+  Use [maintained libraries](docs/architecture.md#library-reuse) through
+  public interfaces. Separate models, asset types and simulation frequencies.
+- Preserve a standalone Python path, CLI, shell scripts and offline reports.
+  Keep graphical, web and interactive menu interfaces out of scope. Follow
+  the [language boundaries](docs/architecture.md#languages-and-dependencies)
+  for Julia economics solvers and benchmarked C++20 components.
+- Use `qfe_infra` imports and `qfe` or `python -m qfe_infra` in new examples.
+  Keep implementation and resources in `src/qfe_infra/`. Preserve the
+  [legacy import and CLI aliases](docs/publishing.md#project-identity) in
+  `src/quant_engine/`, type identity, saved results and public protocols.
+- State units, timing, information sets and extra assumptions at model
+  boundaries. Verify pricing, forecasts and decisions separately. Preserve
+  mature labels, rolling out-of-sample evaluation and the default close
+  signal / subsequent open fill convention. Test that later revisions
+  leave earlier decisions intact. Reconcile fills, positions, cash and equity.
 
-## 文档分工与对话交接
+## Verify and hand off
 
-- 本文件维护开发规范和长期协作偏好。README 介绍项目能力和快速上手方式。
-- 架构文档记录技术选型、模块边界与决策理由。路线图维护阶段进度、下一步和验收标准。
-- [使用指南](docs/getting_started.md)和[工作流索引](docs/workflows.md)链接到各专题文档。
-  增加模型族时同步[模型索引](docs/models.md)，将代表性结论与[研究证据](docs/research_evidence.md)中的数据、检验和局限对应。
-  在[验证记录](docs/validation.md)中注明版本、环境、范围和局限。跨文档引用时优先链接原文。
+- Run focused tests first, for example `python -m pytest -q tests/test_backtest.py`
+  for bar execution changes. Add regression coverage and exercise a
+  plausible failure. Compare key results with an independent formula,
+  implementation, reference program or ledger. Record versions, tolerances
+  and observed errors. Separate synthetic, offline historical and live evidence.
+- Follow the [CI and validation guide](docs/publishing.md#automated-verification).
+  The full command is `python -m pytest -q`. PostgreSQL tests require an
+  [isolated disposable database](docs/datasets.md#tests-and-current-limitations)
+  named `quant_test_*`. Never use a research database. Report skips explicitly.
+- Update affected guides and link to the original evidence. Start with
+  [workflows](docs/workflows.md), the [model index](docs/models.md),
+  [research evidence](docs/research_evidence.md) and [validation](docs/validation.md).
+  For an authorized version change, align package and replay metadata with
+  [CITATION.cff](CITATION.cff).
+- Use a topic branch and PR into `main`. Check `git diff --check`, stage only
+  intended files, inspect the staged diff and run `git diff --cached --check`.
+  Keep credentials, private inputs, market data, filings, database backups,
+  model weights and generated reports out of Git and public messages.
+- Respect the contributor's instructions for local commits. Leave
+  [DCO sign-off](CONTRIBUTING.md#sign-your-contributions) and the two
+  [PR attestations](.github/pull_request_template.md) to the human author.
+  Disclose material AI assistance and distinguish human checks from agent
+  checks. Obtain permission before posting, pushing or changing remote state.
+  Report changes, decisions, checks, gaps and any local commit IDs.
 
-新对话可直接按上述步骤接手。用户要求交接时，在对话中生成简短的可复制提示词，
-仅补充从仓库和 Git 无法得知的必要信息，如未提交改动的意图、临时约束或尚未记录的验证结果。
-若无额外信息，只需提示按本文件继续。交接提示词不写入仓库，不包含凭据或个人信息。
+## Work on LLM agents
 
-## 开发与验证
+Distinguish [economic agents and LLM agents](docs/architecture.md#agents-and-llm-agents).
+Use shared domain tools across external clients and QFE Agent Harness (QAH).
+Follow the [engineering baseline](docs/llm_agents.md#技术基准与复用边界)
+and [client identifiers](docs/llm_agents.md#client-identifiers). Check
+current official sources and tested versions. Preserve historical protocols.
+Keep base workflows usable without an LLM. Test information timing, recovery,
+permissions, cost and reproducibility from the first tool.
 
-- 在项目根目录使用现有 `.venv/bin/python`。先跑相关测试，复用已有模块，小步实现。
-  重要功能或修改补自动化测试及必要文档，阶段完成时同步路线图的状态与下一验收项。
-- 保持 Python API、CLI 和回测行为兼容。Python 基础流程应能独立运行。按[架构分工](docs/architecture.md#languages-and-dependencies)，
-  Julia 用于计算经济学，C++20 仅用于有基准支持的原生模块。模型、资产类型与仿真频率分别建模。
-- 优先[复用成熟库的公开接口](docs/architecture.md#library-reuse)，由项目定义模型假设、时点和验收标准。
-  对关键结果用解析解、独立公式或小型参考实现交叉验证，记录依赖版本与数值误差。
-- 保留时点可得性、标签成熟、滚动样本外预测、收盘生成信号和后续开盘成交等约束。
-  新数据要验证未来修订不改写历史，用账本核对成交、持仓、现金和净值。
-- 全量测试使用 `.venv/bin/python -m pytest -q`。数据库集成测试仅使用独立可丢弃的
-  `quant_test_*` 数据库，见[数据库指南](docs/datasets.md#tests-and-current-limitations)。
-  区分合成、离线历史和真实在线验证，不把跳过的测试记为通过。
-- 按[治理规则](GOVERNANCE.md)在功能分支开发，维护者的变更同样通过 PR 合并到 `main`。
-  通过测试后及时创建本地 Git 提交。执行 `git diff --check`，仅暂存相关文件，
-  复查暂存差异并执行 `git diff --cached --check`。未获明确指示不要推送远程。
-- 项目采用 [Apache-2.0](LICENSE)。按[贡献指南](CONTRIBUTING.md)核对拉取请求的 DCO 签署，
-  不代他人签署。变更版本时同步包元数据、回测版本和 [CITATION.cff](CITATION.cff)。
-- 不提交凭据、真实行情或财报、数据库备份、缓存、训练产物或生成报告。
-  汇报功能、验证结果、提交哈希、设计选择和未解决事项。
-
-## LLM Agent 工程
-
-- [术语与职责](docs/architecture.md#agents-and-llm-agents)中，Agent 指经济或仿真中的决策主体，
-  LLM Agent 指由语言模型驱动、能使用工具的任务执行者。项目服务于人类研究员和 LLM Agent。
-- 让 Codex、Claude Code、Antigravity（`agy`）和自研 Harness 复用同一套领域工具。
-  自研任务循环、状态恢复、上下文管理、权限与评估，聚焦长期自主研究和模拟交易。
-  保持 QFE Infra 的基础流程无需 LLM 即可运行，不建设对话产品。
-- 以 Stanford CS329Z（2026 秋季）为 LLM Agent 工程最低基准，参考开源 Codex Harness。
-  按[工程与评估规范](docs/llm_agents.md)核对当前官方资料、版本和实测结果。
-  从首个工具开始验证时点、失败恢复、权限边界、成本和可复现性。
-- 研究、留出集评估、模拟下单分别授权。模型不得自行放宽约束或绕过独立风控。
-  任何实盘部署都需要单独的明确决定。
+Confirm authorization before using external inference or sending data.
+Research, holdout evaluation and paper orders require separate grants.
+Never relax constraints or bypass independent risk checks. Live deployment
+requires a separate explicit decision.

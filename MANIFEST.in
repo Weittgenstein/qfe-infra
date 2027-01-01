@@ -22,4 +22,5 @@ include tools/check_pypi.py tools/check_publication.py .github/workflows/publish
 include .github/workflows/verify.yml .github/workflows/testpypi.yml
 include GOVERNANCE.md CODE_OF_CONDUCT.md
 include .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/model_proposal.md
+include .github/ISSUE_TEMPLATE/engineering_proposal.md
 include .github/pull_request_template.md .github/main-rules.json .github/workflows/core.yml

@@ -167,7 +167,7 @@ native libraries or a Julia depot would require a separate inventory.
 
 ## Distribution version
 
-The [0.4.0 source](../CHANGELOG.md#040) adds [method discovery](capabilities.md),
+The [0.4.0 release](validation.md#public-release-040) adds [method discovery](capabilities.md),
 [policy experiments](policy_experiment.md) and [independent checks](verification.md).
 The [0.3.0 release](../CHANGELOG.md#030) introduced the
 [issuer studies](corporate_finance.md), [flagship project](../examples/monetary_policy_to_execution/README.md)

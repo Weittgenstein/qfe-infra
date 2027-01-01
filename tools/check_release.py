@@ -37,12 +37,13 @@ FLAGSHIP = tuple("examples/monetary_policy_to_execution/" + name for name in (
     "README.md", "attribution.py", "builders.py", "experiments.py", "generate.py", "providers.py",
     "research.py", "run.py", "schema.py", "subscriptions.py", "verify.py",
 ))
-RELEASE_FILES = (*FLAGSHIP, *LICENSE_FILES, "CITATION.cff", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md",
+RELEASE_FILES = (*FLAGSHIP, *LICENSE_FILES, "AGENTS.md", "CITATION.cff", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md",
                  *PACKAGE_FILES, "tools/check_dco.py", "tools/smoke_release.py",
                  "tools/check_testpypi.py", ".github/workflows/verify.yml", ".github/workflows/testpypi.yml",
                  "tools/check_pypi.py", "tools/check_publication.py", ".github/workflows/publish.yml",
                  "GOVERNANCE.md", "CODE_OF_CONDUCT.md", ".github/workflows/core.yml", ".github/main-rules.json",
                  ".github/ISSUE_TEMPLATE/bug_report.md", ".github/ISSUE_TEMPLATE/model_proposal.md",
+                 ".github/ISSUE_TEMPLATE/engineering_proposal.md",
                  ".github/pull_request_template.md", "examples/policy_to_portfolio/README.md",
                  "examples/policy_to_portfolio/requirements.txt", "examples/policy_to_portfolio/run.py",
                  "examples/policy_to_portfolio/verify.py")
@@ -52,7 +53,8 @@ SOURCE = re.compile(
     r"|docs/(?:[\w-]+/)*[\w-]+\.md|(?:examples|tests)/\w+\.py"
     r"|tools/(?:architecture|check_release|check_dco|check_testpypi|check_pypi|check_publication|smoke_release)\.py"
     r"|\.github/workflows/(?:core|verify|testpypi|publish)\.yml"
-    r"|\.github/(?:main-rules\.json|pull_request_template\.md|ISSUE_TEMPLATE/(?:bug_report|model_proposal)\.md)"
+    r"|\.github/(?:main-rules\.json|pull_request_template\.md)"
+    r"|\.github/ISSUE_TEMPLATE/(?:bug_report|model_proposal|engineering_proposal)\.md"
     r"|examples/data/(?:DEMO\.csv|(?:futures|instruments)\.json)"
     r"|examples/policy_to_portfolio/(?:README\.md|requirements\.txt|run\.py|verify\.py)"
     r"|" + "|".join(map(re.escape, FLAGSHIP)) +
