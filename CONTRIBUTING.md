@@ -148,6 +148,25 @@ current upstream target. A maintainer working in a direct clone uses
 4. Review the diff, [sign your commits](#sign-your-contributions) and
    [open a pull request](#open-a-pull-request) against `main`.
 
+### Where a new test runs
+
+Put offline checks in a top-level file such as `tests/test_order_flow.py`.
+Use synthetic inputs. Run the file directly with
+`python -m pytest -q tests/test_order_flow.py`. The
+[core job](.github/workflows/core.yml) discovers new files automatically
+and fails on skipped tests. It installs `.[econometrics,ml,test]` on
+Linux with Python 3.12. The [distribution jobs](.github/workflows/verify.yml)
+run their own selection.
+
+Keep checks requiring additional software or services in a separate file.
+If a module needs an exception, explain it in the PR, list the exact
+module in the core workflow and give the command and evidence for running
+it separately. An exclusion applies to every test in that file. Keep
+portable checks in a file that runs in CI. For proof scripts or a new
+source format, discuss the toolchain and
+[source distribution inventory](docs/publishing.md#files-to-review)
+with the maintainer.
+
 ## Sign your contributions
 
 We accept contributions under [Apache-2.0](LICENSE). Section 5 covers

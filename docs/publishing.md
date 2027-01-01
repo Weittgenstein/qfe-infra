@@ -270,14 +270,19 @@ Neither creates tags, uploads artifacts or publishes a package.
 
 The [core regression](../.github/workflows/core.yml) runs the `core` job on
 Ubuntu with Python 3.12. It installs `.[econometrics,ml,test]`, checks the
-dependencies and runs a fixed set of offline tests. These cover the public
-API, trade timing and accounting, release vintages, label maturity, regression
-inference, asset pricing, portfolio risk, tool permissions and mission recovery.
-They also exercise the two flagship providers, operating forecasts, joint
-hedges, execution feedback and the read-only research MCP server.
-The job fails on skipped tests. To reproduce it locally, use a fresh virtual
-environment, set `export RUNNER_TEMP=$(mktemp -d)` and run the shell steps in
-the workflow from the repository root.
+dependencies and uses pytest discovery under `tests/`. New offline modules
+run by default. The workflow excludes named files for the distribution
+matrix and files requiring optional runtimes, libraries or host facilities.
+It deselects one Julia-dependent example in the public capabilities tests.
+The remaining tests must run without skips. See
+[where a new test runs](../CONTRIBUTING.md#where-a-new-test-runs).
+
+To reproduce the check, use a clean Linux checkout with an active virtual
+environment and local socket pairs available for MCP stdio. Set
+`export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` and
+`export RUNNER_TEMP=$(mktemp -d)`. Run the three shell steps in order from
+the repository root using Bash. The final step inspects `$RUNNER_TEMP/core.xml`
+for skips even when pytest exits successfully.
 
 The [distribution workflow](../.github/workflows/verify.yml) repeats the targeted
 checks, build, checksum verification, strict metadata check and clean wheel

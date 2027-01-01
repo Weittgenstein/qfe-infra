@@ -2,10 +2,11 @@
 import os
 from pathlib import Path
 import re
-import shlex
 import subprocess
 import sys
+from xml.etree import ElementTree
 
+import pytest
 import yaml
 
 
@@ -36,22 +37,49 @@ def test_core_runs_for_every_pr_without_write_access():
         subprocess.run(["bash", "-n"], input=step["run"], text=True, check=True)
 
 
-def test_domain_selection_and_skip_guard(tmp_path, monkeypatch):
+def test_core_exclusions_are_individual_existing_modules(tmp_path):
+    run = yaml.safe_load(WORKFLOW.read_bytes())["jobs"]["core"]["steps"][-2]["run"]
+    # Capture the actual arguments after Bash expands the list, without running pytest.
+    shell = 'python() { printf "%s\\n" "$@"; }\n' + run
+    args = subprocess.check_output(["bash", "-eu"], input=shell, text=True,
+                                   env=dict(os.environ, RUNNER_TEMP=str(tmp_path))).splitlines()
+    assert args[:5] == ["-m", "pytest", "-q", "tests", f"--junitxml={tmp_path}/core.xml"]
+    assert all(arg.startswith("--ignore=") for arg in args[5:-1])
+    ignored = [arg.removeprefix("--ignore=") for arg in args[5:-1]]
+    assert args[-1] == "--deselect=tests/test_capabilities.py::test_installed_public_examples[hank]"
+    assert len(ignored) == len(set(ignored))
+    assert all(re.fullmatch(r"tests/test_\w+\.py", path) and (ROOT / path).is_file() for path in ignored)
+    assert {"tests/test_datasets_postgres.py", "tests/test_ticks.py", "tests/test_hank.py"} <= set(ignored)
+    for name in ("core_workflow", "backtest", "accounting", "macro", "econometrics_regression",
+                 "asset_pricing", "risk", "qah", "qfe_infra", "lab_profiles", "lab_mcp"):
+        path = f"tests/test_{name}.py"
+        assert (ROOT / path).is_file() and path not in ignored
+
+
+@pytest.mark.parametrize("body,pytest_code,guard_code", [
+    ("assert True", 0, 0),
+    ("assert False", 1, None),
+    ('pytest.skip("missing dependency")', 0, 1),
+])
+def test_new_offline_module_is_discovered_and_gates_core(tmp_path, body, pytest_code, guard_code):
     steps = yaml.safe_load(WORKFLOW.read_bytes())["jobs"]["core"]["steps"]
     run, guard = (step["run"] for step in steps[-2:])
-    args = shlex.split(run.replace("\\\n", ""))
-    assert args[:3] == ["python", "-m", "pytest"]
-    assert "--junitxml=$RUNNER_TEMP/core.xml" in args
-    selected = {path for path in args if path.startswith("tests/")}
-    assert {"tests/test_core_workflow.py", "tests/test_backtest.py", "tests/test_accounting.py",
-            "tests/test_macro.py", "tests/test_econometrics_regression.py",
-            "tests/test_asset_pricing.py", "tests/test_risk.py", "tests/test_qah.py",
-            "tests/test_qfe_infra.py", "tests/test_lab_profiles.py", "tests/test_lab_mcp.py"} <= selected
-    assert all((ROOT / path).is_file() for path in selected)
-    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
-    monkeypatch.setenv("PATH", str(Path(sys.executable).parent), prepend=os.pathsep)
-    report = tmp_path / "core.xml"
-    for result in ("", '<skipped message="missing dependency"/>'):
-        report.write_text(f"<testsuites><testsuite><testcase>{result}</testcase></testsuite></testsuites>")
-        check = subprocess.run(["bash", "-e"], input=guard, text=True, capture_output=True)
-        assert check.returncode == (1 if result else 0), check.stderr
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_ticks.py").write_text('raise AssertionError("native test collected")')
+    (tests / "test_new_contribution.py").write_text(f"import pytest\ndef test_added():\n    {body}\n")
+    env = dict(os.environ, RUNNER_TEMP=str(tmp_path), PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+               PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"])
+    env.pop("PYTEST_ADDOPTS", None)
+
+    def execute(script):
+        return subprocess.run(["bash", "-eu"], input=script, text=True, capture_output=True,
+                              env=env, cwd=tmp_path)
+
+    result = execute(run)
+    assert result.returncode == pytest_code, result.stdout + result.stderr
+    report = ElementTree.parse(tmp_path / "core.xml")
+    assert [case.get("name") for case in report.iter("testcase")] == ["test_added"]
+    if guard_code is not None:
+        check = execute(guard)
+        assert check.returncode == guard_code, check.stderr
